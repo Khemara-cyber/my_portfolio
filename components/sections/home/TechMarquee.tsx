@@ -28,8 +28,8 @@ export function TechMarquee() {
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <Row items={rowA} duration={48} className="text-h1 italic" />
-      <Row items={rowB} duration={60} reverse className="text-label mt-6 text-[clamp(0.875rem,1.4vw,1.125rem)] text-muted md:mt-8" />
+      <Row items={rowA} duration={34} className="text-h1 italic" />
+      <Row items={rowB} duration={40} reverse className="text-label mt-6 text-[clamp(0.875rem,1.4vw,1.125rem)] text-muted md:mt-8" />
     </section>
   );
 }

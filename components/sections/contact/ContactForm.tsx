@@ -16,8 +16,10 @@ import {
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
+// Boxed fields, same 2px corner and border as the topic chips. Focus: the
+// border turns accent and doubles (inset shadow, so nothing shifts).
 const fieldCls =
-  "mt-2 block w-full min-h-12 rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-fg placeholder:text-muted/70 transition-colors duration-200 hover:border-muted focus:border-fg focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-accent";
+  "mt-2 block w-full min-h-12 rounded-xs border border-muted bg-transparent px-3.5 py-3 text-fg placeholder:text-muted transition-[border-color,box-shadow] duration-150 hover:border-fg focus:border-accent-ink focus:shadow-[inset_0_0_0_1px_var(--accent-ink)] focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-accent-ink";
 
 function Field({
   id,
@@ -35,14 +37,14 @@ function Field({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-label text-muted">
+        <label htmlFor={id} className="text-[0.9375rem] font-medium">
           {label}
         </label>
         {hint}
       </div>
       {children}
       {/* Reserved line height: errors appearing never shift the layout */}
-      <p id={`${id}-error`} className="text-label mt-2 min-h-[1.5em] text-accent-ink normal-case">
+      <p id={`${id}-error`} className="mt-1.5 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
         {error?.message}
       </p>
     </div>
@@ -54,7 +56,16 @@ function Field({
  * server. Errors appear after a field is left (not while typing) and focus
  * jumps to the first invalid field on submit.
  */
-export function ContactForm({ email, deliveryReady }: { email: string; deliveryReady: boolean }) {
+export function ContactForm({
+  email,
+  deliveryReady,
+  className,
+}: {
+  /** null = no public address yet; the email-app fallbacks are then hidden */
+  email: string | null;
+  deliveryReady: boolean;
+  className?: string;
+}) {
   const uid = useId();
   const ids = { name: `${uid}-name`, email: `${uid}-email`, reason: `${uid}-reason`, message: `${uid}-message` };
   const [result, setResult] = useState<ContactResult | null>(null);
@@ -85,7 +96,7 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
     // No delivery service yet: say so up front (see the note by the button)
     // and hand the validated message to the visitor's email app.
     if (!deliveryReady) {
-      window.location.href = mailto();
+      if (email) window.location.href = mailto();
       return;
     }
     try {
@@ -111,18 +122,16 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
 
   if (result?.status === "sent") {
     return (
-      <div ref={resultRef} tabIndex={-1} role="status" className="border-t border-line pt-10 focus:outline-none">
+      <div ref={resultRef} tabIndex={-1} role="status" className={cn("border-t border-line pt-8 focus:outline-none", className)}>
         <p className="text-label text-muted">Message sent</p>
-        <p className="text-h2 mt-4">
-          Thank you — I&rsquo;ll get back to you <em>soon</em>.
-        </p>
+        <p className="text-h3 mt-3">Thank you. I&rsquo;ll reply as soon as I can.</p>
         <button
           type="button"
           onClick={() => {
             reset();
             setResult(null);
           }}
-          className="text-label link-draw mt-8 inline-flex min-h-11 items-center"
+          className="u-link mt-6 inline-flex min-h-11 items-center"
         >
           Send another message
         </button>
@@ -131,12 +140,12 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-describedby={`${uid}-note`} className="flex flex-col gap-6">
-      <p id={`${uid}-note`} className="text-label text-muted">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-describedby={`${uid}-note`} className={cn("flex flex-col gap-4", className)}>
+      <p id={`${uid}-note`} className="text-sm text-muted">
         All fields are required.
       </p>
 
-      <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
         <Field id={ids.name} label="Your name" error={errors.name}>
           <input
             id={ids.name}
@@ -165,8 +174,8 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
 
       {/* Reason: chips (radio group) */}
       <fieldset aria-describedby={`${ids.reason}-error`}>
-        <legend className="text-label text-muted">What&rsquo;s this about?</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <legend className="text-[0.9375rem] font-medium">What&rsquo;s this about?</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
           {CONTACT_REASONS.map((r) => (
             <label key={r} className="relative">
               <input
@@ -177,10 +186,10 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
               />
               <span
                 className={cn(
-                  "text-label inline-flex min-h-11 items-center rounded-xs border border-line px-4 transition-colors duration-200",
-                  "peer-hover:border-muted peer-checked:border-fg peer-checked:bg-fg peer-checked:text-bg",
-                  "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
-                  errors.reason && "border-accent",
+                  "inline-flex min-h-11 items-center rounded-xs border border-muted px-4 text-[0.9375rem] transition-colors duration-150",
+                  "peer-hover:border-fg peer-checked:border-fg peer-checked:bg-fg peer-checked:text-bg",
+                  "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink",
+                  errors.reason && "border-accent-ink",
                 )}
               >
                 {r}
@@ -188,7 +197,7 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
             </label>
           ))}
         </div>
-        <p id={`${ids.reason}-error`} className="text-label mt-2 min-h-[1.5em] text-accent-ink normal-case">
+        <p id={`${ids.reason}-error`} className="mt-1.5 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
           {errors.reason?.message}
         </p>
       </fieldset>
@@ -199,7 +208,7 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
         error={errors.message}
         hint={
           <span
-            className={cn("text-label tabular-nums", messageLength > MESSAGE_MAX ? "text-accent-ink" : "text-muted")}
+            className={cn("text-xs tabular-nums", messageLength > MESSAGE_MAX ? "text-accent-ink" : "text-muted")}
             aria-hidden
           >
             {messageLength} / {MESSAGE_MAX}
@@ -208,7 +217,7 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
       >
         <textarea
           id={ids.message}
-          rows={6}
+          rows={5}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={`${ids.message}-error`}
           placeholder="A few lines about the role, project or idea."
@@ -223,11 +232,11 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
         <input id={`${uid}-company`} type="text" tabIndex={-1} autoComplete="off" {...register("company")} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-6">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group/btn inline-flex min-h-14 items-center gap-3 rounded-xs bg-accent px-8 text-label text-on-accent transition-colors duration-200 hover:bg-fg hover:text-bg disabled:opacity-70"
+          className="inline-flex min-h-12 items-center gap-3 rounded-xs bg-accent px-6 text-label text-on-accent transition-colors duration-150 hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg disabled:opacity-70"
         >
           {isSubmitting ? "Sending…" : deliveryReady ? "Send message" : "Write in email app"}
           {isSubmitting ? (
@@ -236,14 +245,14 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
             <ArrowUpRight
               aria-hidden
               strokeWidth={1.25}
-              className="size-4 transition-transform duration-500 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              className="size-4"
             />
           )}
         </button>
-        <p className="text-label max-w-[36ch] text-muted">
+        <p className="max-w-[38ch] text-sm text-muted">
           {deliveryReady
-            ? "Or email me directly — the address is above."
-            : "Opens your email app with this message filled in, ready to send."}
+            ? "Sends the message straight to me."
+            : "Opens your email app with this message filled in. Nothing is sent until you press send there."}
         </p>
       </div>
 
@@ -257,7 +266,7 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: EASE_OUT }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
             className="border border-line bg-surface p-6 focus:outline-none"
           >
             <p className="text-h3">
@@ -266,18 +275,22 @@ export function ContactForm({ email, deliveryReady }: { email: string; deliveryR
                 : "Something went wrong — your message wasn’t sent."}
             </p>
             <p className="mt-2 text-muted">
-              Your message is still here. Open it in your email app and send it from there instead.
+              {email
+                ? "Your message is still here. Open it in your email app and send it from there instead."
+                : "Your message is still here. Please try again in a moment."}
             </p>
-            <a
-              href={`mailto:${email}`}
-              onClick={(e) => {
-                e.currentTarget.href = mailto();
-              }}
-              className="text-label link-draw mt-4 inline-flex min-h-11 items-center gap-2"
-            >
-              Open in email app
-              <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
-            </a>
+            {email && (
+              <a
+                href={`mailto:${email}`}
+                onClick={(e) => {
+                  e.currentTarget.href = mailto();
+                }}
+                className="u-link mt-4 inline-flex min-h-11 items-center gap-2"
+              >
+                Open in email app
+                <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
+              </a>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

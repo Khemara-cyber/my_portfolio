@@ -42,19 +42,33 @@ Every URL is built from `site.url` in `data/site.ts`.
 
 ## Motion and accessibility
 
-Motion is kept to three moments; everything else is static or one quick
-reveal (opacity + 12px, 400ms, starting when an element reaches 85% of the viewport).
+Fast and scroll-linked, like apple.com. Timings live in `lib/motion.ts`,
+`lib/intro.ts` and the "Intro system" block in `app/globals.css`.
 
-1. Hero name: two lines rise in, done in under 0.8s.
-2. NexHire: the screenshot grows from 84% to full width over one screen of scroll (≥768px).
-3. Selected Work: pinned horizontal scroll, scrubbed 1:1 (≥1024px).
+| Effect | Timing |
+| --- | --- |
+| Preloader (home, once per session, click or key skips) | under 1s |
+| Hero: grid lines, per-character name, clock, photo, badge, spec | all done by 0.9s |
+| Scroll reveals | 300–500ms, start at 85% of the viewport |
+| Page transition (cover + uncover) | 400ms total |
+| NexHire zoom-in / "build" zoom-out | pinned 130% / 120% of the viewport, scrub 1:1 |
+| Selected Work horizontal row (≥1024px only) | pinned at most 150% of the viewport, scrub 1:1 |
+| 3D tilt on project images | 10° → 0, finished 30% into the screen |
+| Statement highlight | scrub 0.3 |
+| Count-up numbers | 0.7s |
+| "Open to work" badge | 9s per turn (3s on hover) |
+| Tech marquee | 34s / 40s per loop, steady |
+| Project carousel | 4.5s per slide, 400ms change; pause button, stops on hover/focus |
+| Lenis smooth scroll (fine pointer only) | lerp 0.15 |
+| Hovers | 150ms |
 
-Easing is `cubic-bezier(0.16, 1, 0.3, 1)`; hovers are 150ms; route changes fade in over 250ms.
-
-- `prefers-reduced-motion`: no pinned or scrubbed scenes (Selected Work stacks
-  vertically), fade-only reveals.
-- Without JavaScript, all content is visible (scroll reveals are disabled by a `noscript` style).
-- System cursor, native scroll, no magnetic or mouse-follow effects. Focus shows the same state as hover.
+- `prefers-reduced-motion`: no preloader, pins, scrubs, carousel autoplay or
+  smooth scroll; fade-only reveals.
+- Without JavaScript, all content is visible.
+- System cursor; no magnetic buttons or mouse-follow images. Focus shows the same state as hover.
+- Placeholders (`[TODO …]`) are never rendered: `filled()` in `lib/content.ts`
+  hides them. Email links appear once `site.email` is real; résumé links once
+  `site.cv.isPlaceholder` is false.
 
 ## Structure
 

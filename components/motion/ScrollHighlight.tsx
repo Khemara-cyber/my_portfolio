@@ -23,7 +23,7 @@ export function ScrollHighlight({ children, className }: { children: ReactNode; 
         opacity: 1,
         ease: "none",
         stagger: 0.1,
-        scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: 0.6 },
+        scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 60%", scrub: 0.3 },
       },
     );
   });

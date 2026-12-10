@@ -4,7 +4,7 @@
  * placeholder; TODO.md lists everything that's still missing.
  */
 export function isTodo(value: string | null | undefined): boolean {
-  return !value || value.trim().startsWith("[TODO");
+  return !value || value.includes("[TODO");
 }
 
 /** The value, or null while it's still a placeholder. */

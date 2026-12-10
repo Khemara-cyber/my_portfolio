@@ -1,3 +1,4 @@
+import { filled } from "@/lib/content";
 import { Fragment } from "react";
 import { ScrollHighlight } from "@/components/motion/ScrollHighlight";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -41,8 +42,12 @@ export function Statement() {
               <dd className="text-fg">{education.degree}</dd>
               <dt>At</dt>
               <dd className="text-fg">{education.school}</dd>
-              <dt>Year</dt>
-              <dd className="text-fg">{education.currentYear}</dd>
+              {filled(education.currentYear) && (
+                <>
+                  <dt>Year</dt>
+                  <dd className="text-fg">{education.currentYear}</dd>
+                </>
+              )}
             </dl>
             <ArrowLink href="/about">More about me</ArrowLink>
           </div>

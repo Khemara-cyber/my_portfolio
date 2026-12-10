@@ -3,6 +3,7 @@ import { InView } from "@/components/motion/InView";
 import { ScrollRail } from "@/components/motion/ScrollRail";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { timeline, type TimelineEntry } from "@/data/experience";
+import { filled } from "@/lib/content";
 
 /** Centre of the gutter between columns 3 and 4 of the 12-col grid (lg+). */
 const RAIL_X = "lg:left-[calc((100%-11*var(--gutter))/12*3+2.5*var(--gutter))]";
@@ -29,7 +30,7 @@ export function Experience() {
         </h2>
       </div>
 
-      <div className="relative mt-16 md:mt-24">
+      <div className="relative mt-12 md:mt-16">
         {/* Rail: between columns 3 and 4 on desktop, far left on mobile */}
         <ScrollRail className={`absolute top-0 bottom-0 left-0 ${RAIL_X}`} />
 
@@ -43,10 +44,12 @@ export function Experience() {
               />
 
               <InView variant="fade" className="col-span-4 md:col-span-8 lg:col-span-3 lg:pr-12 lg:text-right">
-                <p className="text-label text-muted">
-                  <time>{entry.period}</time>
-                </p>
-                <p className="text-label mt-1 text-muted/70">{KIND_LABEL[entry.kind]}</p>
+                {filled(entry.period) && (
+                  <p className="text-label text-muted">
+                    <time>{entry.period}</time>
+                  </p>
+                )}
+                <p className={filled(entry.period) ? "text-label mt-1 text-muted" : "text-label text-muted"}>{KIND_LABEL[entry.kind]}</p>
               </InView>
 
               <InView delay={0.06} className="col-span-4 md:col-span-4 lg:col-span-4 lg:col-start-4 lg:pl-12">
@@ -57,18 +60,18 @@ export function Experience() {
                       <ArrowUpRight
                         aria-hidden
                         strokeWidth={1.25}
-                        className="size-4 translate-y-0.5 text-accent-ink transition-transform duration-500 ease-out group-hover/t:translate-x-0.5 group-hover/t:-translate-y-0"
+                        className="size-4 translate-y-0.5 text-accent-ink transition-transform duration-150 ease-out group-hover/t:translate-x-0.5 group-hover/t:-translate-y-0"
                       />
                     </TransitionLink>
                   ) : (
                     entry.title
                   )}
                 </h3>
-                <p className="mt-2 text-muted">{entry.org}</p>
+                {filled(entry.org) && <p className="mt-2 text-muted">{entry.org}</p>}
               </InView>
 
               <InView delay={0.12} className="col-span-4 md:col-span-4 lg:col-span-5">
-                <p className="max-w-[48ch] text-muted">{entry.description}</p>
+                {filled(entry.description) && <p className="max-w-[48ch] text-muted">{entry.description}</p>}
               </InView>
             </li>
           ))}

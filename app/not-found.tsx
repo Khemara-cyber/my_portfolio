@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="grid-12 items-end gap-y-12">
         <div className="col-span-4 md:col-span-5 lg:col-span-7">
           <p className="text-label text-muted">(404) — Not found</p>
-          <p aria-hidden className="font-display mt-6 text-[clamp(7rem,26vw,22rem)] leading-[0.8] tracking-[-0.04em] text-muted/40">
+          <p aria-hidden className="font-display mt-6 text-[clamp(7rem,26vw,22rem)] leading-[0.8] tracking-[-0.04em] text-muted">
             404
           </p>
           <h1 id="nf-title" className="text-h1 mt-8">

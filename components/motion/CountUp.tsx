@@ -29,7 +29,7 @@ export function CountUp({ value, className }: { value: number; className?: strin
     const el = ref.current;
     if (!inView || !el || !armed.current) return;
     const controls = animate(0, value, {
-      duration: 1.6,
+      duration: 0.7,
       ease: EASE_OUT,
       onUpdate: (v) => (el.textContent = String(Math.round(v))),
     });

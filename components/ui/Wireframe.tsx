@@ -3,7 +3,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Blueprint stand-in for a missing screenshot: the layout of the real
- * screen drawn in hairlines. Fluid (percent-based) so it fills any box —
+ * screen drawn in hairlines, captioned "Layout sketch" so it never
+ * passes for a real screenshot. Fluid (percent-based) so it fills any box —
  * a 16:10 card or a full-screen zoom frame — without distortion.
  */
 export function Wireframe({ kind, label, className }: { kind: WireframeKind; label: string; className?: string }) {
@@ -13,7 +14,7 @@ export function Wireframe({ kind, label, className }: { kind: WireframeKind; lab
       {kind === "exam" && <Exam />}
       {kind === "store" && <Store />}
       <span className="text-label absolute bottom-[3%] left-[3%] bg-surface px-1 text-[0.625rem] text-muted">
-        [TODO] {label}
+        Layout sketch · {label}
       </span>
     </div>
   );

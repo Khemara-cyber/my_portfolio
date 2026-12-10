@@ -7,10 +7,9 @@ import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { LocalTime } from "@/components/ui/LocalTime";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { site } from "@/data/site";
+import { cvReady, site } from "@/data/site";
 import { cn, isActive, pad } from "@/lib/utils";
 
 /**
@@ -50,14 +49,14 @@ export function Nav() {
       <header
         onFocusCapture={() => setHidden(false)}
         className={cn(
-          "fixed inset-x-0 top-0 z-(--z-nav) transition-transform duration-500 ease-out motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-(--z-nav) transition-transform duration-300 ease-out motion-reduce:transition-none",
           hidden && !menuOpen && "-translate-y-full",
         )}
       >
         <div
           aria-hidden
           className={cn(
-            "absolute inset-0 border-b border-line bg-bg/80 backdrop-blur-md transition-opacity duration-500",
+            "absolute inset-0 border-b border-line bg-bg/90 backdrop-blur-md transition-opacity duration-150",
             scrolled ? "opacity-100" : "opacity-0",
           )}
         />
@@ -85,7 +84,7 @@ export function Nav() {
             <div className="flex items-center gap-4">
               <LocalTime className="text-label hidden text-muted xl:inline" withZone={false} />
               <ThemeToggle />
-              <Magnetic>
+              {cvReady && (
                 <ButtonLink
                   href={site.cv.href}
                   download={site.cv.fileName}
@@ -95,7 +94,7 @@ export function Nav() {
                 >
                   Résumé
                 </ButtonLink>
-              </Magnetic>
+              )}
             </div>
           </div>
 

@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
+import { filled } from "@/lib/content";
 import { ZoomInScene } from "@/components/motion/ZoomInScene";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { ButtonLink } from "@/components/ui/Button";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { featuredProject as project, teamLabel } from "@/data/projects";
 
@@ -30,8 +30,6 @@ export function FeaturedProject() {
         <div className="shell md:absolute md:inset-0 md:max-w-none md:px-0">
           <div
             data-zoom-frame
-            data-cursor="view"
-            data-cursor-label="Case study"
             className="relative aspect-[16/10] w-full will-change-transform md:aspect-auto md:h-full"
           >
             <BrowserFrame url={frameUrl(project)}>
@@ -53,9 +51,9 @@ export function FeaturedProject() {
             <div className="grid-12 items-end gap-y-8">
               <div className="col-span-4 md:col-span-5 lg:col-span-6">
                 <p data-zoom-content className="text-label text-muted">
-                  {project.year} · {project.role}
+                  {[filled(project.year), filled(project.role)].filter(Boolean).join(" · ") || "Featured project"}
                 </p>
-                <h2 id="featured-title" data-zoom-content className="text-display-xl mt-4">
+                <h2 id="featured-title" data-zoom-content className="text-h1 mt-3">
                   {project.name}
                 </h2>
               </div>
@@ -64,14 +62,12 @@ export function FeaturedProject() {
                   {project.overview}
                 </p>
                 <p data-zoom-content className="text-label mt-6 text-muted">
-                  {teamLabel(project)} · {project.stack.slice(0, 4).join(" / ")}
+                  {[filled(teamLabel(project)), project.stack.slice(0, 4).join(" / ")].filter(Boolean).join(" · ")}
                 </p>
                 <div data-zoom-content className="mt-8">
-                  <Magnetic>
                     <ButtonLink href={`/work/${project.slug}`} icon={<ArrowUpRight strokeWidth={1.25} />}>
                       Read case study
                     </ButtonLink>
-                  </Magnetic>
                 </div>
               </div>
             </div>

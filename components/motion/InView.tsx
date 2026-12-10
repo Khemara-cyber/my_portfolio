@@ -7,13 +7,14 @@ import { EASE_OUT } from "@/lib/motion";
 type Variant = "rise" | "fade" | "line";
 
 const VARIANTS: Record<Variant, Variants> = {
-  rise: { hidden: { opacity: 0, y: 28 }, shown: { opacity: 1, y: 0 } },
+  rise: { hidden: { opacity: 0, y: 16 }, shown: { opacity: 1, y: 0 } },
   fade: { hidden: { opacity: 0 }, shown: { opacity: 1 } },
   // Hairline that draws from the left
   line: { hidden: { scaleX: 0 }, shown: { scaleX: 1 } },
 };
 
-const DURATION: Record<Variant, number> = { rise: 0.9, fade: 0.8, line: 1.2 };
+/** Seconds: reveals stay within 300–500ms. */
+const DURATION: Record<Variant, number> = { rise: 0.45, fade: 0.4, line: 0.5 };
 
 /** Animates once when it scrolls into view. One of three deliberate moves. */
 export function InView({
@@ -37,7 +38,7 @@ export function InView({
       variants={VARIANTS[variant]}
       initial="hidden"
       whileInView="shown"
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true, margin: "0px 0px -15% 0px" }}
       transition={{ duration: DURATION[variant], ease: EASE_OUT, delay }}
     >
       {children}

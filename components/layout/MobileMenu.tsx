@@ -8,8 +8,8 @@ import { useLenis } from "@/components/providers/SmoothScroll";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { activeSocials, site } from "@/data/site";
-import { DURATION, EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
+import { activeSocials, cvReady, site } from "@/data/site";
+import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { isActive, pad } from "@/lib/utils";
 
 type Props = { open: boolean; onClose: () => void; onNavigate: () => void };
@@ -72,7 +72,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
           initial={{ clipPath: "inset(0 0 100% 0)" }}
           animate={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: DURATION.ui, ease: EASE_IN_OUT }}
+          transition={{ duration: 0.35, ease: EASE_IN_OUT }}
         >
           <div className="shell flex h-(--nav-h) items-center justify-between">
             <span className="text-label text-muted">Menu</span>
@@ -93,8 +93,8 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                   <motion.div
                     initial={{ y: "110%" }}
                     animate={{ y: "0%" }}
-                    exit={{ y: "110%", transition: { duration: 0.3, ease: EASE_IN_OUT } }}
-                    transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.15 + i * 0.06 }}
+                    exit={{ y: "110%", transition: { duration: 0.2, ease: EASE_IN_OUT } }}
+                    transition={{ duration: 0.4, ease: EASE_OUT, delay: 0.05 + i * 0.03 }}
                   >
                     <TransitionLink
                       href={item.href}
@@ -116,7 +116,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
           <motion.div
             className="shell flex flex-col gap-6 pb-8"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { delay: 0.5, duration: 0.4 } }}
+            animate={{ opacity: 1, transition: { delay: 0.15, duration: 0.3 } }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
           >
             <KhmerMotif className="text-line" />
@@ -133,10 +133,12 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                   <ArrowUpRight strokeWidth={1.25} className="size-3.5" aria-hidden />
                 </a>
               ))}
-              <a href={site.cv.href} download={site.cv.fileName} className="inline-flex min-h-11 items-center gap-1 text-label">
-                Résumé
-                <ArrowDown strokeWidth={1.25} className="size-3.5" aria-hidden />
-              </a>
+              {cvReady && (
+                <a href={site.cv.href} download={site.cv.fileName} className="inline-flex min-h-11 items-center gap-1 text-label">
+                  Résumé
+                  <ArrowDown strokeWidth={1.25} className="size-3.5" aria-hidden />
+                </a>
+              )}
             </div>
             <p className="text-label text-muted">
               {site.location.city}, {site.location.countryCode} · <LocalTime withZone={false} />

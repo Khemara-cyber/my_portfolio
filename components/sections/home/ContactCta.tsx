@@ -2,8 +2,8 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ZoomOutScene } from "@/components/motion/ZoomOutScene";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
-import { Magnetic } from "@/components/ui/Magnetic";
-import { activeSocials, site } from "@/data/site";
+import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
+import { filled } from "@/lib/content";
 
 /**
  * (08) Contact — the zoom-out scene. "build" starts filling the screen and
@@ -11,6 +11,7 @@ import { activeSocials, site } from "@/data/site";
  * action (Get in touch); email copy and CV are secondary.
  */
 export function ContactCta() {
+  const status = [filled(site.availability.openTo), filled(site.availability.remote)].filter(Boolean);
   return (
     <ZoomOutScene labelledBy="contact-cta-title" className="relative border-t border-line">
       <div data-zo-stage className="relative flex min-h-svh flex-col justify-center overflow-hidden">
@@ -19,7 +20,7 @@ export function ContactCta() {
             (08) — Contact
           </p>
 
-          <h2 id="contact-cta-title" className="text-display-xl mt-8 text-[clamp(3.5rem,12vw,11rem)]">
+          <h2 id="contact-cta-title" className="text-display-xl mt-6 text-[clamp(3rem,9vw,7.5rem)]">
             <span className="block">
               <span data-zo-rest className="inline-block">
                 Let&rsquo;s
@@ -36,30 +37,40 @@ export function ContactCta() {
 
           <div className="grid-12 mt-12 items-end gap-y-12 md:mt-16">
             <div data-zo-rest className="col-span-4 md:col-span-5 lg:col-span-6">
-              <p className="text-label text-muted">Status</p>
-              <p className="mt-3 max-w-[40ch]">
-                {site.availability.openTo}. {site.availability.remote}.
-              </p>
-              <p className="text-label mt-10 text-muted">Email</p>
-              <CopyEmail email={site.email} className="mt-2 text-[clamp(1.25rem,2.4vw,2rem)] leading-tight" />
+              {status.length > 0 ? (
+                <>
+                  <p className="text-label text-muted">Status</p>
+                  <p className="mt-3 max-w-[40ch]">{status.join(". ")}.</p>
+                </>
+              ) : (
+                <p className="max-w-[40ch] text-muted">
+                  Internships, junior roles or a project you want built: send a message and I&rsquo;ll reply.
+                </p>
+              )}
+              {publicEmail && (
+                <>
+                  <p className="text-label mt-10 text-muted">Email</p>
+                  <CopyEmail email={publicEmail} className="mt-2 text-[clamp(1.125rem,2vw,1.5rem)] leading-tight" />
+                </>
+              )}
             </div>
 
             <div data-zo-rest className="col-span-4 flex flex-col gap-8 md:col-span-3 lg:col-span-5 lg:col-start-8 lg:items-end">
-              <Magnetic strength={0.4}>
-                <ButtonLink href="/contact" icon={<ArrowUpRight strokeWidth={1.25} />} className="min-h-16 px-10">
+                <ButtonLink href="/contact" icon={<ArrowUpRight strokeWidth={1.25} />} className="min-h-14 px-8">
                   Get in touch
                 </ButtonLink>
-              </Magnetic>
               <div className="flex flex-wrap gap-x-6 gap-y-1 lg:justify-end">
-                <a
-                  href={site.cv.href}
-                  download={site.cv.fileName}
-                  className="text-label inline-flex min-h-11 items-center gap-1.5"
-                >
-                  <span className="link-draw">Résumé</span>
-                  <ArrowDown aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
-                  <span className="sr-only">(PDF download)</span>
-                </a>
+                {cvReady && (
+                  <a
+                    href={site.cv.href}
+                    download={site.cv.fileName}
+                    className="text-label inline-flex min-h-11 items-center gap-1.5"
+                  >
+                    <span className="link-draw">Résumé</span>
+                    <ArrowDown aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
+                    <span className="sr-only">(PDF download)</span>
+                  </a>
+                )}
                 {activeSocials.map((s) => (
                   <a
                     key={s.label}

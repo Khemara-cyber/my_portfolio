@@ -58,7 +58,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       await animate(
         el,
         { transform: ["translateY(0%)", "translateY(-100%)"] },
-        { duration: DURATION.transitionOut, ease: EASE_IN_OUT, delay: 0.05 },
+        { duration: DURATION.transitionOut, ease: EASE_IN_OUT },
       );
       el.style.transform = "translateY(100%)";
       el.dataset.state = "idle";

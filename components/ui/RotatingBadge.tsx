@@ -3,7 +3,7 @@ import { TransitionLink } from "@/components/ui/TransitionLink";
 import { cn } from "@/lib/utils";
 
 /**
- * Circular "Open to work" badge. Text turns once every 20s; hovering adds
+ * Circular "Open to work" badge. Text turns once every 9s; hovering adds
  * a second rotation layer so it speeds up without jumping (see globals.css).
  */
 export function RotatingBadge({
@@ -43,9 +43,9 @@ export function RotatingBadge({
       </span>
       <span
         aria-hidden
-        className="absolute inset-[29%] flex items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-500 ease-out group-hover/badge:scale-110"
+        className="absolute inset-[29%] flex items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-150 ease-out group-hover/badge:scale-110"
       >
-        <ArrowUpRight strokeWidth={1.25} className="size-5 transition-transform duration-500 ease-out group-hover/badge:rotate-45 md:size-6" />
+        <ArrowUpRight strokeWidth={1.25} className="size-5 transition-transform duration-150 ease-out group-hover/badge:rotate-45 md:size-6" />
       </span>
     </TransitionLink>
   );

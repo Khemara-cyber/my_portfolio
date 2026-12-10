@@ -7,12 +7,14 @@ import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { projects, teamLabel, type Media, type Project } from "@/data/projects";
 import { activeSocials } from "@/data/site";
+import { filled } from "@/lib/content";
 import { pad } from "@/lib/utils";
 
 /**
  * (04) Selected Work. Desktop: one pinned row — title panel, three wide
- * project panels, closing panel. With only three projects the panels are
- * wide (78vw) so each one gets a full "spread", like a magazine.
+ * project panels, closing panel. Panels are sized like the rest of the
+ * page (about 2/3 of the screen, images ~300px tall), and the pin is capped
+ * at 1.5 screens of scrolling (see HorizontalScroll).
  */
 export function SelectedWork() {
   const github = activeSocials.find((s) => s.label === "GitHub");
@@ -25,9 +27,9 @@ export function SelectedWork() {
       <div className="relative h-full motion-safe:lg:overflow-x-auto motion-safe:lg:[scrollbar-width:none] motion-safe:lg:in-data-[hs-ready]:overflow-x-clip">
         <div data-hs-track className="flex flex-col will-change-transform motion-safe:lg:h-full motion-safe:lg:w-max motion-safe:lg:flex-row">
           {/* Title panel */}
-          <div data-hs-panel className="shell flex flex-col justify-end pt-24 pb-12 motion-safe:lg:mx-0 motion-safe:lg:w-[38vw] motion-safe:lg:max-w-none motion-safe:lg:shrink-0 motion-safe:lg:pb-24">
+          <div data-hs-panel className="shell flex flex-col justify-end pt-24 pb-12 motion-safe:lg:mx-0 motion-safe:lg:w-[30vw] motion-safe:lg:max-w-none motion-safe:lg:shrink-0 motion-safe:lg:pb-24">
             <p className="text-label text-muted">(04) — Selected work</p>
-            <h2 id="work-title" className="text-display-xl mt-6">
+            <h2 id="work-title" className="text-h1 mt-5">
               Selected <em>work</em>
             </h2>
             <p className="mt-8 max-w-[34ch] text-muted">
@@ -50,15 +52,15 @@ export function SelectedWork() {
           {/* Closing panel */}
           <div
             data-hs-panel
-            className="shell flex flex-col justify-center gap-10 border-t border-line py-24 motion-safe:lg:mx-0 motion-safe:lg:w-[46vw] motion-safe:lg:max-w-none motion-safe:lg:shrink-0 motion-safe:lg:border-t-0 motion-safe:lg:border-l motion-safe:lg:px-[4vw]"
+            className="shell flex flex-col justify-center gap-8 border-t border-line py-16 md:py-24 motion-safe:lg:mx-0 motion-safe:lg:w-[32vw] motion-safe:lg:max-w-none motion-safe:lg:shrink-0 motion-safe:lg:border-t-0 motion-safe:lg:border-l motion-safe:lg:px-[3vw]"
           >
             <KhmerMotif className="text-muted" />
             <TransitionLink href="/work" className="group/all inline-flex items-baseline gap-4">
-              <span className="text-h1 link-draw">All work</span>
+              <span className="text-h2 link-draw">All work</span>
               <ArrowUpRight
                 aria-hidden
                 strokeWidth={1}
-                className="size-10 text-accent-ink transition-transform duration-500 ease-out group-hover/all:translate-x-1 group-hover/all:-translate-y-1"
+                className="size-8 text-accent-ink transition-transform duration-150 ease-out group-hover/all:translate-x-1 group-hover/all:-translate-y-1"
               />
             </TransitionLink>
             <p className="max-w-[36ch] text-muted">
@@ -101,7 +103,7 @@ function ProjectPanel({ project, index, media }: { project: Project; index: numb
       data-hs-panel
       data-hs-project
       aria-labelledby={`project-${project.slug}`}
-      className="shell flex flex-col justify-center border-t border-line py-16 md:py-24 motion-safe:lg:mx-0 motion-safe:lg:w-[78vw] motion-safe:lg:max-w-none motion-safe:lg:shrink-0 motion-safe:lg:border-t-0 motion-safe:lg:border-l motion-safe:lg:px-[4vw] motion-safe:lg:py-0"
+      className="shell flex flex-col justify-center border-t border-line py-16 md:py-24 motion-safe:lg:mx-0 motion-safe:lg:w-[min(66vw,900px)] motion-safe:lg:max-w-none motion-safe:lg:shrink-0 motion-safe:lg:border-t-0 motion-safe:lg:border-l motion-safe:lg:px-[3vw] motion-safe:lg:py-0"
     >
       <div className="grid-12 items-end gap-y-10">
         {/* Media first on small screens (visual hook), right on desktop */}
@@ -110,13 +112,11 @@ function ProjectPanel({ project, index, media }: { project: Project; index: numb
             href={href}
             tabIndex={-1}
             aria-hidden
-            data-cursor="view"
-            data-cursor-label="Case study"
             className="block"
           >
             <div data-tilt className="relative aspect-[16/10] origin-bottom will-change-transform">
               <BrowserFrame url={frameUrl(project)}>
-                <ProjectMedia media={media} sizes="(min-width: 1024px) 52vw, 100vw" />
+                <ProjectMedia media={media} sizes="(min-width: 1024px) 40vw, 100vw" />
               </BrowserFrame>
             </div>
           </TransitionLink>
@@ -125,18 +125,26 @@ function ProjectPanel({ project, index, media }: { project: Project; index: numb
         <div className="col-span-4 md:col-span-6 lg:order-1 lg:col-span-5 xl:col-span-4">
           <p className="text-label flex justify-between text-muted">
             <span>{pad(index + 1)}</span>
-            <span>{project.year}</span>
+            <span>{filled(project.year)}</span>
           </p>
-          <h3 id={`project-${project.slug}`} className="text-h1 mt-6 [overflow-wrap:normal]">
+          <h3 id={`project-${project.slug}`} className="text-title mt-4 [overflow-wrap:normal] lg:text-[2rem]">
             {project.name}
           </h3>
           <p className="mt-4 max-w-[36ch] text-muted">{project.summary}</p>
 
           <dl className="text-label mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-line pt-4">
-            <dt className="text-muted">Role</dt>
-            <dd>{project.role}</dd>
-            <dt className="text-muted">Team</dt>
-            <dd>{teamLabel(project)}</dd>
+            {filled(project.role) && (
+              <>
+                <dt className="text-muted">Role</dt>
+                <dd>{project.role}</dd>
+              </>
+            )}
+            {filled(teamLabel(project)) && (
+              <>
+                <dt className="text-muted">Team</dt>
+                <dd>{teamLabel(project)}</dd>
+              </>
+            )}
             <dt className="text-muted">Stack</dt>
             <dd className="normal-case">
               {project.stack.slice(0, 4).join(" / ")}

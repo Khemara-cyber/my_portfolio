@@ -3,6 +3,8 @@
  * waiting for real information — search the repo for "TODO" to find them all.
  */
 
+import { filled } from "@/lib/content";
+
 export type NavItem = { label: string; href: string };
 
 export type Social = {
@@ -68,8 +70,8 @@ export const site: SiteConfig = {
     timeZone: "Asia/Phnom_Penh",
     timeZoneLabel: "ICT",
   },
-  // [TODO: email]
-  email: "todo@example.com",
+  // Every email link, the copy button and the contact form stay hidden until this is real.
+  email: "[TODO: email]",
   availability: {
     openTo: "[TODO: internship / full-time / freelance]",
     startDate: "[TODO: start date]",
@@ -104,6 +106,12 @@ export const site: SiteConfig = {
 };
 
 /** Socials that actually have a link. */
+/** The public email, or null while it's still a placeholder (email UI is hidden). */
+export const publicEmail = filled(site.email);
+
+/** True once the real CV replaces the placeholder PDF (résumé links are hidden until then). */
+export const cvReady = !site.cv.isPlaceholder;
+
 export const activeSocials = site.socials.filter(
   (s): s is Social & { href: string } => s.href !== null,
 );

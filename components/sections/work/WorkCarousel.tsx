@@ -1,29 +1,68 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { animate } from "motion/react";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { teamLabel, type Project } from "@/data/projects";
+import { filled } from "@/lib/content";
 import { EASE_OUT } from "@/lib/motion";
 import { cn, pad } from "@/lib/utils";
 
 /** Same side margin as `.shell`, so slide 1 lines up with the page grid. */
-const EDGE = "max(clamp(16px,4vw,64px),calc((100%-1440px)/2))";
+const EDGE = "max(var(--page-x), calc((100% - 1200px) / 2))";
+
+/** Autoplay: one slide every 4.5s, each change takes 400ms. */
+const SLIDE_MS = 4500;
+const CHANGE_S = 0.4;
 
 /**
  * Showcase carousel. Native horizontal scroll with snap points, so touch,
  * trackpad, keyboard (Tab moves through the cards) and screen readers all
- * work without JS. JS adds: prev/next, a counter, a progress line, and
- * mouse drag (a drag never opens a card).
+ * work without JS. JS adds: prev/next, a counter, a progress line,
+ * mouse drag (a drag never opens a card) and autoplay.
+ *
+ * Autoplay pauses while the pointer is over it, while anything inside has
+ * keyboard focus, during a drag, when it's off screen or the tab is hidden,
+ * and never runs with reduced motion. The pause button stops it for good
+ * (WCAG 2.2.2).
  */
 export function WorkCarousel({ projects }: { projects: Project[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const drag = useRef({ active: false, moved: false, x: 0, left: 0 });
+  const [paused, setPaused] = useState(false); // by the visitor (button)
+  const [held, setHeld] = useState(false); // hover / focus / drag
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting && document.visibilityState === "visible"), {
+      threshold: 0.5,
+    });
+    io.observe(el);
+    const onVis = () => {
+      if (document.visibilityState !== "visible") setVisible(false);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
 
   // Track which slide is nearest the start edge, and overall progress.
   useEffect(() => {
@@ -82,12 +121,20 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
     }
     el.dataset.dragging = "true";
     glide.current = animate(el.scrollLeft, left, {
-      duration: 0.8,
+      duration: CHANGE_S,
       ease: EASE_OUT,
       onUpdate: (v) => (el.scrollLeft = v),
       onComplete: () => delete el.dataset.dragging,
     });
   };
+
+  const playing = !paused && !held && visible && !reduced && projects.length > 1;
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setTimeout(() => go(index >= projects.length - 1 ? 0 : index + 1), SLIDE_MS);
+    return () => window.clearTimeout(id);
+    // `go` only reads refs; re-arming on index keeps exactly one timer per slide.
+  }, [playing, index, projects.length]);
 
   // Mouse drag. Touch and pen use native scrolling.
   const onPointerDown = (e: ReactPointerEvent<HTMLUListElement>) => {
@@ -118,7 +165,17 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
   };
 
   return (
-    <section aria-roledescription="carousel" aria-label="Project showcase" className="relative">
+    <section
+      aria-roledescription="carousel"
+      aria-label="Project showcase"
+      className="relative"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
+      }}
+    >
       <ul
         ref={track}
         onPointerDown={onPointerDown}
@@ -143,22 +200,20 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
             key={project.slug}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${projects.length}: ${project.name}`}
-            className="w-[86vw] shrink-0 snap-start last:snap-end md:w-[72vw] lg:w-[min(62vw,1040px)]"
+            className="w-[86vw] shrink-0 snap-start last:snap-end md:w-[68vw] lg:w-[min(56vw,800px)]"
           >
             <TransitionLink
               href={`/work/${project.slug}`}
-              data-cursor="view"
-              data-cursor-label="Open"
               className="group/card block"
             >
               <div className="aspect-[16/10] w-full">
                 <BrowserFrame url={frameUrl(project)}>
                   <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute inset-0 transition-[scale] duration-700 ease-out group-hover/card:scale-[1.03] motion-reduce:transition-none">
+                    <div className="absolute inset-0 transition-[scale] duration-150 ease-out group-hover/card:scale-[1.02] motion-reduce:transition-none">
                       <ProjectMedia
                         media={project.cover}
                         priority={i === 0}
-                        sizes="(min-width: 1024px) 62vw, (min-width: 768px) 72vw, 86vw"
+                        sizes="(min-width: 1024px) 56vw, (min-width: 768px) 68vw, 86vw"
                       />
                     </div>
                   </div>
@@ -166,12 +221,14 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
               </div>
               <div className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2">
                 <span className="text-label text-muted">{pad(i + 1)}</span>
-                <h2 className="text-h2">
+                <h2 className="text-title">
                   <span className="link-draw">{project.name}</span>
                 </h2>
-                <p className="text-label col-start-2 text-muted">
-                  {project.year} · {teamLabel(project)}
-                </p>
+                {[filled(project.year), filled(teamLabel(project))].some(Boolean) && (
+                  <p className="text-label col-start-2 text-muted">
+                    {[filled(project.year), filled(teamLabel(project))].filter(Boolean).join(" · ")}
+                  </p>
+                )}
                 <p className="col-start-2 max-w-[52ch] text-muted">{project.summary}</p>
               </div>
             </TransitionLink>
@@ -194,6 +251,17 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
           />
         </div>
         <div className="flex gap-2">
+          {!reduced && projects.length > 1 && (
+            <button
+              type="button"
+              aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+              className="flex size-12 items-center justify-center rounded-xs border border-muted transition-colors duration-150 hover:border-fg focus-visible:border-fg"
+            >
+              {paused ? <Play aria-hidden strokeWidth={1.25} className="size-4" /> : <Pause aria-hidden strokeWidth={1.25} className="size-4" />}
+            </button>
+          )}
           {(
             [
               { label: "Previous project", to: index - 1, disabled: index === 0, Icon: ArrowLeft },
@@ -207,8 +275,8 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
               disabled={disabled}
               onClick={() => go(to)}
               className={cn(
-                "flex size-12 items-center justify-center rounded-xs border border-line transition-colors duration-200",
-                "hover:border-fg disabled:opacity-40 disabled:hover:border-line",
+                "flex size-12 items-center justify-center rounded-xs border border-muted transition-colors duration-150",
+                "hover:border-fg focus-visible:border-fg disabled:opacity-40 disabled:hover:border-muted",
               )}
             >
               <Icon aria-hidden strokeWidth={1.25} className="size-4" />

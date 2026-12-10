@@ -30,5 +30,5 @@ export function ProjectMedia({
       />
     );
   }
-  return <Wireframe kind={media.placeholder ?? "dashboard"} label={media.todo ?? media.alt} className={className} />;
+  return <Wireframe kind={media.placeholder ?? "dashboard"} label={media.alt} className={className} />;
 }

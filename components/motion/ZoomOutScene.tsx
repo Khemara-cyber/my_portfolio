@@ -11,7 +11,10 @@ import { useScrollScene } from "@/components/motion/useScrollScene";
  * The HTML is the end state. Scale and offset are measured from that
  * layout, so the word always lands exactly where it belongs.
  *
- * ≥768px wide and ≥680px tall: pinned + scrubbed. Phones and short
+ * Text around the word fades with opacity only (never visibility), so the
+ * contact section is always readable by screen readers.
+ *
+ * ≥768px wide and ≥680px tall: pinned for 1.2 viewports, scrubbed 1:1. Phones and short
  * screens (where the pinned stage would clip): unpinned, gentler (1.8× → 1×).
  */
 export function ZoomOutScene({ children, className, labelledBy }: { children: ReactNode; className?: string; labelledBy: string }) {
@@ -55,9 +58,9 @@ export function ZoomOutScene({ children, className, labelledBy }: { children: Re
           scrollTrigger: {
             trigger: root,
             start: "top top",
-            end: "+=160%",
+            end: "+=120%",
             pin: stage,
-            scrub: 1,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         })
@@ -66,8 +69,8 @@ export function ZoomOutScene({ children, className, labelledBy }: { children: Re
           { scale: () => start().scale, x: () => start().x, y: () => start().y, transformOrigin: "50% 50%" },
           { scale: 1, x: 0, y: 0, ease: "power3.inOut", duration: 1 },
         )
-        .fromTo(rest, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.3, ease: "power2.out" }, 0.75)
-        .to({}, { duration: 0.25 });
+        .fromTo(rest, { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: 0.04, duration: 0.25, ease: "power2.out" }, 0.7)
+        .to({}, { duration: 0.15 });
     });
 
     mm.add("(max-width: 767px), (max-height: 679px)", () => {
@@ -75,7 +78,7 @@ export function ZoomOutScene({ children, className, labelledBy }: { children: Re
       gsap
         .timeline({ scrollTrigger: { trigger: root, start: "top 90%", end: "top 20%", scrub: true } })
         .fromTo(word, { scale: 1.8 }, { scale: 1, ease: "none", duration: 1 })
-        .fromTo(rest, { autoAlpha: 0 }, { autoAlpha: 1, ease: "none", duration: 0.4, stagger: 0.05 }, 0.5);
+        .fromTo(rest, { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.4, stagger: 0.05 }, 0.5);
     });
 
     return () => mm.revert();

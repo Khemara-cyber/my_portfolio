@@ -9,7 +9,8 @@ import { pad } from "@/lib/utils";
  *   [data-hs-track]     the row that moves on x
  *   [data-hs-panel]     panels (keyboard focus scrolls to them)
  *   [data-hs-project]   counted panels for the "01 / 03" readout
- *   [data-tilt]         media that rotates rotateX 25° → 0 as it enters
+ *   [data-tilt]         media that rotates rotateX 10° → 0 as it enters, done
+ *                       by the time it is 30% into the screen
  *   [data-hs-progress]  hairline progress bar (scaleX)
  *   [data-hs-count]     current index text
  *
@@ -38,6 +39,9 @@ export function HorizontalScroll({ children, className, labelledBy }: { children
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       root.dataset.hsReady = "true";
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      // The pin lasts as long as the row overflows, but never more than 1.5 screens:
+      // a long row simply moves a little faster than the wheel.
+      const pinLength = () => Math.min(distance(), window.innerHeight * 1.5);
 
       const tween = gsap.to(track, {
         x: () => -distance(),
@@ -45,9 +49,9 @@ export function HorizontalScroll({ children, className, labelledBy }: { children
         scrollTrigger: {
           trigger: root,
           start: "top top",
-          end: () => `+=${distance()}`,
+          end: () => `+=${pinLength()}`,
           pin: true,
-          scrub: 1,
+          scrub: true,
           invalidateOnRefresh: true,
           onUpdate(self) {
             if (progress) progress.style.transform = `scaleX(${self.progress})`;
@@ -64,12 +68,12 @@ export function HorizontalScroll({ children, className, labelledBy }: { children
         tilts.forEach((el) =>
           gsap.fromTo(
             el,
-            { rotateX: 25, yPercent: 6 },
+            { rotateX: 10, yPercent: 3 },
             {
               rotateX: 0,
               yPercent: 0,
               ease: "none",
-              scrollTrigger: { trigger: el, containerAnimation: tween, start: "left 100%", end: "left 40%", scrub: true },
+              scrollTrigger: { trigger: el, containerAnimation: tween, start: "left 100%", end: "left 70%", scrub: true },
             },
           ),
         );
@@ -96,8 +100,8 @@ export function HorizontalScroll({ children, className, labelledBy }: { children
       tilts.forEach((el) =>
         gsap.fromTo(
           el,
-          { rotateX: 18 },
-          { rotateX: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 50%", scrub: true } },
+          { rotateX: 10 },
+          { rotateX: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 70%", scrub: true } },
         ),
       );
     });

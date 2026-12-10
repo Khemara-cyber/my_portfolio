@@ -18,8 +18,8 @@ export function BrowserFrame({ url, children, className }: { url: string; childr
   );
 }
 
-/** Address shown in the frame: the live host, or a TODO. */
+/** Address shown in the frame: the live host, or just the project's slug (never a made-up domain). */
 export function frameUrl(project: { slug: string; links: { live: string | null } }) {
   if (project.links.live) return project.links.live.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  return `${project.slug} — [TODO: live URL]`;
+  return project.slug;
 }

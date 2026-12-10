@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { LocalTime } from "@/components/ui/LocalTime";
-import { activeSocials, site } from "@/data/site";
+import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
+import { filled } from "@/lib/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -13,71 +13,89 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  // [TODO: backend] set CONTACT_DELIVERY=on once lib/contact.ts delivers
+  const deliveryReady = process.env.CONTACT_DELIVERY === "on";
+  // The form needs somewhere to go: the site's own delivery, or the visitor's email app.
+  const showForm = deliveryReady || publicEmail !== null;
+
+  const status = [
+    filled(site.availability.openTo),
+    filled(site.availability.remote),
+    filled(site.availability.startDate) && `from ${site.availability.startDate}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const replyTime = filled(site.availability.replyTime);
+
   return (
-    <section aria-labelledby="contact-title" className="shell pt-[calc(var(--nav-h)+clamp(64px,12vh,144px))] pb-24 md:pb-32">
-      <p className="text-label text-muted">(03) — Contact</p>
-      <h1 id="contact-title" className="text-display-xl mt-8">
-        Let&rsquo;s <em className="text-accent-ink">talk</em>.
-      </h1>
+    <div className="shell page-top pb-(--section-y)">
+      <div className="grid-12 gap-y-14">
+        <section aria-labelledby="contact-title" className={showForm ? "col-span-4 md:col-span-8 lg:col-span-5" : "col-span-4 md:col-span-6"}>
+          <h1 id="contact-title" className="text-h1">
+            Contact
+          </h1>
+          <p className="mt-5 max-w-[40ch] text-[1.0625rem] leading-[1.6] text-muted">
+            {showForm
+              ? "Questions about my work, a role or a project. Email is quickest; the form works too."
+              : "Questions about my work, a role or a project: reach me through the links below."}
+          </p>
 
-      <div className="grid-12 mt-16 gap-y-16 md:mt-24">
-        {/* Direct channels */}
-        <InView variant="fade" className="col-span-4 md:col-span-8 lg:col-span-4">
-          <div className="flex flex-col gap-10">
-            <div>
-              <p className="text-label text-muted">Email</p>
-              <CopyEmail email={site.email} className="mt-2 text-[clamp(1.25rem,2vw,1.5rem)] leading-tight" />
-            </div>
-            <div>
-              <p className="text-label text-muted">Status</p>
-              <p className="mt-2">{site.availability.openTo}</p>
-              <p className="mt-1 text-muted">
-                {site.availability.remote} · From {site.availability.startDate}
-              </p>
-            </div>
-            <div>
-              <p className="text-label text-muted">Local time</p>
-              <p className="mt-2">
-                <LocalTime /> <span className="text-muted">in {site.location.city}</span>
-              </p>
-              <p className="text-label mt-1 text-muted">{site.availability.replyTime}</p>
-            </div>
-            <div>
-              <p className="text-label text-muted">Elsewhere</p>
-              <ul className="mt-1">
-                {activeSocials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-2"
-                    >
-                      <span className="link-draw">{s.label}</span>
-                      <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
-                      <span className="sr-only">(opens in a new tab)</span>
+          <InView variant="fade">
+          <dl className="mt-10 flex flex-col divide-y divide-line border-y border-line">
+            {publicEmail && (
+              <div className="py-4">
+                <dt className="text-label text-muted">Email</dt>
+                <dd className="mt-1.5">
+                  <CopyEmail email={publicEmail} className="text-[1.25rem] leading-tight" />
+                </dd>
+              </div>
+            )}
+            {status && (
+              <div className="py-4">
+                <dt className="text-label text-muted">Available for</dt>
+                <dd className="mt-1.5">{status}</dd>
+              </div>
+            )}
+            {(activeSocials.length > 0 || cvReady) && (
+              <div className="py-4">
+                <dt className="text-label text-muted">Elsewhere</dt>
+                <dd className="mt-0.5 flex flex-wrap gap-x-6">
+                  {activeSocials.map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="u-link inline-flex min-h-11 items-center">
+                      {s.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
-                  </li>
-                ))}
-                <li>
-                  <a href={site.cv.href} download={site.cv.fileName} className="inline-flex min-h-11 items-center gap-2">
-                    <span className="link-draw">Résumé</span>
-                    <ArrowDown aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
-                    <span className="sr-only">(PDF download)</span>
-                  </a>
-                </li>
-              </ul>
+                  ))}
+                  {cvReady && (
+                    <a href={site.cv.href} download={site.cv.fileName} className="u-link inline-flex min-h-11 items-center">
+                      Résumé<span className="sr-only"> (PDF)</span>
+                    </a>
+                  )}
+                </dd>
+              </div>
+            )}
+            <div className="py-4">
+              <dt className="text-label text-muted">Local time, {site.location.city}</dt>
+              <dd className="mt-1.5">
+                <LocalTime />
+                {replyTime && <span className="block text-[0.9375rem] text-muted">{replyTime}</span>}
+              </dd>
             </div>
-          </div>
-        </InView>
+          </dl>
+          </InView>
+        </section>
 
-        {/* Form */}
-        <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6">
-          <h2 className="text-h2 mb-10">Send a message</h2>
-          {/* [TODO: backend] set CONTACT_DELIVERY=on once lib/contact.ts delivers */}
-          <ContactForm email={site.email} deliveryReady={process.env.CONTACT_DELIVERY === "on"} />
-        </div>
+        {showForm && (
+          <section aria-labelledby="form-title" className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
+            <h2 id="form-title" className="text-h2">
+              Send a message
+            </h2>
+            <InView delay={0.05}>
+              <ContactForm email={publicEmail} deliveryReady={deliveryReady} className="mt-8" />
+            </InView>
+          </section>
+        )}
       </div>
-    </section>
+    </div>
   );
 }

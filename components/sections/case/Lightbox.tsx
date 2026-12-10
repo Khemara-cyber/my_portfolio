@@ -85,7 +85,7 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
                   initial={{ opacity: 0, x: dir * 40 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: dir * -40 }}
-                  transition={{ duration: 0.45, ease: EASE_OUT }}
+                  transition={{ duration: 0.3, ease: EASE_OUT }}
                   className="pointer-events-auto flex max-h-full w-full flex-col items-center"
                 >
                   <div
@@ -145,8 +145,6 @@ export function LightboxTrigger({
     <button
       type="button"
       onClick={() => open(index)}
-      data-cursor="view"
-      data-cursor-label="Enlarge"
       className={cn("group/lb relative block w-full text-left", className)}
     >
       {children}

@@ -49,7 +49,7 @@ export function CopyEmail({ email, className }: { email: string; className?: str
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.4, ease: EASE_OUT }}
+              transition={{ duration: 0.25, ease: EASE_OUT }}
               className="text-label flex items-center gap-3 rounded-xs border border-line bg-surface px-4 py-3 text-fg"
             >
               <span aria-hidden className="size-1.5 rotate-45 bg-accent" />

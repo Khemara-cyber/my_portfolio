@@ -6,19 +6,13 @@ import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { getNextProject, getProject, projects, teamLabel } from "@/data/projects";
+import { filled, isTodo } from "@/lib/content";
 import { cn, pad } from "@/lib/utils";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { projectJsonLd } from "@/lib/seo";
 
-/** Copy that is still a placeholder reads as a note, not as finished prose. */
-function isTodo(text: string) {
-  return text.trim().startsWith("[TODO");
-}
-
 function Copy({ text, className }: { text: string; className?: string }) {
-  return (
-    <p className={cn("max-w-[62ch]", isTodo(text) ? "text-label text-muted" : "text-h3", className)}>{text}</p>
-  );
+  return <p className={cn("max-w-[62ch] text-[1.1875rem] leading-[1.55]", className)}>{text}</p>;
 }
 
 /** One editorial row: numbered label on the left, content on the right. */
@@ -44,23 +38,26 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
   const gallery = project.gallery.map((m) => ({ ...m, placeholder: m.placeholder ?? project.cover.placeholder }));
   const media = [project.cover, ...gallery];
 
+  // Placeholder facts, links and chapters are left out until they're written.
   const meta = [
-    { term: "Role", value: project.role },
-    { term: "Team", value: teamLabel(project) },
-    { term: "Year", value: project.year },
-    { term: "Duration", value: project.duration },
-  ];
+    { term: "Role", value: filled(project.role) },
+    { term: "Team", value: filled(teamLabel(project)) },
+    { term: "Year", value: filled(project.year) },
+    { term: "Duration", value: filled(project.duration) },
+  ].filter((m): m is { term: string; value: string } => Boolean(m.value));
 
   const links = [
-    { label: "Live site", href: project.links.live, todo: "[TODO: live URL]" },
-    { label: "Source code", href: project.links.github, todo: "[TODO: GitHub repo]" },
-  ];
+    { label: "Live site", href: project.links.live },
+    { label: "Source code", href: project.links.github },
+  ].filter((l): l is { label: string; href: string } => Boolean(l.href));
+
+  const prose = (title: string, text: string) => (isTodo(text) ? [] : [{ title, body: <Copy text={text} /> }]);
 
   const chapters: { title: string; body: React.ReactNode }[] = [
-    { title: "Overview", body: <Copy text={project.overview} /> },
-    { title: "Problem", body: <Copy text={project.problem} /> },
-    { title: "Approach", body: <Copy text={project.approach} /> },
-    { title: "Solution", body: <Copy text={project.solution} /> },
+    ...prose("Overview", project.overview),
+    ...prose("Problem", project.problem),
+    ...prose("Approach", project.approach),
+    ...prose("Solution", project.solution),
     {
       title: "Key features",
       body: (
@@ -101,8 +98,8 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
           },
         ]
       : []),
-    { title: "Result", body: <Copy text={project.result} /> },
-    { title: "What I learned", body: <Copy text={project.learned} /> },
+    ...prose("Result", project.result),
+    ...prose("What I learned", project.learned),
   ];
 
   return (
@@ -115,23 +112,22 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
             <ArrowLeft
               aria-hidden
               strokeWidth={1.25}
-              className="size-3.5 transition-transform duration-500 ease-out group-hover/back:-translate-x-0.5"
+              className="size-3.5 transition-transform duration-150 ease-out group-hover/back:-translate-x-0.5"
             />
             All work
           </TransitionLink>
 
-          <p className="text-label mt-12 text-muted md:mt-16">
+          <p className="text-label mt-10 text-muted md:mt-12">
             Case study {pad(number)} <span aria-hidden>/</span>
             <span className="sr-only">of</span> {pad(projects.length)}
           </p>
-          <h1 className="text-display-xl mt-6 [overflow-wrap:normal]">{project.name}</h1>
+          <h1 className="text-h1 mt-5 [overflow-wrap:normal]">{project.name}</h1>
 
           <div className="grid-12 mt-10 gap-y-8 md:mt-14">
             <p className="text-h3 col-span-4 max-w-[36ch] md:col-span-5 lg:col-span-6">{project.summary}</p>
             <ul className="col-span-4 flex flex-col gap-1 md:col-span-3 md:items-end lg:col-span-4 lg:col-start-9">
               {links.map((l) => (
                 <li key={l.label}>
-                  {l.href ? (
                     <a
                       href={l.href}
                       target="_blank"
@@ -142,32 +138,21 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
                       <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
-                  ) : (
-                    <span className="text-label inline-flex min-h-11 items-center text-muted">
-                      {l.label}: {l.todo}
-                    </span>
-                  )}
                 </li>
               ))}
             </ul>
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 border-t border-line md:mt-16 md:grid-cols-4">
-            {meta.map((m, i) => (
-              <div
-                key={m.term}
-                className={cn(
-                  "border-line py-6 pr-4",
-                  i % 2 === 1 && "border-l pl-4 md:pl-6",
-                  i >= 2 && "border-t md:border-t-0",
-                  i === 2 && "md:border-l md:pl-6",
-                )}
-              >
-                <dt className="text-label text-muted">{m.term}</dt>
-                <dd className={cn("mt-2", isTodo(m.value) && "text-label text-muted")}>{m.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {meta.length > 0 && (
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 border-t border-line md:mt-12 md:grid-cols-4">
+              {meta.map((m) => (
+                <div key={m.term} className="py-5">
+                  <dt className="text-label text-muted">{m.term}</dt>
+                  <dd className="mt-1.5">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <div className="border-t border-line py-6">
             <p className="text-label text-muted">Stack</p>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -186,7 +171,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
             <LightboxTrigger index={0} label={project.cover.alt}>
               <div className="aspect-[16/10] w-full">
                 <BrowserFrame url={frameUrl(project)}>
-                  <ProjectMedia media={project.cover} priority sizes="(min-width: 1504px) 1440px, 92vw" />
+                  <ProjectMedia media={project.cover} priority sizes="(min-width: 1328px) 1200px, 92vw" />
                 </BrowserFrame>
               </div>
             </LightboxTrigger>
@@ -206,20 +191,18 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         <nav aria-label="Next project" className="border-t border-line">
           <TransitionLink
             href={`/work/${next.slug}`}
-            className="group/next shell grid-12 items-center gap-y-8 py-20 md:py-28"
-            data-cursor="view"
-            data-cursor-label="Next"
+            className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-20"
           >
             <div className="col-span-4 md:col-span-5 lg:col-span-7">
               <p className="text-label text-muted">Next project</p>
-              <p className="text-display-xl mt-6 transition-colors duration-500 group-hover/next:text-accent-ink [overflow-wrap:normal]">
+              <p className="text-h1 mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
                 {next.name}
               </p>
               <p className="mt-4 max-w-[44ch] text-muted">{next.summary}</p>
             </div>
             <div className="col-span-4 md:col-span-3 lg:col-span-5">
               <div className="relative aspect-[16/10] overflow-hidden border border-line">
-                <div className="absolute inset-0 transition-[scale] duration-700 ease-out group-hover/next:scale-[1.04] motion-reduce:transition-none">
+                <div className="absolute inset-0 transition-[scale] duration-150 ease-out group-hover/next:scale-[1.02] motion-reduce:transition-none">
                   <ProjectMedia media={next.cover} sizes="(min-width: 1024px) 40vw, 92vw" />
                 </div>
               </div>

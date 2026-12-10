@@ -53,7 +53,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
       if (!fine || reduced) return;
 
-      const lenis = new LenisCtor({ lerp: 0.1, stopInertiaOnNavigate: true });
+      const lenis = new LenisCtor({ lerp: 0.15, stopInertiaOnNavigate: true });
       lenisRef.current = lenis;
 
       lenis.on("scroll", ScrollTrigger.update);

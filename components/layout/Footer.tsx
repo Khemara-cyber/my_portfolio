@@ -3,7 +3,8 @@ import { BackToTop } from "@/components/ui/BackToTop";
 import { KhmerDivider } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { activeSocials, site } from "@/data/site";
+import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
+import { filled } from "@/lib/content";
 import { pad } from "@/lib/utils";
 
 const linkCls = "group/f inline-flex min-h-11 items-center gap-1.5 text-fg";
@@ -18,16 +19,21 @@ export function Footer() {
             <p className="mt-4 max-w-[40ch] text-muted">
               {site.role} in {site.location.city}.
             </p>
-            <p className="text-label mt-6 flex items-center gap-3">
-              <span aria-hidden className="size-1.5 rotate-45 bg-accent" />
-              {site.availability.openTo}
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="link-draw mt-4 inline-flex min-h-11 items-center break-all"
-            >
-              {site.email}
-            </a>
+            {filled(site.availability.openTo) && (
+              <p className="text-label mt-6 flex items-center gap-3">
+                <span aria-hidden className="size-1.5 rotate-45 bg-accent" />
+                {site.availability.openTo}
+              </p>
+            )}
+            {publicEmail ? (
+              <a href={`mailto:${publicEmail}`} className="link-draw mt-4 inline-flex min-h-11 items-center break-all">
+                {publicEmail}
+              </a>
+            ) : (
+              <TransitionLink href="/contact" className="link-draw mt-4 inline-flex min-h-11 items-center">
+                Send a message
+              </TransitionLink>
+            )}
           </div>
 
           <nav aria-label="Footer" className="col-span-2 md:col-span-2 lg:col-span-2 lg:col-start-8">
@@ -51,18 +57,20 @@ export function Footer() {
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
                     <span className="link-draw">{s.label}</span>
-                    <ArrowUpRight strokeWidth={1.25} className="size-3.5 text-muted transition-colors duration-200 group-hover/f:text-accent-ink" aria-hidden />
+                    <ArrowUpRight strokeWidth={1.25} className="size-3.5 text-muted transition-colors duration-150 group-hover/f:text-accent-ink" aria-hidden />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>
               ))}
+              {cvReady && (
               <li>
                 <a href={site.cv.href} download={site.cv.fileName} className={linkCls}>
                   <span className="link-draw">Résumé</span>
-                  <ArrowDown strokeWidth={1.25} className="size-3.5 text-muted transition-colors duration-200 group-hover/f:text-accent-ink" aria-hidden />
+                  <ArrowDown strokeWidth={1.25} className="size-3.5 text-muted transition-colors duration-150 group-hover/f:text-accent-ink" aria-hidden />
                   <span className="sr-only">(PDF download)</span>
                 </a>
               </li>
+              )}
             </ul>
           </div>
 
