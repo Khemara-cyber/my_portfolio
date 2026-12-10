@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowDown } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { ButtonLink } from "@/components/ui/Button";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import Link from "next/link";
@@ -85,15 +83,16 @@ export function Nav() {
               <LocalTime className="text-label hidden text-muted xl:inline" withZone={false} />
               <ThemeToggle />
               {cvReady && (
-                <ButtonLink
+                <a
                   href={site.cv.href}
                   download={site.cv.fileName}
-                  variant="outline"
-                  icon={<ArrowDown strokeWidth={1.25} />}
-                  srHint="(PDF download)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 border border-muted px-4 text-[0.875rem] text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
                 >
-                  Résumé
-                </ButtonLink>
+                  Résumé <span aria-hidden>↓</span>
+                  <span className="sr-only">(PDF, opens in a new tab)</span>
+                </a>
               )}
             </div>
           </div>

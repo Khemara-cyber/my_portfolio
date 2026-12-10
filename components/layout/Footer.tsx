@@ -1,6 +1,5 @@
 import { ArrowDown } from "lucide-react";
 import { InView } from "@/components/motion/InView";
-import { BackToTop } from "@/components/ui/BackToTop";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CurrentYear } from "@/components/ui/CurrentYear";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
@@ -21,7 +20,7 @@ const PAGES = [{ label: "Home", href: "/" }, ...site.nav];
  * Site footer on its own --surface band (the single contact call-to-action
  * is the zoom-out section on Home, so the footer doesn't repeat one):
  *   1. who I am · pages · contact · follow (12-col grid; 2×2 on phones)
- *   2. copyright, Khmer ornament, Phnom Penh time + back to top
+ *   2. copyright, Khmer ornament, live Phnom Penh time
  * Empty items (unset socials, missing CV) are left out.
  */
 export function Footer() {
@@ -97,13 +96,10 @@ export function Footer() {
             &copy; <CurrentYear /> {site.name.full}. All rights reserved.
           </p>
           <KhmerMotif className="text-muted opacity-50 md:justify-self-center" size="h-4 w-24" />
-          <div className="flex items-center gap-6 md:justify-self-end">
-            <p className="tabular-nums">
-              <LocalTime /> <span className="sr-only">in </span>
-              <span>{site.location.city}</span>
-            </p>
-            <BackToTop />
-          </div>
+          <p className="tabular-nums md:justify-self-end">
+            <LocalTime /> <span className="sr-only">in </span>
+            <span>{site.location.city}</span>
+          </p>
         </div>
       </InView>
     </footer>

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowDown, ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
@@ -133,16 +133,22 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                   <ArrowUpRight strokeWidth={1.25} className="size-3.5" aria-hidden />
                 </a>
               ))}
-              {cvReady && (
-                <a href={site.cv.href} download={site.cv.fileName} className="inline-flex min-h-11 items-center gap-1 text-label">
-                  Résumé
-                  <ArrowDown strokeWidth={1.25} className="size-3.5" aria-hidden />
-                </a>
-              )}
             </div>
             <p className="text-label text-muted">
               {site.location.city}, {site.location.countryCode} · <LocalTime withZone={false} />
             </p>
+            {cvReady && (
+              <a
+                href={site.cv.href}
+                download={site.cv.fileName}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 w-full items-center justify-center gap-2 border border-muted text-[0.9375rem] text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
+              >
+                Résumé <span aria-hidden>↓</span>
+                <span className="sr-only">(PDF, opens in a new tab)</span>
+              </a>
+            )}
           </motion.div>
         </motion.div>
       )}
