@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -18,36 +18,18 @@ const linkCls =
 const PAGES = [{ label: "Home", href: "/" }, ...site.nav];
 
 /**
- * Site footer, the closing of every page, on its own --surface band:
- *   1. a closing line + "Get in touch"
- *   2. who I am · pages · contact · follow (12-col grid; 2×2 on phones)
- *   3. copyright, Khmer ornament, Phnom Penh time + back to top
+ * Site footer on its own --surface band (the single contact call-to-action
+ * is the zoom-out section on Home, so the footer doesn't repeat one):
+ *   1. who I am · pages · contact · follow (12-col grid; 2×2 on phones)
+ *   2. copyright, Khmer ornament, Phnom Penh time + back to top
  * Empty items (unset socials, missing CV) are left out.
  */
 export function Footer() {
   return (
     <footer className="border-t border-line bg-surface">
-      <InView variant="fade" className="shell pt-24 pb-8">
-        {/* Row 1: closing line */}
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-[18ch] font-display text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.25rem]">
-            Let&rsquo;s build something <em className="text-accent-ink">together</em>.
-          </p>
-          <Link
-            href="/contact"
-            className="group/cta inline-flex min-h-12 shrink-0 items-center gap-3 self-start rounded-xs bg-accent px-6 text-label text-on-accent transition-colors duration-150 hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg lg:self-auto"
-          >
-            Get in touch
-            <ArrowUpRight
-              aria-hidden
-              strokeWidth={1.25}
-              className="size-4 transition-transform duration-150 ease-out group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-            />
-          </Link>
-        </div>
-
-        {/* Row 2: four columns */}
-        <div className="grid-12 mt-12 gap-y-10 border-t border-line pt-12 md:mt-16 md:pt-16">
+      <InView variant="fade" className="shell pt-16 pb-8">
+        {/* Four columns */}
+        <div className="grid-12 gap-y-10">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <p className="font-display text-[1.5rem] leading-tight tracking-[-0.01em]">{site.name.full}</p>
             <p className="mt-3 max-w-[32ch] text-[0.9375rem] text-muted">
@@ -109,8 +91,8 @@ export function Footer() {
           )}
         </div>
 
-        {/* Row 3: bottom bar */}
-        <div className="mt-16 grid items-center gap-4 border-t border-line pt-6 text-[0.8125rem] text-muted md:mt-20 md:grid-cols-[1fr_auto_1fr]">
+        {/* Bottom bar */}
+        <div className="mt-12 grid items-center gap-4 border-t border-line pt-6 text-[0.8125rem] text-muted md:mt-16 md:grid-cols-[1fr_auto_1fr]">
           <p>
             &copy; <CurrentYear /> {site.name.full}. All rights reserved.
           </p>
