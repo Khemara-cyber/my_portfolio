@@ -85,7 +85,6 @@ export function Nav() {
               {cvReady && (
                 <a
                   href={site.cv.href}
-                  download={site.cv.fileName}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 border border-muted px-4 text-[0.875rem] text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
