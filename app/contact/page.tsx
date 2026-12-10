@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/sections/contact/ContactForm";
+import { CopyEmail } from "@/components/ui/CopyEmail";
+import { LocalTime } from "@/components/ui/LocalTime";
+import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
+import { filled } from "@/lib/content";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
+  title: "Contact",
+  description: `Get in touch with ${site.name.short}, a full-stack engineer in ${site.location.city}.`,
+};
+
+export default function ContactPage() {
+  // [TODO: backend] set CONTACT_DELIVERY=on once lib/contact.ts delivers
+  const deliveryReady = process.env.CONTACT_DELIVERY === "on";
+  // The form needs somewhere to go: the site's own delivery, or the visitor's email app.
+  const showForm = deliveryReady || publicEmail !== null;
+
+  const status = [
+    filled(site.availability.openTo),
+    filled(site.availability.remote),
+    filled(site.availability.startDate) && `from ${site.availability.startDate}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const replyTime = filled(site.availability.replyTime);
+
+  return (
+    <div className="shell page-top pb-(--section-y)">
+      <div className="grid-12 gap-y-14">
+        <section aria-labelledby="contact-title" className={showForm ? "col-span-4 md:col-span-8 lg:col-span-5" : "col-span-4 md:col-span-6"}>
+          <h1 id="contact-title" className="text-h1">
+            Contact
+          </h1>
+          <p className="mt-5 max-w-[40ch] text-[1.0625rem] leading-[1.6] text-muted">
+            {showForm
+              ? "Questions about my work, a role or a project. Email is quickest; the form works too."
+              : "Questions about my work, a role or a project: reach me through the links below."}
+          </p>
+
+          <dl className="mt-10 flex flex-col divide-y divide-line border-y border-line">
+            {publicEmail && (
+              <div className="py-4">
+                <dt className="text-label text-muted">Email</dt>
+                <dd className="mt-1.5">
+                  <CopyEmail email={publicEmail} className="text-[1.25rem] leading-tight" />
+                </dd>
+              </div>
+            )}
+            {status && (
+              <div className="py-4">
+                <dt className="text-label text-muted">Available for</dt>
+                <dd className="mt-1.5">{status}</dd>
+              </div>
+            )}
+            {(activeSocials.length > 0 || cvReady) && (
+              <div className="py-4">
+                <dt className="text-label text-muted">Elsewhere</dt>
+                <dd className="mt-0.5 flex flex-wrap gap-x-6">
+                  {activeSocials.map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="u-link inline-flex min-h-11 items-center">
+                      {s.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ))}
+                  {cvReady && (
+                    <a href={site.cv.href} download={site.cv.fileName} className="u-link inline-flex min-h-11 items-center">
+                      Résumé<span className="sr-only"> (PDF)</span>
+                    </a>
+                  )}
+                </dd>
+              </div>
+            )}
+            <div className="py-4">
+              <dt className="text-label text-muted">Local time, {site.location.city}</dt>
+              <dd className="mt-1.5">
+                <LocalTime />
+                {replyTime && <span className="block text-[0.9375rem] text-muted">{replyTime}</span>}
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        {showForm && (
+          <section aria-labelledby="form-title" className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
+            <h2 id="form-title" className="text-h2">
+              Send a message
+            </h2>
+            <ContactForm email={publicEmail} deliveryReady={deliveryReady} className="mt-8" />
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}
