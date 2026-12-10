@@ -11,7 +11,7 @@ const cvFile = join(process.cwd(), "public/cv/khemara-cv.pdf");
 const cvFileReady = existsSync(cvFile) && !readFileSync(cvFile).includes("[TODO]");
 
 const nextConfig: NextConfig = {
-  env: { CV_FILE_READY: String(cvFileReady) },
+  env: { CV_FILE_READY: String(cvFileReady), BUILD_YEAR: String(new Date().getFullYear()) },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

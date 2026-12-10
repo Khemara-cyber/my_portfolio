@@ -3,6 +3,7 @@ import { InView } from "@/components/motion/InView";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { LocalTime } from "@/components/ui/LocalTime";
+import { SocialIcons } from "@/components/ui/SocialIcons";
 import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
 import { filled } from "@/lib/content";
 
@@ -65,13 +66,8 @@ export default function ContactPage() {
             {(activeSocials.length > 0 || cvReady) && (
               <div className="py-4">
                 <dt className="text-label text-muted">Elsewhere</dt>
-                <dd className="mt-0.5 flex flex-wrap gap-x-6">
-                  {activeSocials.map((s) => (
-                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="u-link inline-flex min-h-11 items-center">
-                      {s.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ))}
+                <dd className="mt-0.5 flex flex-wrap items-center gap-x-6">
+                  <SocialIcons size="sm" />
                   {cvReady && (
                     <a href={site.cv.href} download={site.cv.fileName} className="u-link inline-flex min-h-11 items-center">
                       Résumé<span className="sr-only"> (PDF)</span>

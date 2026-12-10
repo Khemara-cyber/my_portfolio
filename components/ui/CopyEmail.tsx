@@ -11,7 +11,16 @@ import { cn } from "@/lib/utils";
  * If the clipboard is blocked it falls back to opening the mail app.
  * The toast is announced politely to screen readers.
  */
-export function CopyEmail({ email, className }: { email: string; className?: string }) {
+export function CopyEmail({
+  email,
+  className,
+  compact = false,
+}: {
+  email: string;
+  className?: string;
+  /** Just a small "Copy" button, no icon and no address (the footer shows the address as a mailto link) */
+  compact?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
 
@@ -35,9 +44,16 @@ export function CopyEmail({ email, className }: { email: string; className?: str
         onClick={copy}
         className={cn("group/copy inline-flex min-h-11 max-w-full items-center gap-4 text-left", className)}
       >
-        <span className="link-draw break-all">{email}</span>
-        <span className="text-label inline-flex shrink-0 items-center gap-1.5 text-muted transition-colors duration-200 group-hover/copy:text-accent-ink">
-          {copied ? <Check aria-hidden strokeWidth={1.25} className="size-3.5" /> : <Copy aria-hidden strokeWidth={1.25} className="size-3.5" />}
+        {compact ? <span className="sr-only">Copy email address</span> : <span className="link-draw break-all">{email}</span>}
+        <span
+          aria-hidden={compact || undefined}
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1.5 text-muted transition-colors duration-150 group-hover/copy:text-accent-ink group-focus-visible/copy:text-accent-ink",
+            compact ? "text-[0.8125rem] underline decoration-line underline-offset-4" : "text-label",
+          )}
+        >
+          {!compact &&
+            (copied ? <Check aria-hidden strokeWidth={1.25} className="size-3.5" /> : <Copy aria-hidden strokeWidth={1.25} className="size-3.5" />)}
           {copied ? "Copied" : "Copy"}
         </span>
       </button>

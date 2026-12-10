@@ -7,11 +7,12 @@ import { filled } from "@/lib/content";
 
 export type NavItem = { label: string; href: string };
 
+export type SocialNetwork = "Facebook" | "Instagram" | "Telegram" | "LinkedIn" | "GitHub";
+
 export type Social = {
-  label: string;
-  /** null = not provided yet; hidden in the UI until filled in */
+  label: SocialNetwork;
+  /** null = not provided yet; the icon is hidden until it's filled in */
   href: string | null;
-  handle: string;
 };
 
 export type SiteConfig = {
@@ -87,16 +88,13 @@ export const site: SiteConfig = {
     fileName: "Srun-Chankhemara-CV.pdf",
     isPlaceholder: false,
   },
+  // Paste a full URL to show that icon (footer and contact page); null hides it.
   socials: [
-    {
-      label: "GitHub",
-      href: "https://github.com/SrunChankhemara25",
-      handle: "SrunChankhemara25",
-    },
-    // [TODO: LinkedIn URL]
-    { label: "LinkedIn", href: null, handle: "[TODO]" },
-    // [TODO: Telegram URL]
-    { label: "Telegram", href: null, handle: "[TODO]" },
+    { label: "Facebook", href: null }, // e.g. "https://www.facebook.com/your.name"
+    { label: "Instagram", href: null }, // e.g. "https://www.instagram.com/yourname"
+    { label: "Telegram", href: null }, // e.g. "https://t.me/yourname"
+    { label: "LinkedIn", href: null }, // e.g. "https://www.linkedin.com/in/yourname"
+    { label: "GitHub", href: "https://github.com/SrunChankhemara25" },
   ],
   nav: [
     { label: "Work", href: "/work" },
