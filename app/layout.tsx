@@ -3,10 +3,15 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { Cursor } from "@/components/motion/Cursor";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { InlineScript } from "@/components/ui/InlineScript";
 import { THEME_COLORS, themeScript } from "@/lib/theme";
 import { site } from "@/data/site";
+import { introScript } from "@/lib/intro";
+import { Preloader } from "@/components/motion/Preloader";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -52,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <meta name="theme-color" content={THEME_COLORS.dark} suppressHydrationWarning />
-        <InlineScript html={themeScript} />
+        <InlineScript html={themeScript + ";" + introScript} />
         {/* Without JS, scroll reveals would stay at their hidden first frame */}
         <noscript>
           <style>{`[data-inview]{opacity:1!important;transform:none!important}`}</style>
@@ -60,12 +65,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <MotionProvider>
-          <SkipLink />
-          <Nav />
-          <main id="content" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
+        <SmoothScroll>
+          <PageTransition>
+            <Preloader />
+            <SkipLink />
+            <Nav />
+            <main id="content" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+            <Cursor />
+          </PageTransition>
+        </SmoothScroll>
         </MotionProvider>
       </body>
     </html>

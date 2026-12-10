@@ -1,83 +1,82 @@
+import { ArrowUpRight } from "lucide-react";
 import { ZoomInScene } from "@/components/motion/ZoomInScene";
-import { hasMedia, ProjectMedia } from "@/components/ui/ProjectMedia";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
+import { ButtonLink } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { featuredProject as project, teamLabel } from "@/data/projects";
-import { filled } from "@/lib/content";
 
 /**
- * NexHire. A compact two-column introduction: what it is on the left,
- * what it does and what it's built with on the right. The screenshot
- * (once there is one) sits below at its own aspect ratio, capped at
- * ~520px tall, and settles in with the site's one small zoom.
+ * (03) Featured project — the zoom-in scene. The HTML is the END state
+ * (full-bleed frame with text on top), so without JS or with reduced
+ * motion it still reads correctly. On phones it's a normal stacked card.
  */
 export function FeaturedProject() {
-  const href = `/work/${project.slug}`;
-  const cover = hasMedia(project.cover) ? project.cover : null;
-
-  const facts = [
-    { term: "Role", value: filled(project.role) },
-    { term: "Team", value: filled(teamLabel(project)) },
-    { term: "Year", value: filled(project.year) },
-    { term: "Stack", value: project.stack.join(", ") },
-  ].filter((f): f is { term: string; value: string } => f.value !== null);
-
   return (
-    <ZoomInScene labelledBy="featured-title" className="border-t border-line">
-      <div className="shell section-y">
-        <div className="grid-12 gap-y-10">
-          <div className="col-span-4 md:col-span-8 lg:col-span-5">
-            <p className="text-label text-muted">Featured project</p>
-            <h2 id="featured-title" className="text-h1 mt-4">
-              {project.name}
-            </h2>
-            <p className="mt-4 max-w-[36ch] text-[1.125rem] leading-[1.5]">{project.summary}</p>
-            <TransitionLink href={href} className="u-link mt-6 inline-flex min-h-11 items-center">
-              Read the case study
-            </TransitionLink>
-          </div>
+    <ZoomInScene labelledBy="featured-title" className="relative">
+      <div data-zoom-stage className="relative md:h-svh md:overflow-hidden">
+        {/* Intro heading — visible while the frame is small */}
+        <div
+          data-zoom-intro
+          // Reduced motion shows the finished, full-bleed state, where this
+          // pre-zoom heading would sit on top of the frame — so it's hidden.
+          className="shell relative z-(--z-content) flex items-end justify-between gap-6 pb-8 md:absolute md:inset-x-0 md:top-0 md:h-[20svh] md:pb-4 md:motion-reduce:hidden"
+        >
+          <p className="text-label text-muted">(03) — Featured project</p>
+          <p className="text-label hidden text-muted md:block">Scroll to open</p>
+        </div>
 
-          <div className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
-            <p className="max-w-[60ch] text-muted">{project.overview}</p>
-
-            <h3 className="text-label mt-8 text-muted">Key features</h3>
-            <ul className="mt-3 grid gap-x-8 border-t border-line sm:grid-cols-2">
-              {project.features.map((f) => (
-                <li key={f} className="border-b border-line py-2.5 text-[0.9375rem]">
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <dl className="mt-8 grid gap-2 text-[0.9375rem]">
-              {facts.map((f) => (
-                <div key={f.term} className="grid grid-cols-[4.5rem_1fr] gap-4">
-                  <dt className="text-label pt-[0.2em] text-muted">{f.term}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+        {/* The frame */}
+        <div className="shell md:absolute md:inset-0 md:max-w-none md:px-0">
+          <div
+            data-zoom-frame
+            data-cursor="view"
+            data-cursor-label="Case study"
+            className="relative aspect-[16/10] w-full will-change-transform md:aspect-auto md:h-full"
+          >
+            <BrowserFrame url={frameUrl(project)}>
+              <div data-zoom-media className="absolute inset-0">
+                <ProjectMedia media={project.cover} sizes="100vw" />
+              </div>
+            </BrowserFrame>
           </div>
         </div>
 
-        {cover && (
-          <div className="mt-12 md:mt-16">
-            {/* Duplicate of the text link above, so it's skipped by keyboard and screen readers */}
-            <TransitionLink
-              href={href}
-              tabIndex={-1}
-              aria-hidden
-              data-zoom-frame
-              className="group relative mx-auto block w-full overflow-hidden bg-surface"
-              style={{ aspectRatio: cover.ratio, maxWidth: `min(100%, calc(520px * ${cover.ratio}))` }}
-            >
-              <ProjectMedia
-                media={cover}
-                sizes="(min-width: 1320px) 1200px, 92vw"
-                className="transition-[filter] duration-150 group-hover:brightness-105"
-              />
-            </TransitionLink>
+        {/* Lands on the full-screen frame. Scrim keeps text AA on any image. */}
+        <div className="pointer-events-none relative z-(--z-content) md:absolute md:inset-0 md:flex md:items-end">
+          <div
+            data-zoom-content
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 hidden h-[70%] bg-gradient-to-t from-bg via-bg/85 to-transparent md:block"
+          />
+          <div className="shell pointer-events-auto relative pt-10 pb-4 md:pb-16">
+            <div className="grid-12 items-end gap-y-8">
+              <div className="col-span-4 md:col-span-5 lg:col-span-6">
+                <p data-zoom-content className="text-label text-muted">
+                  {project.year} · {project.role}
+                </p>
+                <h2 id="featured-title" data-zoom-content className="text-display-xl mt-4">
+                  {project.name}
+                </h2>
+              </div>
+              <div className="col-span-4 md:col-span-3 lg:col-span-5 lg:col-start-8">
+                <p data-zoom-content className="max-w-[44ch] text-muted">
+                  {project.overview}
+                </p>
+                <p data-zoom-content className="text-label mt-6 text-muted">
+                  {teamLabel(project)} · {project.stack.slice(0, 4).join(" / ")}
+                </p>
+                <div data-zoom-content className="mt-8">
+                  <Magnetic>
+                    <ButtonLink href={`/work/${project.slug}`} icon={<ArrowUpRight strokeWidth={1.25} />}>
+                      Read case study
+                    </ButtonLink>
+                  </Magnetic>
+                </div>
+              </div>
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </ZoomInScene>
   );

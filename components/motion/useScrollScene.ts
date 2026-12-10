@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, type RefObject } from "react";
+import { PAGE_ENTER_EVENT } from "@/lib/events";
 
 type GsapModule = typeof import("@/lib/gsap");
 
@@ -16,7 +17,7 @@ export type SceneApi = {
  * - GSAP is imported lazily, so it's never in a page's initial bundle
  * - everything created inside `setup` lives in a gsap.context and is
  *   reverted on unmount (and when Next hides the route via <Activity>)
- * - ScrollTrigger re-measures once webfonts have swapped in
+ * - ScrollTrigger re-measures after page transitions
  */
 export function useScrollScene(
   scope: RefObject<HTMLElement | null>,
@@ -28,6 +29,7 @@ export function useScrollScene(
   useEffect(() => {
     let cancelled = false;
     let revert = () => {};
+    let refresh = () => {};
 
     import("@/lib/gsap").then(({ gsap, ScrollTrigger }) => {
       const el = scope.current;
@@ -41,14 +43,15 @@ export function useScrollScene(
         cleanup?.();
         ctx.revert();
       };
-      ScrollTrigger.refresh();
-      document.fonts?.ready.then(() => {
-        if (!cancelled) ScrollTrigger.refresh();
-      });
+      refresh = () => ScrollTrigger.refresh();
+      refresh();
     });
 
+    const onEnter = () => refresh();
+    window.addEventListener(PAGE_ENTER_EVENT, onEnter);
     return () => {
       cancelled = true;
+      window.removeEventListener(PAGE_ENTER_EVENT, onEnter);
       revert();
     };
   }, [scope]);

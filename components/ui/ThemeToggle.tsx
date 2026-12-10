@@ -42,19 +42,19 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       className={cn(
-        "group/theme relative flex size-10 items-center justify-center rounded-xs border border-line text-muted transition-colors duration-150 hover:border-accent-ink hover:text-fg focus-visible:border-accent-ink focus-visible:text-fg",
+        "group/theme relative flex size-11 items-center justify-center rounded-xs text-muted transition-colors duration-200 hover:text-fg",
         className,
       )}
     >
       <span className="relative size-[18px]">
         <Sun
           strokeWidth={1.25}
-          className="absolute inset-0 size-[18px] transition-[transform,scale,rotate,opacity] duration-200 ease-out data-[hidden=true]:scale-50 data-[hidden=true]:rotate-90 data-[hidden=true]:opacity-0"
+          className="absolute inset-0 size-[18px] transition-[transform,scale,rotate,opacity] duration-500 ease-out data-[hidden=true]:scale-50 data-[hidden=true]:rotate-90 data-[hidden=true]:opacity-0"
           data-hidden={theme === "light"}
         />
         <Moon
           strokeWidth={1.25}
-          className="absolute inset-0 size-[18px] transition-[transform,scale,rotate,opacity] duration-200 ease-out data-[hidden=true]:scale-50 data-[hidden=true]:-rotate-90 data-[hidden=true]:opacity-0"
+          className="absolute inset-0 size-[18px] transition-[transform,scale,rotate,opacity] duration-500 ease-out data-[hidden=true]:scale-50 data-[hidden=true]:-rotate-90 data-[hidden=true]:opacity-0"
           data-hidden={theme === "dark"}
         />
       </span>

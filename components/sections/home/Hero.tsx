@@ -1,98 +1,101 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
-import { ButtonLink } from "@/components/ui/Button";
-import { portrait } from "@/data/about";
-import { education } from "@/data/experience";
-import { cvReady, site } from "@/data/site";
-import { TransitionLink } from "@/components/ui/TransitionLink";
-import { filled } from "@/lib/content";
+import { GridLines } from "@/components/ui/GridLines";
+import { IntroChars } from "@/components/ui/IntroText";
+import { LocalTime } from "@/components/ui/LocalTime";
+import { RotatingBadge } from "@/components/ui/RotatingBadge";
+import { ScrollCue } from "@/components/ui/ScrollCue";
+import { site } from "@/data/site";
+import { emphasisWords } from "@/lib/text";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * Name and face in the first screen.
+ * Home hero. One focus: the name. Everything else is small, mono and
+ * pushed to the edges like the margin notes of a technical drawing.
  *
- * Desktop (≥1280): a centred two-column composition inside 1200px:
- * 480px text, 80px gap, 400px portrait (4:5), vertically centred on each other.
- * Tablet: the same two columns, narrower, with smaller type.
- * Phones: name, then portrait beside two short facts, then the intro and actions.
- *
- * Only the name moves (two lines, ≈0.5s). The portrait is the LCP image,
- * so it's static and loads with priority.
+ * Reveal order (CSS, see "Intro system" in globals.css):
+ * grid lines draw → name rises per character → role line → spec row → badge.
  */
 export function Hero() {
-  const [first, last] = site.name.full.split(" ");
-  const openTo = filled(site.availability.openTo);
+  const [family, given] = site.name.full.split(" ");
+  const tagline = emphasisWords(site.tagline);
 
-  const facts = [
-    { term: "Based in", value: `${site.location.city}, ${site.location.country}` },
-    { term: "Studying", value: "Software Engineering, KIT" },
+  const spec = [
+    { label: "Role", value: site.role },
+    { label: "Based in", value: `${site.location.city}, ${site.location.country}` },
+    { label: "Stack", value: site.stackSummary },
+    { label: "Status", value: site.availability.openTo },
   ];
 
   return (
-    <section aria-labelledby="hero-title" className="shell page-top pb-(--section-y)">
-      <div
-        className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:items-center md:gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:gap-x-14 xl:grid-cols-[480px_400px] xl:justify-center xl:gap-x-20"
-      >
-        {/* Text column. On phones its children join the grid so the portrait can sit between name and intro. */}
-        <div className="contents md:col-start-1 md:row-start-1 md:block">
-          <div className="order-1 col-span-2">
-            {/* Shown only once availability is filled in data/site.ts */}
-            {openTo && <p className="mb-5 text-sm text-muted">Open to {openTo.toLowerCase()}</p>}
-            <h1
-              id="hero-title"
-              className="font-display text-[clamp(2.5rem,10.5vw,3.25rem)] leading-[0.9] font-normal tracking-[-0.025em] md:text-[3.25rem] lg:text-[4.25rem] xl:text-[6rem]"
-            >
-              <span className="intro-mask">
-                <span className="intro-line">{first}</span>
-              </span>
-              <span className="intro-mask">
-                <span className="intro-line" style={d(60)}>
-                  {last}
-                </span>
-              </span>
-            </h1>
-          </div>
+    <section aria-labelledby="hero-title" className="relative isolate flex min-h-svh flex-col overflow-hidden">
+      <GridLines intro />
 
-          <div className="intro-fade order-4 col-span-2 md:mt-8" style={d(150)}>
-            <p className="max-w-[40ch] text-[1.0625rem] leading-[1.5] lg:text-[1.125rem]">{site.intro}</p>
-            <p className="mt-3 max-w-[44ch] text-sm leading-[1.6] text-muted lg:text-base">
-              {education.degree} student at {education.school}.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink href="/work">See my work</ButtonLink>
-              {cvReady ? (
-                <a href={site.cv.href} download={site.cv.fileName} className="u-link inline-flex min-h-11 items-center">
-                  Download résumé<span className="sr-only"> (PDF)</span>
-                </a>
-              ) : (
-                <TransitionLink href="/contact" className="u-link inline-flex min-h-11 items-center">
-                  Get in touch
-                </TransitionLink>
-              )}
+      <div className="shell relative z-(--z-content) flex flex-1 flex-col pt-[calc(var(--nav-h)+24px)] md:pt-[calc(var(--nav-h)+32px)]">
+        {/* Margin notes */}
+        <div className="text-label intro-fade flex flex-wrap items-start justify-between gap-x-6 gap-y-2 text-muted" style={d(300)}>
+          <p>
+            {site.location.city.toUpperCase()}, {site.location.countryCode} · {site.location.coordinates}
+          </p>
+          <p className="flex gap-3">
+            <span>Local</span>
+            <LocalTime withZone={false} className="text-fg" />
+            <span>{site.location.timeZoneLabel}</span>
+          </p>
+        </div>
+
+        {/* Name — the single focal point */}
+        <div className="flex flex-1 flex-col justify-center py-12 md:py-16">
+          <h1 id="hero-title" aria-label={site.name.full} className="text-display-xl text-[clamp(3.5rem,13vw,11rem)]">
+            <span aria-hidden className="block">
+              <IntroChars text={family} delayMs={150} />
+            </span>
+            <span aria-hidden className="block pl-[4%] italic md:pl-[8%] lg:pl-[16.666%]">
+              <IntroChars text={given} delayMs={150} startIndex={family.length} />
+            </span>
+          </h1>
+
+          <div className="grid-12 mt-10 items-end gap-y-10 md:mt-14">
+            <div className="col-span-4 md:col-span-5 lg:col-span-5 lg:col-start-5">
+              <p className="text-label intro-fade mb-4 text-muted" style={d(700)}>
+                (01) — {site.role}
+              </p>
+              <div className="intro-mask">
+                <p className="intro-line max-w-[26ch] text-[clamp(1.375rem,2.2vw,2rem)] leading-[1.2] tracking-[-0.015em]" style={d(750)}>
+                  {tagline.map((w, i) => (
+                    <span key={i}>
+                      {w.emphasis ? <em className="font-display text-[1.12em] text-accent-ink">{w.text}</em> : w.text}
+                      {i < tagline.length - 1 && !tagline[i + 1].joinPrev && " "}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </div>
+            <div className="col-span-4 flex items-end justify-between md:col-span-3 lg:col-span-3 lg:col-start-10 lg:justify-end">
+              <ScrollCue className="intro-fade lg:hidden" style={d(1100)} />
+              <RotatingBadge className="intro-badge" style={d(950)} />
             </div>
           </div>
         </div>
 
-        <figure className="relative order-2 col-span-1 aspect-[4/5] w-full overflow-hidden bg-surface md:order-none md:col-start-2 md:row-start-1">
-          <Image
-            src={portrait.src}
-            alt={portrait.alt}
-            fill
-            priority
-            sizes="(min-width: 1280px) 400px, (min-width: 1024px) 360px, (min-width: 768px) 300px, 46vw"
-            className="object-cover object-[50%_35%]"
-          />
-        </figure>
-
-        <dl className="order-3 col-span-1 flex flex-col justify-end gap-4 text-sm md:hidden">
-          {facts.map((f) => (
-            <div key={f.term}>
-              <dt className="text-muted">{f.term}</dt>
-              <dd className="mt-0.5">{f.value}</dd>
+        {/* Spec sheet ("title block" of the drawing): four small chunks.
+            Opaque so the grid lines stop at its top edge instead of
+            running through the text. */}
+        <dl className="grid-12 relative gap-y-6 border-t border-line bg-bg py-6 md:py-8">
+          {spec.map((item, i) => (
+            <div
+              key={item.label}
+              className="intro-fade col-span-2 lg:col-span-3"
+              style={d(900 + i * 80)}
+            >
+              <dt className="text-label text-muted">{item.label}</dt>
+              <dd className="mt-2 text-sm">{item.value}</dd>
             </div>
           ))}
         </dl>
+
+        {/* Inside .shell so it lines up with the content edge at any width */}
+        <ScrollCue className="intro-fade absolute bottom-36 left-[clamp(16px,4vw,64px)] hidden lg:flex" style={d(1200)} />
       </div>
     </section>
   );

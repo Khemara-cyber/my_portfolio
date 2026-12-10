@@ -3,8 +3,6 @@
  * waiting for real information — search the repo for "TODO" to find them all.
  */
 
-import { filled } from "@/lib/content";
-
 export type NavItem = { label: string; href: string };
 
 export type Social = {
@@ -18,12 +16,18 @@ export type SiteConfig = {
   url: string;
   name: { full: string; short: string };
   role: string;
-  intro: string;
+  /** *asterisks* mark the emphasised words */
+  tagline: string;
+  /** Scroll-highlight paragraph on the home page. *asterisks* = accent words */
+  statement: string;
+  /** Short stack line for the hero spec row */
+  stackSummary: string;
   description: string;
   location: {
     city: string;
     countryCode: string;
     country: string;
+    coordinates: string;
     timeZone: string;
     timeZoneLabel: string;
   };
@@ -38,6 +42,7 @@ export type SiteConfig = {
   socials: Social[];
   nav: NavItem[];
   copyrightYear: number;
+  colophon: string;
 };
 
 export const site: SiteConfig = {
@@ -48,21 +53,23 @@ export const site: SiteConfig = {
     short: "Khemara",
   },
   role: "Full-stack Engineer",
-  /** Hero sentence. Plain facts, no adjectives. */
-  intro:
-    "I build web apps end to end — the interface, the API and the database — with Next.js, TypeScript and PostgreSQL.",
+  tagline: "Full-stack engineer building products people *actually* use.",
+  // [TODO: confirm statement] — drafted only from facts you gave me; reword freely.
+  statement:
+    "I’m Khemara, a Software Engineering student at KIT who builds *the whole product* — the interface people touch, the APIs behind it and the database underneath. On team projects I take the *unglamorous backend work* and keep the Git history clean, so the rest of the team can *ship*.",
+  stackSummary: "Next.js · TypeScript · PostgreSQL",
   description:
     "Khemara is a full-stack engineer and Software Engineering student at Kirirom Institute of Technology, building web products with Next.js, TypeScript and PostgreSQL.",
   location: {
     city: "Phnom Penh",
     countryCode: "KH",
     country: "Cambodia",
+    coordinates: "11.5564° N, 104.9282° E",
     timeZone: "Asia/Phnom_Penh",
     timeZoneLabel: "ICT",
   },
-  // [TODO: email] — every email link, the copy button and the contact
-  // form stay hidden until this is a real address.
-  email: "[TODO: email]",
+  // [TODO: email]
+  email: "todo@example.com",
   availability: {
     openTo: "[TODO: internship / full-time / freelance]",
     startDate: "[TODO: start date]",
@@ -93,13 +100,8 @@ export const site: SiteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   copyrightYear: 2026,
+  colophon: "Next.js · Set in Instrument Serif, Geist & Geist Mono",
 };
-
-/** The public email, or null while it's still a placeholder (email UI is hidden). */
-export const publicEmail = filled(site.email);
-
-/** True once the real CV replaces the placeholder PDF (résumé links are hidden until then). */
-export const cvReady = !site.cv.isPlaceholder;
 
 /** Socials that actually have a link. */
 export const activeSocials = site.socials.filter(

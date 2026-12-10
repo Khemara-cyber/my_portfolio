@@ -6,10 +6,12 @@ import { ArrowDown } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ButtonLink } from "@/components/ui/Button";
+import { LocalTime } from "@/components/ui/LocalTime";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { cvReady, site } from "@/data/site";
-import { cn, isActive } from "@/lib/utils";
+import { site } from "@/data/site";
+import { cn, isActive, pad } from "@/lib/utils";
 
 /**
  * Sticky nav: hides on scroll down, returns on scroll up or keyboard focus.
@@ -48,14 +50,14 @@ export function Nav() {
       <header
         onFocusCapture={() => setHidden(false)}
         className={cn(
-          "fixed inset-x-0 top-0 z-(--z-nav) transition-transform duration-300 ease-out motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-(--z-nav) transition-transform duration-500 ease-out motion-reduce:transition-none",
           hidden && !menuOpen && "-translate-y-full",
         )}
       >
         <div
           aria-hidden
           className={cn(
-            "absolute inset-0 border-b border-line bg-bg/90 backdrop-blur-md transition-opacity duration-150",
+            "absolute inset-0 border-b border-line bg-bg/80 backdrop-blur-md transition-opacity duration-500",
             scrolled ? "opacity-100" : "opacity-0",
           )}
         />
@@ -64,37 +66,40 @@ export function Nav() {
 
           <div className="hidden items-center gap-10 md:flex">
             <ul className="flex items-center gap-8">
-              {site.nav.map((item) => (
+              {site.nav.map((item, i) => (
                 <li key={item.href}>
                   <TransitionLink
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className="flex min-h-11 items-center text-sm transition-colors duration-150 hover:text-accent-ink focus-visible:text-accent-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-[1.5px] aria-[current=page]:underline-offset-[0.45em]"
+                    className="group/nav flex min-h-11 items-center gap-2 text-sm"
                   >
-                    {item.label}
+                    <span aria-hidden className="text-label text-[0.625rem] text-muted transition-colors duration-200 group-hover/nav:text-accent-ink">
+                      {pad(i + 1)}
+                    </span>
+                    <span className="link-draw">{item.label}</span>
                   </TransitionLink>
                 </li>
               ))}
             </ul>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
+              <LocalTime className="text-label hidden text-muted xl:inline" withZone={false} />
               <ThemeToggle />
-              {cvReady && (
+              <Magnetic>
                 <ButtonLink
                   href={site.cv.href}
                   download={site.cv.fileName}
-                  variant="quiet"
-                  size="sm"
-                  icon={<ArrowDown strokeWidth={1.5} />}
+                  variant="outline"
+                  icon={<ArrowDown strokeWidth={1.25} />}
                   srHint="(PDF download)"
                 >
                   Résumé
                 </ButtonLink>
-              )}
+              </Magnetic>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1 md:hidden">
             <ThemeToggle />
             <button
               ref={menuButtonRef}

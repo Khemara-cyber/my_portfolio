@@ -9,7 +9,7 @@ export default function Image() {
   return ogImage({
     kicker: `${site.name.short} — Portfolio`,
     title: site.name.full,
-    subtitle: `${site.role} building web apps with Next.js, TypeScript and PostgreSQL.`,
+    subtitle: `${site.role} building web products with ${site.stackSummary.replace(/ · /g, ", ")}.`,
     footer: `${site.location.city}, ${site.location.country}`,
   });
 }

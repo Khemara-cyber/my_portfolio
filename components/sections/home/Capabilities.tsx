@@ -1,39 +1,52 @@
+import { InView } from "@/components/motion/InView";
 import { capabilities } from "@/data/skills";
+import { pad } from "@/lib/utils";
 
 /**
- * Frontend / Backend / Tools. A tinted band of smaller type between the
- * two project sections. Each column shares rows with its neighbours
- * (subgrid), so labels, descriptions and lists line up across columns.
- * No icons, levels or percentages.
+ * (05) Capabilities — an editorial table, not cards. Each row: the rule
+ * draws in, then title → description → tools follow left to right, so the
+ * eye reads the row in the same order it appears.
  */
 export function Capabilities() {
   return (
-    <section aria-labelledby="capabilities-title" className="bg-surface">
-      <div className="shell grid-12 section-y-tight gap-y-10">
-        <h2 id="capabilities-title" className="text-h2 col-span-4 md:col-span-8 lg:col-span-3">
-          What I work with
+    <section aria-labelledby="capabilities-title" className="shell section-y">
+      <div className="grid-12 gap-y-6">
+        <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">(05) — Capabilities</p>
+        <h2 id="capabilities-title" className="text-h1 col-span-4 max-w-[18ch] md:col-span-8 lg:col-span-9">
+          From the interface down to the <em>database</em>.
         </h2>
-        <div className="col-span-4 grid gap-10 md:col-span-8 md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:col-span-9">
-          {capabilities.map((c) => (
-            <div key={c.title} className="border-t border-line pt-5 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-0">
-              <h3 className="text-label text-muted">{c.title}</h3>
-              <p className="mt-3 max-w-[34ch] text-[0.9375rem] leading-[1.55] text-muted">{c.description}</p>
-              <ul className="mt-5 flex flex-col gap-1.5 text-base">
-                {c.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {c.also ? (
-                <p className="mt-5 text-[0.8125rem] text-muted">
-                  {c.also.label}: {c.also.items.join(", ")}
-                </p>
-              ) : (
-                <span aria-hidden />
-              )}
-            </div>
-          ))}
-        </div>
       </div>
+
+      <ul className="mt-16 md:mt-24">
+        {capabilities.map((cap, i) => (
+          <li key={cap.title} className="relative">
+            <InView variant="line" className="absolute inset-x-0 top-0 h-px bg-line" />
+            <div className="grid-12 gap-y-6 py-10 md:py-14">
+              <InView className="col-span-4 flex items-baseline gap-4 md:col-span-3 lg:col-span-4">
+                <span className="text-label text-muted">{pad(i + 1)}</span>
+                <h3 className="text-h2">{cap.title}</h3>
+              </InView>
+              <InView delay={0.08} className="col-span-4 md:col-span-5 lg:col-span-4">
+                <p className="max-w-[44ch] text-muted">{cap.description}</p>
+              </InView>
+              <InView delay={0.16} className="col-span-4 md:col-span-5 md:col-start-4 lg:col-span-3 lg:col-start-10">
+                <ul className="flex flex-col gap-1">
+                  {cap.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                {cap.also && (
+                  <p className="mt-4 text-sm text-muted">
+                    <span className="text-label">{cap.also.label}: </span>
+                    {cap.also.items.join(", ")}
+                  </p>
+                )}
+              </InView>
+            </div>
+          </li>
+        ))}
+        <li aria-hidden className="h-px bg-line" />
+      </ul>
     </section>
   );
 }

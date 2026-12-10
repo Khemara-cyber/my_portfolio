@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
+import { useLenis } from "@/components/providers/SmoothScroll";
 import type { Media } from "@/data/projects";
 import { EASE_OUT } from "@/lib/motion";
 import { cn, pad } from "@/lib/utils";
@@ -17,23 +18,31 @@ const LightboxContext = createContext<(index: number) => void>(() => {});
  */
 export function LightboxProvider({ items, children }: { items: Media[]; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const lenis = useLenis();
   const [index, setIndex] = useState<number | null>(null);
+  const [dir, setDir] = useState(1);
 
   const open = (i: number) => {
+    setDir(1);
     setIndex(i);
     dialog.current?.showModal();
+    lenis.current?.stop();
   };
   const step = (by: number) => {
+    setDir(by);
     setIndex((i) => (i === null ? i : (i + by + items.length) % items.length));
   };
 
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
-    const onClose = () => setIndex(null);
+    const onClose = () => {
+      setIndex(null);
+      lenis.current?.start();
+    };
     el.addEventListener("close", onClose);
     return () => el.removeEventListener("close", onClose);
-  }, []);
+  }, [lenis]);
 
   const item = index === null ? null : items[index];
 
@@ -69,17 +78,18 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
 
             {/* Image, fitted to the space left by the bars */}
             <div className="flex min-h-0 flex-1 items-center justify-center px-4 md:px-24">
-              <AnimatePresence mode="popLayout" initial={false}>
+              <AnimatePresence mode="popLayout" initial={false} custom={dir}>
                 <motion.figure
                   key={index}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.15, ease: EASE_OUT }}
+                  custom={dir}
+                  initial={{ opacity: 0, x: dir * 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: dir * -40 }}
+                  transition={{ duration: 0.45, ease: EASE_OUT }}
                   className="pointer-events-auto flex max-h-full w-full flex-col items-center"
                 >
                   <div
-                    className="relative w-full"
+                    className="relative w-full border border-line"
                     style={{
                       aspectRatio: item.ratio,
                       maxWidth: `min(1400px, calc((100dvh - var(--nav-h) - 9rem) * ${item.ratio}))`,
@@ -104,7 +114,7 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
                     type="button"
                     aria-label={label}
                     onClick={() => step(by)}
-                    className="flex size-12 items-center justify-center rounded-xs border border-line transition-colors duration-150 hover:border-fg focus-visible:border-fg"
+                    className="flex size-12 items-center justify-center rounded-xs border border-line transition-colors duration-200 hover:border-fg"
                   >
                     <Icon aria-hidden strokeWidth={1.25} className="size-4" />
                   </button>
@@ -135,13 +145,15 @@ export function LightboxTrigger({
     <button
       type="button"
       onClick={() => open(index)}
+      data-cursor="view"
+      data-cursor-label="Enlarge"
       className={cn("group/lb relative block w-full text-left", className)}
     >
       {children}
       <span className="sr-only">Enlarge: {label}</span>
       <span
         aria-hidden
-        className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-xs border border-line bg-bg/80 opacity-0 transition-opacity duration-150 group-hover/lb:opacity-100 group-focus-visible/lb:opacity-100"
+        className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-xs border border-line bg-bg/80 opacity-0 transition-opacity duration-200 group-hover/lb:opacity-100 group-focus-visible/lb:opacity-100"
       >
         <Maximize2 strokeWidth={1.25} className="size-3.5" />
       </span>

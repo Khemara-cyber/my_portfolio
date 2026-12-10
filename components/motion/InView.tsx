@@ -1,21 +1,30 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
-import { DURATION, EASE_OUT } from "@/lib/motion";
+import { EASE_OUT } from "@/lib/motion";
 
-/**
- * The site's one reveal: opacity + 12px, 400ms, once. It starts when the
- * block's top passes 85% of the viewport, so content is already settled
- * by the time you read it. Use on section-level blocks, not every line.
- */
+type Variant = "rise" | "fade" | "line";
+
+const VARIANTS: Record<Variant, Variants> = {
+  rise: { hidden: { opacity: 0, y: 28 }, shown: { opacity: 1, y: 0 } },
+  fade: { hidden: { opacity: 0 }, shown: { opacity: 1 } },
+  // Hairline that draws from the left
+  line: { hidden: { scaleX: 0 }, shown: { scaleX: 1 } },
+};
+
+const DURATION: Record<Variant, number> = { rise: 0.9, fade: 0.8, line: 1.2 };
+
+/** Animates once when it scrolls into view. One of three deliberate moves. */
 export function InView({
   children,
+  variant = "rise",
   delay = 0,
   className,
   style,
 }: {
   children?: ReactNode;
+  variant?: Variant;
   delay?: number;
   className?: string;
   style?: CSSProperties;
@@ -24,11 +33,12 @@ export function InView({
     <motion.div
       data-inview
       className={className}
-      style={style}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-      transition={{ duration: DURATION.reveal, ease: EASE_OUT, delay }}
+      style={{ ...(variant === "line" ? { originX: 0 } : null), ...style }}
+      variants={VARIANTS[variant]}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      transition={{ duration: DURATION[variant], ease: EASE_OUT, delay }}
     >
       {children}
     </motion.div>

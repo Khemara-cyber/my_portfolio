@@ -4,19 +4,23 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
+import { useLenis } from "@/components/providers/SmoothScroll";
+import { KhmerMotif } from "@/components/ui/KhmerOrnament";
+import { LocalTime } from "@/components/ui/LocalTime";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { activeSocials, cvReady, site } from "@/data/site";
-import { EASE_OUT } from "@/lib/motion";
-import { isActive } from "@/lib/utils";
+import { activeSocials, site } from "@/data/site";
+import { DURATION, EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
+import { isActive, pad } from "@/lib/utils";
 
 type Props = { open: boolean; onClose: () => void; onNavigate: () => void };
 
 /**
  * Full-screen mobile menu. Locks page scroll, traps focus, closes on Esc.
- * Fades in over 200ms; nothing else moves.
+ * Links rise out of a mask one after another.
  */
 export function MobileMenu({ open, onClose, onNavigate }: Props) {
   const pathname = usePathname();
+  const lenis = useLenis();
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,6 +28,8 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = "hidden";
+    const smooth = lenis.current;
+    smooth?.stop();
 
     const panel = panelRef.current;
     // Focus the first link once the panel has mounted.
@@ -49,8 +55,9 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
       cancelAnimationFrame(focusId);
       document.removeEventListener("keydown", onKey);
       html.style.overflow = prevOverflow;
+      smooth?.start();
     };
-  }, [open, onClose]);
+  }, [open, onClose, lenis]);
 
   return (
     <AnimatePresence>
@@ -62,10 +69,10 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
           aria-modal="true"
           aria-label="Menu"
           className="fixed inset-0 z-(--z-nav) flex flex-col bg-bg md:hidden"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2, ease: EASE_OUT }}
+          initial={{ clipPath: "inset(0 0 100% 0)" }}
+          animate={{ clipPath: "inset(0 0 0% 0)" }}
+          exit={{ clipPath: "inset(0 0 100% 0)" }}
+          transition={{ duration: DURATION.ui, ease: EASE_IN_OUT }}
         >
           <div className="shell flex h-(--nav-h) items-center justify-between">
             <span className="text-label text-muted">Menu</span>
@@ -81,22 +88,38 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
 
           <nav aria-label="Mobile" className="shell flex flex-1 flex-col justify-center">
             <ul className="flex flex-col">
-              {[{ label: "Home", href: "/" }, ...site.nav].map((item) => (
-                <li key={item.href} className="border-b border-line first:border-t">
-                  <TransitionLink
-                    href={item.href}
-                    onNavigate={onNavigate}
-                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className="block py-3 text-h2 transition-colors duration-150 hover:text-accent-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-[1.5px] aria-[current=page]:underline-offset-[0.25em]"
+              {[{ label: "Home", href: "/" }, ...site.nav].map((item, i) => (
+                <li key={item.href} className="overflow-hidden border-b border-line first:border-t">
+                  <motion.div
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    exit={{ y: "110%", transition: { duration: 0.3, ease: EASE_IN_OUT } }}
+                    transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.15 + i * 0.06 }}
                   >
-                    {item.label}
-                  </TransitionLink>
+                    <TransitionLink
+                      href={item.href}
+                      onNavigate={onNavigate}
+                      aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                      className="group/m flex items-baseline justify-between gap-4 py-4"
+                    >
+                      <span className="text-h1 transition-colors duration-200 group-aria-[current=page]/m:text-accent-ink">
+                        {item.label}
+                      </span>
+                      <span aria-hidden className="text-label text-muted">{pad(i)}</span>
+                    </TransitionLink>
+                  </motion.div>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="shell pb-8">
+          <motion.div
+            className="shell flex flex-col gap-6 pb-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { delay: 0.5, duration: 0.4 } }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+          >
+            <KhmerMotif className="text-line" />
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               {activeSocials.map((s) => (
                 <a
@@ -110,14 +133,15 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                   <ArrowUpRight strokeWidth={1.25} className="size-3.5" aria-hidden />
                 </a>
               ))}
-              {cvReady && (
-                <a href={site.cv.href} download={site.cv.fileName} className="inline-flex min-h-11 items-center gap-1 text-label">
-                  Résumé
-                  <ArrowDown strokeWidth={1.25} className="size-3.5" aria-hidden />
-                </a>
-              )}
+              <a href={site.cv.href} download={site.cv.fileName} className="inline-flex min-h-11 items-center gap-1 text-label">
+                Résumé
+                <ArrowDown strokeWidth={1.25} className="size-3.5" aria-hidden />
+              </a>
             </div>
-          </div>
+            <p className="text-label text-muted">
+              {site.location.city}, {site.location.countryCode} · <LocalTime withZone={false} />
+            </p>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

@@ -8,8 +8,12 @@
 
 export type ProjectCategory = "web";
 
+export type WireframeKind = "dashboard" | "exam" | "store";
+
 export type Media = {
-  src: string | null; // null = plain placeholder card with a [TODO] label
+  src: string | null; // null = blueprint placeholder with a [TODO] label
+  /** Which blueprint layout to draw while `src` is null */
+  placeholder?: WireframeKind;
   alt: string;
   /** width / height, e.g. 16/10 for web, 9/19.5 for mobile */
   ratio: number;
@@ -58,6 +62,7 @@ export const projects: Project[] = [
       src: null,
       alt: "NexHire employer dashboard",
       ratio: 16 / 10,
+      placeholder: "dashboard",
       todo: "NexHire dashboard screenshot (16:10)",
     },
     gallery: [
@@ -100,6 +105,7 @@ export const projects: Project[] = [
       src: null,
       alt: "ESAME exam interface",
       ratio: 16 / 10,
+      placeholder: "exam",
       todo: "ESAME exam screen (16:10)",
     },
     gallery: [
@@ -138,6 +144,7 @@ export const projects: Project[] = [
       src: null,
       alt: "KhmerCraft marketplace home page",
       ratio: 16 / 10,
+      placeholder: "store",
       todo: "KhmerCraft home page (16:10)",
     },
     gallery: [
@@ -177,12 +184,14 @@ export function getNextProject(slug: string) {
   return projects[(i + 1) % projects.length];
 }
 
-export type WorkFilter = "all" | "team" | "solo";
+export type WorkFilter = "all" | "web" | "team" | "solo";
 
 export function matchesFilter(project: Project, filter: WorkFilter) {
   switch (filter) {
     case "all":
       return true;
+    case "web":
+      return project.categories.includes("web");
     case "team":
       return project.teamSize !== null && project.teamSize > 1;
     case "solo":

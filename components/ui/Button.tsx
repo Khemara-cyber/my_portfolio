@@ -2,30 +2,43 @@ import type { ComponentProps, ReactNode } from "react";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { cn, isExternal } from "@/lib/utils";
 
-type Variant = "primary" | "outline" | "quiet";
-type Size = "md" | "sm";
+type Variant = "primary" | "outline";
 
 const base =
-  "relative inline-flex items-center justify-center rounded-xs whitespace-nowrap transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50";
-
-const sizes: Record<Size, string> = {
-  md: "min-h-12 gap-3 px-6 text-label",
-  /** Matches the nav links: same sans text, 40px tall */
-  sm: "min-h-10 gap-2 px-4 text-sm",
-};
+  "group/btn relative inline-flex min-h-12 items-center justify-center gap-3 rounded-xs px-6 text-label whitespace-nowrap transition-colors duration-200 select-none disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-on-accent hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg",
-  outline: "border border-muted/50 text-fg hover:border-fg hover:bg-surface focus-visible:border-fg focus-visible:bg-surface",
-  /** Neutral line at rest; the accent only on hover and keyboard focus */
-  quiet:
-    "border border-line text-fg hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink",
+  primary: "bg-accent text-on-accent hover:bg-fg hover:text-bg",
+  outline: "border border-line text-fg hover:border-fg",
 };
+
+/**
+ * Label that rolls up on hover: the visible copy slides out the top while
+ * a duplicate slides in from below. Duplicate is aria-hidden.
+ */
+function RollingLabel({ children }: { children: string }) {
+  return (
+    <span className="relative block overflow-hidden">
+      <span className="block transition-transform duration-500 ease-out group-hover/btn:-translate-y-full motion-reduce:transition-none">
+        {children}
+      </span>
+      <span
+        aria-hidden
+        className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-out group-hover/btn:translate-y-0 motion-reduce:transition-none"
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
 
 function Icon({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (
-    <span aria-hidden className="flex size-4 items-center justify-center [&_svg]:size-4">
+    <span
+      aria-hidden
+      className="flex size-4 items-center justify-center transition-transform duration-500 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 [&_svg]:size-4"
+    >
       {children}
     </span>
   );
@@ -34,7 +47,6 @@ function Icon({ children }: { children?: ReactNode }) {
 type Shared = {
   children: string;
   variant?: Variant;
-  size?: Size;
   icon?: ReactNode;
   className?: string;
 };
@@ -50,16 +62,15 @@ export function ButtonLink({
   href,
   children,
   variant = "primary",
-  size = "md",
   icon,
   className,
   download,
   srHint,
 }: ButtonLinkProps) {
-  const cls = cn(base, sizes[size], variants[variant], className);
+  const cls = cn(base, variants[variant], className);
   const content = (
     <>
-      <span>{children}</span>
+      <RollingLabel>{children}</RollingLabel>
       <Icon>{icon}</Icon>
       {srHint && <span className="sr-only"> {srHint}</span>}
     </>
@@ -89,10 +100,10 @@ export function ButtonLink({
 
 type ButtonProps = Shared & Omit<ComponentProps<"button">, "children" | "className">;
 
-export function Button({ children, variant = "primary", size = "md", icon, className, type = "button", ...rest }: ButtonProps) {
+export function Button({ children, variant = "primary", icon, className, type = "button", ...rest }: ButtonProps) {
   return (
-    <button type={type} className={cn(base, sizes[size], variants[variant], className)} {...rest}>
-      <span>{children}</span>
+    <button type={type} className={cn(base, variants[variant], className)} {...rest}>
+      <RollingLabel>{children}</RollingLabel>
       <Icon>{icon}</Icon>
     </button>
   );
