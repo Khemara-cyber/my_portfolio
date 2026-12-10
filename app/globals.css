@@ -44,7 +44,6 @@
   --z-nav: 50;
   /* skip link, toasts */
   --z-overlay: 100;
-  --z-transition: 100;
   --z-preloader: 110;
 
   --nav-h: 64px;
@@ -320,6 +319,22 @@ html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* New page: opacity only, 200ms, no slide or overlay (app/template.tsx).
+   `backwards` so nothing lingers on the wrapper once it's done. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+.page-enter {
+  animation: page-in 200ms ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
 }
 
 /* Theme switch: a short cross-fade via the View Transitions API */

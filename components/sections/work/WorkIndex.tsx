@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { matchesFilter, teamLabel, type Project, type WorkFilter } from "@/data/projects";
 import { filled } from "@/lib/content";
 import { EASE_OUT } from "@/lib/motion";
@@ -77,7 +77,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                 transition={{ duration: 0.3, ease: EASE_OUT }}
                 className="border-b border-line"
               >
-                <TransitionLink
+                <Link
                   href={`/work/${project.slug}`}
                   className="group/row grid-12 items-baseline gap-y-3 py-8 md:py-10"
                 >
@@ -118,7 +118,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                       className="size-5 text-muted transition-[translate,color] duration-150 ease-out group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 group-hover/row:text-accent-ink"
                     />
                   </span>
-                </TransitionLink>
+                </Link>
               </motion.li>
             );
           })}

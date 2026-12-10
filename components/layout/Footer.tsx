@@ -6,7 +6,7 @@ import { CurrentYear } from "@/components/ui/CurrentYear";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { SocialIcons } from "@/components/ui/SocialIcons";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
 
 /** Column label: Geist Mono, 12px, uppercase, muted */
@@ -33,7 +33,7 @@ export function Footer() {
           <p className="max-w-[18ch] font-display text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.25rem]">
             Let&rsquo;s build something <em className="text-accent-ink">together</em>.
           </p>
-          <TransitionLink
+          <Link
             href="/contact"
             className="group/cta inline-flex min-h-12 shrink-0 items-center gap-3 self-start rounded-xs bg-accent px-6 text-label text-on-accent transition-colors duration-150 hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg lg:self-auto"
           >
@@ -43,7 +43,7 @@ export function Footer() {
               strokeWidth={1.25}
               className="size-4 transition-transform duration-150 ease-out group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
             />
-          </TransitionLink>
+          </Link>
         </div>
 
         {/* Row 2: four columns */}
@@ -64,9 +64,9 @@ export function Footer() {
             <ul className="mt-4">
               {PAGES.map((item) => (
                 <li key={item.href}>
-                  <TransitionLink href={item.href} className={linkCls}>
+                  <Link href={item.href} className={linkCls}>
                     {item.label}
-                  </TransitionLink>
+                  </Link>
                 </li>
               ))}
             </ul>

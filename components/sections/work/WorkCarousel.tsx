@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { animate } from "motion/react";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { teamLabel, type Project } from "@/data/projects";
 import { filled } from "@/lib/content";
 import { EASE_OUT } from "@/lib/motion";
@@ -202,7 +202,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
             aria-label={`${i + 1} of ${projects.length}: ${project.name}`}
             className="w-[86vw] shrink-0 snap-start last:snap-end md:w-[68vw] lg:w-[min(56vw,800px)]"
           >
-            <TransitionLink
+            <Link
               href={`/work/${project.slug}`}
               className="group/card block"
             >
@@ -231,7 +231,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
                 )}
                 <p className="col-start-2 max-w-[52ch] text-muted">{project.summary}</p>
               </div>
-            </TransitionLink>
+            </Link>
           </li>
         ))}
       </ul>

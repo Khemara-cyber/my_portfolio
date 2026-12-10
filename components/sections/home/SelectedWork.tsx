@@ -4,7 +4,7 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { projects, teamLabel, type Media, type Project } from "@/data/projects";
 import { activeSocials } from "@/data/site";
 import { filled } from "@/lib/content";
@@ -55,14 +55,14 @@ export function SelectedWork() {
             className="shell flex flex-col justify-center gap-8 border-t border-line py-16 md:py-24 motion-safe:lg:mx-0 motion-safe:lg:w-[32vw] motion-safe:lg:max-w-none motion-safe:lg:shrink-0 motion-safe:lg:border-t-0 motion-safe:lg:border-l motion-safe:lg:px-[3vw]"
           >
             <KhmerMotif className="text-muted" />
-            <TransitionLink href="/work" className="group/all inline-flex items-baseline gap-4">
+            <Link href="/work" className="group/all inline-flex items-baseline gap-4">
               <span className="text-h2 link-draw">All work</span>
               <ArrowUpRight
                 aria-hidden
                 strokeWidth={1}
                 className="size-8 text-accent-ink transition-transform duration-150 ease-out group-hover/all:translate-x-1 group-hover/all:-translate-y-1"
               />
-            </TransitionLink>
+            </Link>
             <p className="max-w-[36ch] text-muted">
               Filter by team or solo builds, or read the code directly.
             </p>
@@ -108,7 +108,7 @@ function ProjectPanel({ project, index, media }: { project: Project; index: numb
       <div className="grid-12 items-end gap-y-10">
         {/* Media first on small screens (visual hook), right on desktop */}
         <div className="col-span-4 [perspective:1200px] md:col-span-8 lg:order-2 lg:col-span-7 xl:col-span-8">
-          <TransitionLink
+          <Link
             href={href}
             tabIndex={-1}
             aria-hidden
@@ -119,7 +119,7 @@ function ProjectPanel({ project, index, media }: { project: Project; index: numb
                 <ProjectMedia media={media} sizes="(min-width: 1024px) 40vw, 100vw" />
               </BrowserFrame>
             </div>
-          </TransitionLink>
+          </Link>
         </div>
 
         <div className="col-span-4 md:col-span-6 lg:order-1 lg:col-span-5 xl:col-span-4">

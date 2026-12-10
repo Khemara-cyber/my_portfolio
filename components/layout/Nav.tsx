@@ -8,7 +8,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { cvReady, site } from "@/data/site";
 import { cn, isActive, pad } from "@/lib/utils";
 
@@ -67,7 +67,7 @@ export function Nav() {
             <ul className="flex items-center gap-8">
               {site.nav.map((item, i) => (
                 <li key={item.href}>
-                  <TransitionLink
+                  <Link
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
                     className="group/nav flex min-h-11 items-center gap-2 text-sm"
@@ -76,7 +76,7 @@ export function Nav() {
                       {pad(i + 1)}
                     </span>
                     <span className="link-draw">{item.label}</span>
-                  </TransitionLink>
+                  </Link>
                 </li>
               ))}
             </ul>

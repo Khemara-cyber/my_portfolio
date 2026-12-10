@@ -50,7 +50,7 @@ Fast and scroll-linked, like apple.com. Timings live in `lib/motion.ts`,
 | Preloader (home, once per session, click or key skips) | under 1s |
 | Hero: grid lines, per-character name, clock, photo, badge, spec | all done by 0.9s |
 | Scroll reveals | 300–500ms, start at 85% of the viewport |
-| Page transition (cover + uncover) | 400ms total |
+| Page change: new page fades in (old page removed at once) | 200ms, opacity only |
 | NexHire zoom-in / "build" zoom-out | pinned 130% / 120% of the viewport, scrub 1:1 |
 | Selected Work horizontal row (≥1024px only) | pinned at most 150% of the viewport, scrub 1:1 |
 | 3D tilt on project images | 10° → 0, finished 30% into the screen |

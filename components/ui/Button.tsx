@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { cn, isExternal } from "@/lib/utils";
 
 type Variant = "primary" | "outline" | "quiet";
@@ -81,9 +81,9 @@ export function ButtonLink({
   }
 
   return (
-    <TransitionLink href={href} className={cls}>
+    <Link href={href} className={cls}>
       {content}
-    </TransitionLink>
+    </Link>
   );
 }
 

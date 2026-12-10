@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { PageTransition } from "@/components/motion/PageTransition";
+import { RouteScroll } from "@/components/motion/RouteScroll";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { InlineScript } from "@/components/ui/InlineScript";
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <MotionProvider>
         <SmoothScroll>
-          <PageTransition>
+            <RouteScroll />
             <Preloader />
             <SkipLink />
             <Nav />
@@ -73,7 +73,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <Footer />
-          </PageTransition>
         </SmoothScroll>
         </MotionProvider>
       </body>

@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { ScrollRail } from "@/components/motion/ScrollRail";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { timeline, type TimelineEntry } from "@/data/experience";
 import { filled } from "@/lib/content";
 
@@ -55,14 +55,14 @@ export function Experience() {
               <InView delay={0.06} className="col-span-4 md:col-span-4 lg:col-span-4 lg:col-start-4 lg:pl-12">
                 <h3 className="text-h3">
                   {entry.href ? (
-                    <TransitionLink href={entry.href} className="group/t inline-flex items-baseline gap-2">
+                    <Link href={entry.href} className="group/t inline-flex items-baseline gap-2">
                       <span className="link-draw">{entry.title}</span>
                       <ArrowUpRight
                         aria-hidden
                         strokeWidth={1.25}
                         className="size-4 translate-y-0.5 text-accent-ink transition-transform duration-150 ease-out group-hover/t:translate-x-0.5 group-hover/t:-translate-y-0"
                       />
-                    </TransitionLink>
+                    </Link>
                   ) : (
                     entry.title
                   )}

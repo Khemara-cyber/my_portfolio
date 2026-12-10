@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pad } from "@/lib/utils";
@@ -40,10 +40,10 @@ export default function NotFound() {
           <ul className="mt-2 border-t border-line">
             {pages.map((p, i) => (
               <li key={p.href} className="border-b border-line">
-                <TransitionLink href={p.href} className="group/nf flex min-h-12 items-center gap-4">
+                <Link href={p.href} className="group/nf flex min-h-12 items-center gap-4">
                   <span aria-hidden className="text-label text-muted tabular-nums">{pad(i)}</span>
                   <span className="link-draw">{p.label}</span>
-                </TransitionLink>
+                </Link>
               </li>
             ))}
           </ul>
@@ -51,10 +51,10 @@ export default function NotFound() {
           <ul className="mt-2 border-t border-line">
             {projects.map((p) => (
               <li key={p.slug} className="border-b border-line">
-                <TransitionLink href={`/work/${p.slug}`} className="flex min-h-12 items-center justify-between gap-4">
+                <Link href={`/work/${p.slug}`} className="flex min-h-12 items-center justify-between gap-4">
                   <span className="link-draw">{p.name}</span>
                   <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
-                </TransitionLink>
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
@@ -20,7 +20,7 @@ export function RotatingBadge({
   const ring = `${text} · ${text} · `.toUpperCase();
 
   return (
-    <TransitionLink
+    <Link
       href={href}
       className={cn("group/badge relative block size-28 rounded-full md:size-36", className)}
       style={style}
@@ -47,6 +47,6 @@ export function RotatingBadge({
       >
         <ArrowUpRight strokeWidth={1.25} className="size-5 transition-transform duration-150 ease-out group-hover/badge:rotate-45 md:size-6" />
       </span>
-    </TransitionLink>
+    </Link>
   );
 }

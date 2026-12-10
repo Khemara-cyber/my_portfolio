@@ -4,7 +4,7 @@ import { InView } from "@/components/motion/InView";
 import { LightboxProvider, LightboxTrigger } from "@/components/sections/case/Lightbox";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { getNextProject, getProject, projects, teamLabel } from "@/data/projects";
 import { filled, isTodo } from "@/lib/content";
 import { cn, pad } from "@/lib/utils";
@@ -108,14 +108,14 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
       <article>
         {/* Header */}
         <header className="shell pt-[calc(var(--nav-h)+clamp(48px,8vh,96px))]">
-          <TransitionLink href="/work" className="text-label group/back inline-flex min-h-11 items-center gap-2 text-muted hover:text-fg">
+          <Link href="/work" className="text-label group/back inline-flex min-h-11 items-center gap-2 text-muted hover:text-fg">
             <ArrowLeft
               aria-hidden
               strokeWidth={1.25}
               className="size-3.5 transition-transform duration-150 ease-out group-hover/back:-translate-x-0.5"
             />
             All work
-          </TransitionLink>
+          </Link>
 
           <p className="text-label mt-10 text-muted md:mt-12">
             Case study {pad(number)} <span aria-hidden>/</span>
@@ -189,7 +189,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
 
         {/* Next project */}
         <nav aria-label="Next project" className="border-t border-line">
-          <TransitionLink
+          <Link
             href={`/work/${next.slug}`}
             className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-20"
           >
@@ -207,7 +207,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
                 </div>
               </div>
             </div>
-          </TransitionLink>
+          </Link>
         </nav>
       </article>
     </LightboxProvider>

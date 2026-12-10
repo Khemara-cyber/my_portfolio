@@ -7,7 +7,7 @@ import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { activeSocials, cvReady, site } from "@/data/site";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { isActive, pad } from "@/lib/utils";
@@ -96,7 +96,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                     exit={{ y: "110%", transition: { duration: 0.2, ease: EASE_IN_OUT } }}
                     transition={{ duration: 0.4, ease: EASE_OUT, delay: 0.05 + i * 0.03 }}
                   >
-                    <TransitionLink
+                    <Link
                       href={item.href}
                       onNavigate={onNavigate}
                       aria-current={isActive(pathname, item.href) ? "page" : undefined}
@@ -106,7 +106,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                         {item.label}
                       </span>
                       <span aria-hidden className="text-label text-muted">{pad(i)}</span>
-                    </TransitionLink>
+                    </Link>
                   </motion.div>
                 </li>
               ))}

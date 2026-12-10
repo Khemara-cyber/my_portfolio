@@ -1,10 +1,10 @@
-import { TransitionLink } from "@/components/ui/TransitionLink";
+import Link from "next/link";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export function Logo({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   return (
-    <TransitionLink
+    <Link
       href="/"
       onNavigate={onNavigate}
       className={cn("group/logo inline-flex min-h-11 items-center gap-1.5", className)}
@@ -14,6 +14,6 @@ export function Logo({ className, onNavigate }: { className?: string; onNavigate
       <sup aria-hidden className="text-label -translate-y-1.5 text-[0.625rem] text-muted transition-colors duration-200 group-hover/logo:text-accent-ink">
         {site.location.countryCode}
       </sup>
-    </TransitionLink>
+    </Link>
   );
 }
