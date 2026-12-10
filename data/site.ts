@@ -34,6 +34,8 @@ export type SiteConfig = {
     timeZoneLabel: string;
   };
   email: string;
+  /** Shown on the contact page only. `href` is the tel: form, no spaces. */
+  phone: { display: string; href: string };
   availability: {
     openTo: string;
     startDate: string;
@@ -70,8 +72,8 @@ export const site: SiteConfig = {
     timeZone: "Asia/Phnom_Penh",
     timeZoneLabel: "ICT",
   },
-  // Every email link, the copy button and the contact form stay hidden until this is real.
-  email: "[TODO: email]",
+  email: "chankhemarasrun@gmail.com",
+  phone: { display: "+855 90 333 775", href: "tel:+85590333775" },
   availability: {
     openTo: "[TODO: internship / full-time / freelance]",
     startDate: "[TODO: start date]",
@@ -79,11 +81,11 @@ export const site: SiteConfig = {
     replyTime: "[TODO: usual reply time, e.g. within two days]",
   },
   cv: {
-    // [TODO: CV] — replace public/cv/khemara-cv.pdf with the real file,
-    // then set isPlaceholder to false.
+    // The résumé links also check at build time that this file exists and
+    // isn't the old placeholder (see next.config.ts), so they never point at a broken file.
     href: "/cv/khemara-cv.pdf",
     fileName: "Srun-Chankhemara-CV.pdf",
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   socials: [
     {
@@ -109,8 +111,8 @@ export const site: SiteConfig = {
 /** The public email, or null while it's still a placeholder (email UI is hidden). */
 export const publicEmail = filled(site.email);
 
-/** True once the real CV replaces the placeholder PDF (résumé links are hidden until then). */
-export const cvReady = !site.cv.isPlaceholder;
+/** True when the CV is marked real AND public/cv/khemara-cv.pdf exists (checked in next.config.ts). */
+export const cvReady = !site.cv.isPlaceholder && process.env.CV_FILE_READY === "true";
 
 export const activeSocials = site.socials.filter(
   (s): s is Social & { href: string } => s.href !== null,

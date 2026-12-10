@@ -13,10 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  // [TODO: backend] set CONTACT_DELIVERY=on once lib/contact.ts delivers
-  const deliveryReady = process.env.CONTACT_DELIVERY === "on";
-  // The form needs somewhere to go: the site's own delivery, or the visitor's email app.
-  const showForm = deliveryReady || publicEmail !== null;
+  // The form sends through lib/contact.ts (Resend); on failure it falls back to the email address.
+  const showForm = publicEmail !== null;
 
   const status = [
     filled(site.availability.openTo),
@@ -50,6 +48,14 @@ export default function ContactPage() {
                 </dd>
               </div>
             )}
+            <div className="py-4">
+              <dt className="text-label text-muted">Phone</dt>
+              <dd className="mt-1.5">
+                <a href={site.phone.href} className="u-link inline-flex min-h-11 items-center text-[1.25rem] leading-tight">
+                  {site.phone.display}
+                </a>
+              </dd>
+            </div>
             {status && (
               <div className="py-4">
                 <dt className="text-label text-muted">Available for</dt>
@@ -91,7 +97,7 @@ export default function ContactPage() {
               Send a message
             </h2>
             <InView delay={0.05}>
-              <ContactForm email={publicEmail} deliveryReady={deliveryReady} className="mt-8" />
+              <ContactForm email={publicEmail!} className="mt-8" />
             </InView>
           </section>
         )}

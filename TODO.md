@@ -9,10 +9,10 @@ Find any leftovers with: `grep -rn "TODO" data lib app`
 ## 1. Before you share the link (blocking)
 
 - [ ] **Domain** — `data/site.ts` → `url`. Used for canonical URLs, the sitemap, social images and structured data. Currently `https://khemara.dev`, a placeholder.
-- [ ] **Email** — `data/site.ts` → `email`. Currently `todo@example.com`, and it appears in the footer, the home contact section and the Contact page.
-- [ ] **CV** — replace `public/cv/khemara-cv.pdf` (a placeholder PDF), then set `site.cv.isPlaceholder = false`.
+- [x] **Email** — `chankhemarasrun@gmail.com` in `data/site.ts`; phone on the Contact page.
+- [ ] **CV** — put the real file at `public/cv/khemara-cv.pdf`. The résumé buttons appear on the next build/dev start once it exists and isn't the placeholder.
 - [ ] **Availability** — `data/site.ts` → `availability`: what you're open to (internship / full-time / freelance), start date, remote / hybrid / on-site, usual reply time. Shown in the hero, footer and Contact page.
-- [ ] **Contact form delivery** — `lib/contact.ts` is a stub. Connect an email API, or insert into a `messages` table (Drizzle + Neon/Supabase), then set the env var `CONTACT_DELIVERY=on`. Until then the form opens the visitor's email app with their message filled in, and says so up front.
+- [ ] **Contact form delivery** — `lib/contact.ts` sends with Resend. Add `RESEND_API_KEY` to `.env.local` (and to the host's environment variables when deploying). Without it the form shows an error with your email as the fallback.
 
 ## 2. Projects — `data/projects.ts`
 

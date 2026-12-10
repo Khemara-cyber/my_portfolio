@@ -13,6 +13,7 @@ export function personJsonLd() {
     jobTitle: site.role,
     description: site.description,
     url: site.url,
+    email: `mailto:${site.email}`,
     sameAs: activeSocials.map((s) => s.href),
     address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.countryCode },
     alumniOf: { "@type": "CollegeOrUniversity", name: education.school },

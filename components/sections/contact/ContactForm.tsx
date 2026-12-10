@@ -53,17 +53,17 @@ function Field({
 
 /**
  * Contact form: React Hook Form + Zod on the client, re-validated on the
- * server. Errors appear after a field is left (not while typing) and focus
- * jumps to the first invalid field on submit.
+ * server (lib/contact.ts sends it with Resend). Errors appear after a field
+ * is left (not while typing) and focus jumps to the first invalid field on
+ * submit. The outcome is announced: success as a status, failure as an alert
+ * with the email address as a fallback.
  */
 export function ContactForm({
   email,
-  deliveryReady,
   className,
 }: {
-  /** null = no public address yet; the email-app fallbacks are then hidden */
-  email: string | null;
-  deliveryReady: boolean;
+  /** Shown as the fallback when sending fails */
+  email: string;
   className?: string;
 }) {
   const uid = useId();
@@ -93,12 +93,7 @@ export function ContactForm({
   }, [result]);
 
   const onSubmit = async (values: ContactInput) => {
-    // No delivery service yet: say so up front (see the note by the button)
-    // and hand the validated message to the visitor's email app.
-    if (!deliveryReady) {
-      if (email) window.location.href = mailto();
-      return;
-    }
+    setResult(null);
     try {
       const res = await sendContact(values);
       if (res.status === "invalid") {
@@ -124,7 +119,7 @@ export function ContactForm({
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className={cn("border-t border-line pt-8 focus:outline-none", className)}>
         <p className="text-label text-muted">Message sent</p>
-        <p className="text-h3 mt-3">Thank you. I&rsquo;ll reply as soon as I can.</p>
+        <p className="text-h3 mt-3">Thanks, I&rsquo;ll reply within 1-2 days.</p>
         <button
           type="button"
           onClick={() => {
@@ -238,7 +233,7 @@ export function ContactForm({
           disabled={isSubmitting}
           className="inline-flex min-h-12 items-center gap-3 rounded-xs bg-accent px-6 text-label text-on-accent transition-colors duration-150 hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg disabled:opacity-70"
         >
-          {isSubmitting ? "Sending…" : deliveryReady ? "Send message" : "Write in email app"}
+          {isSubmitting ? "Sending…" : "Send message"}
           {isSubmitting ? (
             <LoaderCircle aria-hidden strokeWidth={1.25} className="size-4 animate-spin motion-reduce:animate-none" />
           ) : (
@@ -249,16 +244,16 @@ export function ContactForm({
             />
           )}
         </button>
-        <p className="max-w-[38ch] text-sm text-muted">
-          {deliveryReady
-            ? "Sends the message straight to me."
-            : "Opens your email app with this message filled in. Nothing is sent until you press send there."}
+        <p className="max-w-[38ch] text-sm text-muted">Goes straight to my inbox.</p>
+        {/* Announces the wait to screen readers; the button text shows it visually */}
+        <p role="status" className="sr-only">
+          {isSubmitting ? "Sending your message…" : ""}
         </p>
       </div>
 
       {/* Outcome when the message couldn't be delivered by the site */}
       <AnimatePresence>
-        {(result?.status === "unconfigured" || result?.status === "error") && (
+        {(result?.status === "rate_limited" || result?.status === "error") && (
           <motion.div
             ref={resultRef}
             tabIndex={-1}
@@ -270,27 +265,29 @@ export function ContactForm({
             className="border border-line bg-surface p-6 focus:outline-none"
           >
             <p className="text-h3">
-              {result.status === "unconfigured"
-                ? "The form can’t send messages yet."
-                : "Something went wrong — your message wasn’t sent."}
+              {result.status === "rate_limited"
+                ? "That’s a lot of messages in a short time."
+                : "Sorry, your message couldn’t be sent."}
             </p>
             <p className="mt-2 text-muted">
-              {email
-                ? "Your message is still here. Open it in your email app and send it from there instead."
-                : "Your message is still here. Please try again in a moment."}
-            </p>
-            {email && (
-              <a
-                href={`mailto:${email}`}
-                onClick={(e) => {
-                  e.currentTarget.href = mailto();
-                }}
-                className="u-link mt-4 inline-flex min-h-11 items-center gap-2"
-              >
-                Open in email app
-                <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
+              {result.status === "rate_limited"
+                ? "Please wait a few minutes, or email me directly at "
+                : "Your message is still here. Try again, or email me directly at "}
+              <a href={`mailto:${email}`} className="u-link text-fg">
+                {email}
               </a>
-            )}
+              .
+            </p>
+            <a
+              href={`mailto:${email}`}
+              onClick={(e) => {
+                e.currentTarget.href = mailto();
+              }}
+              className="u-link mt-4 inline-flex min-h-11 items-center gap-2"
+            >
+              Open this message in your email app
+              <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

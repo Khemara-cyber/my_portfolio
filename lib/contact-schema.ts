@@ -26,7 +26,7 @@ export type ContactInput = z.infer<typeof contactSchema>;
 
 export type ContactResult =
   | { status: "sent" }
-  /** No delivery service connected yet — the UI offers an email fallback. */
-  | { status: "unconfigured" }
+  /** Over the limit of 3 messages per 10 minutes from one IP. */
+  | { status: "rate_limited" }
   | { status: "invalid"; fieldErrors: Partial<Record<keyof ContactInput, string>> }
   | { status: "error" };
