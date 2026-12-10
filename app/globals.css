@@ -577,3 +577,32 @@ html[data-intro="play"] .intro-badge {
     display: none;
   }
 }
+
+/* ──────────────────────────────────────────────────────────────
+   CV page (/cv): only the A4 sheet. The site chrome (skip link,
+   nav, footer) is hidden; on screen the sheet sits on grey paper,
+   in print it fills exactly one A4 page.
+   ────────────────────────────────────────────────────────────── */
+body:has(.cv-sheet) {
+  background: #e7e5e1;
+}
+body:has(.cv-sheet) > :not(main) {
+  display: none !important;
+}
+body:has(.cv-sheet) main {
+  padding-block: 24px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html:has(.cv-sheet),
+  body:has(.cv-sheet) {
+    background: #fff !important;
+  }
+  body:has(.cv-sheet) main {
+    padding: 0;
+  }
+}

@@ -2,12 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
 
+import { site } from "./data/site";
+
 /**
- * The résumé button only shows when public/cv/khemara-cv.pdf exists and is
- * not the old "[TODO] Replace this file" placeholder. Checked at build/dev
- * start, then inlined for server and client code alike.
+ * Résumé links only show when the PDF at site.cv.href exists and is not a
+ * "[TODO]" placeholder, so they never point at a missing file. Checked at
+ * build/dev start, then inlined for server and client code alike.
  */
-const cvFile = join(process.cwd(), "public/cv/khemara-cv.pdf");
+const cvFile = join(process.cwd(), "public", site.cv.href);
 const cvFileReady = existsSync(cvFile) && !readFileSync(cvFile).includes("[TODO]");
 
 const nextConfig: NextConfig = {

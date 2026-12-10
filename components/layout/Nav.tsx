@@ -7,7 +7,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import Link from "next/link";
-import { cvReady, site } from "@/data/site";
+import { cvLinkProps, cvReady, site } from "@/data/site";
 import { cn, isActive, pad } from "@/lib/utils";
 
 /**
@@ -84,9 +84,7 @@ export function Nav() {
               <ThemeToggle />
               {cvReady && (
                 <a
-                  href={site.cv.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...cvLinkProps}
                   className="inline-flex min-h-11 items-center gap-2 border border-muted px-4 text-[0.875rem] text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
                 >
                   Résumé <span aria-hidden>↓</span>

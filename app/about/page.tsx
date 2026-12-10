@@ -8,7 +8,7 @@ import { KhmerDivider } from "@/components/ui/KhmerOrnament";
 import { bio, interests, languages, languagesNote, portrait, principles } from "@/data/about";
 import { education } from "@/data/experience";
 import { capabilities } from "@/data/skills";
-import { cvReady, site } from "@/data/site";
+import { cvLinkProps, cvReady, site } from "@/data/site";
 import { filled, isTodo } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -83,9 +83,10 @@ export default function AboutPage() {
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               {cvReady && (
                 <ButtonLink
-                  href={site.cv.href}
-                  download={site.cv.fileName}
-                  srHint="(PDF download)"
+                  href={cvLinkProps.href}
+                  download={cvLinkProps.download}
+                  newTab
+                  srHint="(PDF, opens in a new tab)"
                   icon={<ArrowDown strokeWidth={1.25} />}
                 >
                   Download résumé

@@ -6,7 +6,7 @@ import { KhmerMotif } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import Link from "next/link";
-import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
+import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/site";
 
 /** Column label: Geist Mono, 12px, uppercase, muted */
 const labelCls = "text-label text-muted";
@@ -72,10 +72,10 @@ export function Footer() {
               </li>
               {cvReady && (
                 <li>
-                  <a href={site.cv.href} download={site.cv.fileName} className={linkCls}>
+                  <a {...cvLinkProps} className={linkCls}>
                     Résumé
                     <ArrowDown aria-hidden strokeWidth={1.25} className="size-3.5" />
-                    <span className="sr-only">(PDF download)</span>
+                    <span className="sr-only">(PDF, opens in a new tab)</span>
                   </a>
                 </li>
               )}

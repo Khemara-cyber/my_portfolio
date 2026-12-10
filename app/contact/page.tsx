@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { SocialIcons } from "@/components/ui/SocialIcons";
-import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
+import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/site";
 import { filled } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -69,8 +69,8 @@ export default function ContactPage() {
                 <dd className="mt-0.5 flex flex-wrap items-center gap-x-6">
                   <SocialIcons size="sm" />
                   {cvReady && (
-                    <a href={site.cv.href} download={site.cv.fileName} className="u-link inline-flex min-h-11 items-center">
-                      Résumé<span className="sr-only"> (PDF)</span>
+                    <a {...cvLinkProps} className="u-link inline-flex min-h-11 items-center">
+                      Résumé<span className="sr-only"> (PDF, opens in a new tab)</span>
                     </a>
                   )}
                 </dd>

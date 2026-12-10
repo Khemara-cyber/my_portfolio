@@ -8,7 +8,7 @@ import { useLenis } from "@/components/providers/SmoothScroll";
 import { KhmerMotif } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
 import Link from "next/link";
-import { activeSocials, cvReady, site } from "@/data/site";
+import { activeSocials, cvLinkProps, cvReady, site } from "@/data/site";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { isActive, pad } from "@/lib/utils";
 
@@ -139,9 +139,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
             </p>
             {cvReady && (
               <a
-                href={site.cv.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...cvLinkProps}
                 className="flex min-h-12 w-full items-center justify-center gap-2 border border-muted text-[0.9375rem] text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
               >
                 Résumé <span aria-hidden>↓</span>

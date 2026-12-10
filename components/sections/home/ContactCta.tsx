@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ZoomOutScene } from "@/components/motion/ZoomOutScene";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
-import { activeSocials, cvReady, publicEmail, site } from "@/data/site";
+import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/site";
 import { filled } from "@/lib/content";
 
 /**
@@ -62,13 +62,12 @@ export function ContactCta() {
               <div className="flex flex-wrap gap-x-6 gap-y-1 lg:justify-end">
                 {cvReady && (
                   <a
-                    href={site.cv.href}
-                    download={site.cv.fileName}
+                    {...cvLinkProps}
                     className="text-label inline-flex min-h-11 items-center gap-1.5"
                   >
                     <span className="link-draw">Résumé</span>
                     <ArrowDown aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
-                    <span className="sr-only">(PDF download)</span>
+                    <span className="sr-only">(PDF, opens in a new tab)</span>
                   </a>
                 )}
                 {activeSocials.map((s) => (

@@ -3,7 +3,8 @@
  * waiting for real information — search the repo for "TODO" to find them all.
  */
 
-import { filled } from "@/lib/content";
+// Relative (not "@/…") so next.config.ts can import this file too.
+import { filled } from "../lib/content";
 
 export type NavItem = { label: string; href: string };
 
@@ -84,7 +85,8 @@ export const site: SiteConfig = {
   cv: {
     // The résumé links also check at build time that this file exists and
     // isn't the old placeholder (see next.config.ts), so they never point at a broken file.
-    href: "/cv/khemara-cv.pdf",
+    // Generated from data/cv.ts by `npm run cv`. Every résumé link uses these two values.
+    href: "/cv/Srun-Chankhemara-CV.pdf",
     fileName: "Srun-Chankhemara-CV.pdf",
     isPlaceholder: false,
   },
@@ -108,6 +110,17 @@ export const site: SiteConfig = {
 /** Socials that actually have a link. */
 /** The public email, or null while it's still a placeholder (email UI is hidden). */
 export const publicEmail = filled(site.email);
+
+/**
+ * Attributes for every résumé link: saves as Srun-Chankhemara-CV.pdf, and
+ * where a browser ignores `download` (most phones) it opens in a new tab.
+ */
+export const cvLinkProps = {
+  href: site.cv.href,
+  download: site.cv.fileName,
+  target: "_blank",
+  rel: "noopener noreferrer",
+} as const;
 
 /** True when the CV is marked real AND public/cv/khemara-cv.pdf exists (checked in next.config.ts). */
 export const cvReady = !site.cv.isPlaceholder && process.env.CV_FILE_READY === "true";

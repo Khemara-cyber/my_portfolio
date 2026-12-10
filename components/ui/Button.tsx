@@ -42,6 +42,8 @@ type Shared = {
 type ButtonLinkProps = Shared & {
   href: string;
   download?: string | boolean;
+  /** Open in a new tab (adds rel="noopener noreferrer"). External links always do. */
+  newTab?: boolean;
   /** Screen-reader suffix, e.g. "(PDF, opens download)" */
   srHint?: string;
 };
@@ -54,6 +56,7 @@ export function ButtonLink({
   icon,
   className,
   download,
+  newTab,
   srHint,
 }: ButtonLinkProps) {
   const cls = cn(base, sizes[size], variants[variant], className);
@@ -66,7 +69,7 @@ export function ButtonLink({
   );
 
   if (download !== undefined || isExternal(href)) {
-    const external = href.startsWith("http");
+    const external = href.startsWith("http") || newTab;
     return (
       <a
         href={href}
