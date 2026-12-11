@@ -1,0 +1,223 @@
+{
+  "common": {
+    "resume": "Résumé",
+    "resumeHint": "(PDF, opens in a new tab)",
+    "newTab": "(opens in a new tab)",
+    "readCaseStudy": "Read case study",
+    "tech": "Tech",
+    "livePreview": "Live preview",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "homeSuffix": ", home",
+    "codeOnGithub": "Code on GitHub",
+    "emailCopied": "Email copied",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyEmail": "Copy email address"
+  },
+  "lang": {
+    "label": "Change language / ប្តូរភាសា",
+    "en": "English",
+    "km": "ខ្មែរ",
+    "enShort": "EN"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "nav": {
+    "primary": "Primary",
+    "openCommands": "Open command menu",
+    "menu": "Menu",
+    "close": "Close",
+    "mobile": "Mobile",
+    "commands": "Commands"
+  },
+  "footer": {
+    "tagline": "Full-stack engineer in Phnom Penh, Cambodia.",
+    "pages": "Pages",
+    "contact": "Contact",
+    "follow": "Follow",
+    "footerNav": "Footer",
+    "rights": "© <year></year> Srun Chankhemara. All rights reserved."
+  },
+  "cmd": {
+    "dialog": "Command menu",
+    "search": "Search pages, projects and actions",
+    "placeholder": "Type a command or search…",
+    "list": "Commands",
+    "groupGo": "Go to",
+    "groupProjects": "Projects",
+    "groupActions": "Actions",
+    "caseStudy": "Case study",
+    "copyEmail": "Copy email",
+    "downloadResume": "Download résumé",
+    "pdf": "PDF",
+    "toggleTheme": "Toggle theme",
+    "themeHint": "Light / dark",
+    "openGithub": "Open GitHub",
+    "switchLanguage": "ប្តូរទៅភាសាខ្មែរ",
+    "languageHint": "Language",
+    "newTab": "New tab",
+    "empty": "No results for “{query}”",
+    "help": "↑↓ to move · Enter to run",
+    "close": "Esc to close"
+  },
+  "hero": {
+    "role": "Full-stack Engineer",
+    "sentence": "I build complete web products, from the database to the interface.",
+    "seeWork": "See my work"
+  },
+  "statement": {
+    "label": "About",
+    "more": "More about me"
+  },
+  "featured": {
+    "label": "Featured"
+  },
+  "work": {
+    "label": "Work",
+    "title": "Selected work",
+    "seeAll": "See all projects"
+  },
+  "skills": {
+    "label": "Skills",
+    "title": "From the interface down to the database"
+  },
+  "numbers": {
+    "title": "In numbers"
+  },
+  "education": {
+    "label": "Education",
+    "title": "Studies and projects"
+  },
+  "contactCta": {
+    "label": "Contact",
+    "titleStart": "Let’s build",
+    "titleEmphasis": "something"
+  },
+  "workPage": {
+    "intro": "{count} full projects: a job platform, an online exam system and a marketplace for Cambodian artisans.",
+    "all": "All projects"
+  },
+  "carousel": {
+    "region": "Project showcase",
+    "slide": "{n} of {total}: {name}",
+    "play": "Play slideshow",
+    "pause": "Pause slideshow",
+    "prev": "Previous project",
+    "next": "Next project",
+    "goTo": "Go to slide {n}"
+  },
+  "caseStudy": {
+    "backHome": "Back to home",
+    "allWork": "All work",
+    "counter": "Case study {n} of {total}",
+    "role": "Role",
+    "team": "Team",
+    "year": "Year",
+    "stack": "Stack",
+    "solo": "Solo",
+    "teamOf": "Team of {n}",
+    "problem": "The problem",
+    "built": "What I built",
+    "myRole": "My role",
+    "result": "Result",
+    "learned": "What I learned",
+    "screenshots": "Screenshots",
+    "liveSite": "Live site",
+    "source": "Source code",
+    "nextProject": "Next project"
+  },
+  "lightbox": {
+    "viewer": "Image viewer",
+    "prev": "Previous image",
+    "next": "Next image",
+    "close": "Close",
+    "open": "Open image: {label}"
+  },
+  "about": {
+    "label": "About",
+    "titleStart": "Hello, I’m",
+    "basedIn": "Based in",
+    "studying": "Studying",
+    "year": "Year",
+    "languages": "Languages",
+    "openTo": "Open to",
+    "downloadResume": "Download résumé",
+    "getInTouch": "Get in touch",
+    "howLabel": "How I work",
+    "howTitle": "Four habits"
+  },
+  "github": {
+    "label": "GitHub",
+    "total": "{count} contributions in the last year",
+    "day": "{count} on {date}",
+    "less": "Less",
+    "more": "More"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "introForm": "Questions about my work, a role or a project. Email is quickest; the form works too.",
+    "intro": "Questions about my work, a role or a project: reach me through the links below.",
+    "email": "Email",
+    "phone": "Phone",
+    "availableFor": "Available for",
+    "elsewhere": "Elsewhere",
+    "replies": "Replies",
+    "formTitle": "Send a message"
+  },
+  "form": {
+    "name": "Your name",
+    "email": "Email",
+    "topic": "What’s this about?",
+    "message": "Message",
+    "placeholder": "A few lines about the role, project or idea.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sendingLive": "Sending your message…",
+    "note": "Goes straight to my inbox.",
+    "sentLabel": "Message sent",
+    "sentTitle": "Thanks, I’ll get back to you soon.",
+    "sendAnother": "Send another message",
+    "errorTitle": "Sorry, your message couldn’t be sent.",
+    "errorBody": "Your message is still here. Try again, or email me directly at",
+    "limitTitle": "That’s a lot of messages in a short time.",
+    "limitBody": "Please wait a few minutes, or email me directly at",
+    "subject": "{reason} — from {name}",
+    "hello": "Hello",
+    "reasons": {
+      "job": "Job opportunity",
+      "freelance": "Freelance project",
+      "collab": "Collaboration",
+      "hi": "Just saying hi"
+    },
+    "errors": {
+      "nameShort": "Please enter your name.",
+      "nameLong": "That name is a bit long — 80 characters max.",
+      "email": "Please enter a valid email address, like name@example.com.",
+      "reason": "Please choose what this is about.",
+      "messageShort": "A little more detail, please — at least 20 characters.",
+      "messageLong": "Please keep it under 2000 characters."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link may be old, or the page has moved.",
+    "back": "Back to home"
+  },
+  "meta": {
+    "siteTitle": "Srun Chankhemara — Full-stack Engineer",
+    "siteName": "Khemara — Portfolio",
+    "description": "Khemara is a full-stack engineer and Software Engineering student at Kirirom Institute of Technology, building web products with Next.js, TypeScript and PostgreSQL.",
+    "workTitle": "Work",
+    "workDescription": "Case studies: NexHire, ESAME and KhmerCraft — full-stack web projects by Khemara.",
+    "aboutTitle": "About",
+    "contactTitle": "Contact",
+    "contactDescription": "Get in touch with Khemara about a role, a project or a collaboration.",
+    "notFoundTitle": "Page not found"
+  }
+}

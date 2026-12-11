@@ -1,6 +1,7 @@
 import type { IconType } from "react-icons";
 import { FaLinkedin } from "react-icons/fa";
 import { SiFacebook, SiGithub, SiInstagram, SiTelegram } from "react-icons/si";
+import { useTranslations } from "next-intl";
 import { activeSocials, type SocialNetwork } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ const ICONS: Record<SocialNetwork, IconType> = {
  * full text colour on hover or keyboard focus (150ms).
  */
 export function SocialIcons({ className, size = "md" }: { className?: string; size?: "sm" | "md" }) {
+  const t = useTranslations("common");
   if (activeSocials.length === 0) return null;
   return (
     <ul className={cn("-ml-3 flex flex-wrap", className)}>
@@ -29,7 +31,7 @@ export function SocialIcons({ className, size = "md" }: { className?: string; si
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${label} (opens in a new tab)`}
+              aria-label={`${label} ${t("newTab")}`}
               className="flex size-11 items-center justify-center rounded-xs text-muted transition-colors duration-150 hover:text-fg focus-visible:text-fg"
             >
               <Icon aria-hidden className={size === "sm" ? "size-4" : "size-5"} />

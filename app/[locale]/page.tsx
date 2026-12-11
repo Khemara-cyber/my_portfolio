@@ -8,12 +8,14 @@ import { SelectedWork } from "@/components/sections/home/SelectedWork";
 import { Skills } from "@/components/sections/home/Skills";
 import { Statement } from "@/components/sections/home/Statement";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { personJsonLd } from "@/lib/seo";
+import { isLocale } from "@/i18n/routing";
+import { alternates, personJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { url: "/" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return { alternates: alternates(locale, ""), openGraph: { url: `/${locale}` } };
+}
 
 /** Home: hero, statement, featured, work, skills, numbers, education, contact. */
 export default function Home() {

@@ -5,7 +5,7 @@ export function cn(...classes: Array<string | false | null | undefined>) {
 
 /** True for http(s)/mailto/tel links that must not go through the router. */
 export function isExternal(href: string) {
-  return /^(https?:|mailto:|tel:)/.test(href);
+  return /^(https?:|mailto:|tel:|#)/.test(href);
 }
 
 /** "1" → "01" for editorial index numbers. */

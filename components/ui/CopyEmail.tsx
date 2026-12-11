@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,6 +20,7 @@ export function CopyEmail({
   /** Just a small "Copy" button, no icon and no address (the footer shows the address as a mailto link) */
   compact?: boolean;
 }) {
+  const t = useTranslations("common");
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
 
@@ -42,7 +44,7 @@ export function CopyEmail({
         onClick={copy}
         className={cn("group/copy inline-flex min-h-11 max-w-full items-center gap-4 text-left", className)}
       >
-        {compact ? <span className="sr-only">Copy email address</span> : <span className="link-draw break-all">{email}</span>}
+        {compact ? <span className="sr-only">{t("copyEmail")}</span> : <span lang="en" className="link-draw break-all">{email}</span>}
         <span
           aria-hidden={compact || undefined}
           className={cn(
@@ -52,7 +54,7 @@ export function CopyEmail({
         >
           {!compact &&
             (copied ? <Check aria-hidden strokeWidth={1.5} className="size-3.5" /> : <Copy aria-hidden strokeWidth={1.5} className="size-3.5" />)}
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("copied") : t("copy")}
         </span>
       </button>
 
@@ -66,8 +68,8 @@ export function CopyEmail({
         >
           {copied && (
             <>
-              <span aria-hidden className="size-1.5 rotate-45 bg-accent" />
-              Email copied to clipboard
+              <Check aria-hidden strokeWidth={1.5} className="size-4 text-accent-ink" />
+              {t("emailCopied")}
             </>
           )}
         </p>

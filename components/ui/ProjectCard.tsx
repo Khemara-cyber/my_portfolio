@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { LiveDemo } from "@/components/demos/LiveDemo";
 import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
@@ -27,6 +28,7 @@ export function ProjectCard({
   className?: string;
   headingLevel?: "h2" | "h3";
 }) {
+  const t = useTranslations("common");
   const href = `/work/${project.slug}`;
   const hasShot = Boolean(project.cover.src);
 
@@ -51,17 +53,17 @@ export function ProjectCard({
       <div className="mt-6 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
-            <H id={`card-${project.slug}`} className="text-h3 w-fit">
+            <H id={`card-${project.slug}`} lang="en" className="text-h3 w-fit">
               <Link href={href} className="after:absolute after:inset-0 after:content-['']">
                 {project.name}
               </Link>
             </H>
           </ViewTransition>
           <p className="mt-2 max-w-[48ch] text-ui text-muted">{project.summary}</p>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech">
-            {project.stack.slice(0, 3).map((t) => (
-              <li key={t} className="chip">
-                {t}
+          <ul lang="en" className="mt-4 flex flex-wrap gap-2" aria-label={t("tech")}>
+            {project.stack.slice(0, 3).map((s) => (
+              <li key={s} className="chip">
+                {s}
               </li>
             ))}
           </ul>

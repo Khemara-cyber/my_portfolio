@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import type { Media } from "@/data/projects";
@@ -17,6 +18,7 @@ const LightboxContext = createContext<(index: number) => void>(() => {});
  * ← / → step through, clicking the backdrop closes.
  */
 export function LightboxProvider({ items, children }: { items: Media[]; children: ReactNode }) {
+  const t = useTranslations("lightbox");
   const dialog = useRef<HTMLDialogElement>(null);
   const lenis = useLenis();
   const [index, setIndex] = useState<number | null>(null);
@@ -51,7 +53,7 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
       {children}
       <dialog
         ref={dialog}
-        aria-label="Image viewer"
+        aria-label={t("viewer")}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") step(1);
@@ -72,7 +74,7 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
                 className="text-label inline-flex min-h-11 items-center gap-2 px-2"
                 autoFocus
               >
-                Close <X aria-hidden strokeWidth={1.5} className="size-4" />
+                {t("close")} <X aria-hidden strokeWidth={1.5} className="size-4" />
               </button>
             </div>
 
@@ -106,8 +108,8 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
             {items.length > 1 && (
               <div className="shell pointer-events-auto flex h-20 shrink-0 items-center justify-center gap-2">
                 {[
-                  { label: "Previous image", by: -1, Icon: ArrowLeft },
-                  { label: "Next image", by: 1, Icon: ArrowRight },
+                  { label: t("prev"), by: -1, Icon: ArrowLeft },
+                  { label: t("next"), by: 1, Icon: ArrowRight },
                 ].map(({ label, by, Icon }) => (
                   <button
                     key={label}
@@ -140,6 +142,7 @@ export function LightboxTrigger({
   className?: string;
   children: ReactNode;
 }) {
+  const t = useTranslations("lightbox");
   const open = useContext(LightboxContext);
   return (
     <button
@@ -148,7 +151,7 @@ export function LightboxTrigger({
       className={cn("group/lb relative block w-full text-left", className)}
     >
       {children}
-      <span className="sr-only">Enlarge: {label}</span>
+      <span className="sr-only">{t("open", { label })}</span>
       <span
         aria-hidden
         className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-xs border border-line bg-bg/80 opacity-0 transition-opacity duration-200 group-hover/lb:opacity-100 group-focus-visible/lb:opacity-100"

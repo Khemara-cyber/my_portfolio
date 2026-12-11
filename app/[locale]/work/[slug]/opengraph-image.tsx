@@ -1,5 +1,5 @@
 import { ogImage, OG_SIZE } from "@/lib/og";
-import { getProject, projects } from "@/data/projects";
+import { getProject, getProjects, projectSlugs } from "@/data/projects";
 import { site } from "@/data/site";
 import { pad } from "@/lib/utils";
 
@@ -8,11 +8,13 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projectSlugs.map((slug) => ({ slug }));
 }
 
+/** Share image (English in both languages: the image font has no Khmer glyphs). */
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const project = getProject((await params).slug) ?? projects[0];
+  const projects = getProjects("en");
+  const project = getProject((await params).slug, "en") ?? projects[0];
   return ogImage({
     kicker: `Case study ${pad(projects.indexOf(project) + 1)} / ${pad(projects.length)} — ${site.name.short}`,
     title: project.name,

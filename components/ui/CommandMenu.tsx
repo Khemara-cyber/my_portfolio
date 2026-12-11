@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ArrowDown,
@@ -9,14 +9,18 @@ import {
   ArrowUpRight,
   Copy,
   CornerDownLeft,
+  Languages,
   Moon,
   Search,
 } from "lucide-react";
 import { useLenis } from "@/components/providers/SmoothScroll";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { rememberLocale } from "@/lib/locale-client";
 import {
   activeSocials,
-  cvLinkProps,
+  cvLink,
   cvReady,
   publicEmail,
   site,
@@ -31,11 +35,12 @@ type Action =
   | { type: "copy-email"; email: string }
   | { type: "cv" }
   | { type: "theme" }
-  | { type: "open"; href: string };
+  | { type: "open"; href: string }
+  | { type: "lang"; locale: Locale };
 
 type Command = {
   id: string;
-  group: "Go to" | "Projects" | "Actions";
+  group: string;
   label: string;
   hint?: string;
   keywords?: string;
@@ -47,80 +52,91 @@ const icon = "size-4 shrink-0 text-muted";
 const arrow = <ArrowRight className={icon} strokeWidth={1.5} />;
 const github = activeSocials.find((s) => s.label === "GitHub");
 
-/** Everything the menu can do. Static data: pages, projects, actions. */
-const COMMANDS: Command[] = [
-  {
-    id: "home",
-    group: "Go to",
-    label: "Home",
-    icon: arrow,
-    action: { type: "go", href: "/" },
-  },
-  ...site.nav.map((n): Command => ({
-    id: n.href,
-    group: "Go to",
-    label: n.label,
-    icon: arrow,
-    action: { type: "go", href: n.href },
-  })),
-  ...projects.map((p): Command => ({
-    id: p.slug,
-    group: "Projects",
-    label: p.name,
-    hint: "Case study",
-    keywords: `${p.summary} ${p.stack.join(" ")}`,
-    icon: arrow,
-    action: { type: "go", href: `/work/${p.slug}` },
-  })),
-  ...(publicEmail
-    ? [
-        {
-          id: "copy-email",
-          group: "Actions",
-          label: "Copy email",
-          hint: publicEmail,
-          keywords: "mail contact",
-          icon: <Copy className={icon} strokeWidth={1.5} />,
-          action: { type: "copy-email", email: publicEmail },
-        } satisfies Command,
-      ]
-    : []),
-  ...(cvReady
-    ? [
-        {
-          id: "cv",
-          group: "Actions",
-          label: "Download résumé",
-          hint: "PDF",
-          keywords: "cv resume",
-          icon: <ArrowDown className={icon} strokeWidth={1.5} />,
-          action: { type: "cv" },
-        } satisfies Command,
-      ]
-    : []),
-  {
-    id: "theme",
-    group: "Actions",
-    label: "Toggle theme",
-    hint: "Light / dark",
-    keywords: "dark light mode",
-    icon: <Moon className={icon} strokeWidth={1.5} />,
-    action: { type: "theme" },
-  },
-  ...(github
-    ? [
-        {
-          id: "github",
-          group: "Actions",
-          label: "Open GitHub",
-          hint: "New tab",
-          keywords: "code source",
-          icon: <ArrowUpRight className={icon} strokeWidth={1.5} />,
-          action: { type: "open", href: github.href },
-        } satisfies Command,
-      ]
-    : []),
-];
+type T = ReturnType<typeof useTranslations<"cmd">>;
+type TCommon = ReturnType<typeof useTranslations<"common">>;
+
+/** Everything the menu can do, in the current language. English keywords stay searchable in Khmer too. */
+function buildCommands(t: T, tc: TCommon, locale: Locale): Command[] {
+  const go = t("groupGo");
+  const actions = t("groupActions");
+  return [
+    { id: "home", group: go, label: tc("home"), keywords: "home", icon: arrow, action: { type: "go", href: "/" } },
+    ...site.nav.map((n): Command => ({
+      id: n.href,
+      group: go,
+      label: tc(n.key),
+      keywords: n.key,
+      icon: arrow,
+      action: { type: "go", href: n.href },
+    })),
+    ...getProjects(locale).map((p): Command => ({
+      id: p.slug,
+      group: t("groupProjects"),
+      label: p.name,
+      hint: t("caseStudy"),
+      keywords: `${p.summary} ${p.stack.join(" ")}`,
+      icon: arrow,
+      action: { type: "go", href: `/work/${p.slug}` },
+    })),
+    ...(publicEmail
+      ? [
+          {
+            id: "copy-email",
+            group: actions,
+            label: t("copyEmail"),
+            hint: publicEmail,
+            keywords: "mail contact email",
+            icon: <Copy className={icon} strokeWidth={1.5} />,
+            action: { type: "copy-email", email: publicEmail },
+          } satisfies Command,
+        ]
+      : []),
+    ...(cvReady
+      ? [
+          {
+            id: "cv",
+            group: actions,
+            label: t("downloadResume"),
+            hint: t("pdf"),
+            keywords: "cv resume résumé",
+            icon: <ArrowDown className={icon} strokeWidth={1.5} />,
+            action: { type: "cv" },
+          } satisfies Command,
+        ]
+      : []),
+    {
+      id: "theme",
+      group: actions,
+      label: t("toggleTheme"),
+      hint: t("themeHint"),
+      keywords: "dark light mode theme",
+      icon: <Moon className={icon} strokeWidth={1.5} />,
+      action: { type: "theme" },
+    },
+    {
+      id: "lang",
+      group: actions,
+      label: t("switchLanguage"),
+      hint: t("languageHint"),
+      keywords: "language english khmer ភាសា ខ្មែរ",
+      icon: <Languages className={icon} strokeWidth={1.5} />,
+      action: { type: "lang", locale: locale === "en" ? "km" : "en" },
+    },
+    ...(github
+      ? [
+          {
+            id: "github",
+            group: actions,
+            label: t("openGithub"),
+            hint: t("newTab"),
+            keywords: "code source github",
+            icon: <ArrowUpRight className={icon} strokeWidth={1.5} />,
+            action: { type: "open", href: github.href },
+          } satisfies Command,
+        ]
+      : []),
+  ];
+}
 
 /**
  * ⌘K / Ctrl+K command menu. A combobox (input + listbox) in a modal dialog:
@@ -134,6 +150,11 @@ export function CommandMenu({
   defaultOpen?: boolean;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = useLocale() as Locale;
+  const t = useTranslations("cmd");
+  const tc = useTranslations("common");
+  const COMMANDS = buildCommands(t, tc, locale);
   const lenis = useLenis();
   const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
@@ -219,13 +240,13 @@ export function CommandMenu({
         break;
       case "copy-email":
         navigator.clipboard?.writeText(a.email).then(
-          () => setNote("Email copied"),
+          () => setNote(tc("emailCopied")),
           () => setNote(a.email),
         );
         window.setTimeout(close, 700);
         return; // stays open briefly to show "Email copied"
       case "cv": {
-        const link = Object.assign(document.createElement("a"), cvLinkProps);
+        const link = Object.assign(document.createElement("a"), cvLink(locale));
         document.body.append(link);
         link.click();
         link.remove();
@@ -236,6 +257,10 @@ export function CommandMenu({
         break;
       case "open":
         window.open(a.href, "_blank", "noopener,noreferrer");
+        break;
+      case "lang":
+        rememberLocale(a.locale);
+        router.replace(pathname, { locale: a.locale, scroll: false });
         break;
     }
     close();
@@ -296,7 +321,7 @@ export function CommandMenu({
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label="Command menu"
+              aria-label={t("dialog")}
               className="relative w-full max-w-[560px] overflow-hidden rounded-xs border border-line bg-surface"
               initial={{ scale: 0.97, y: -6 }}
               animate={{ scale: 1, y: 0 }}
@@ -327,8 +352,8 @@ export function CommandMenu({
                       : undefined
                   }
                   aria-autocomplete="list"
-                  aria-label="Search pages, projects and actions"
-                  placeholder="Type a command or search…"
+                  aria-label={t("search")}
+                  placeholder={t("placeholder")}
                   className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
                 />
                 <kbd className="text-label rounded-xs border border-line px-2 py-1 text-micro text-muted">
@@ -340,12 +365,12 @@ export function CommandMenu({
                 ref={listRef}
                 id={listId}
                 role="listbox"
-                aria-label="Commands"
+                aria-label={t("list")}
                 className="max-h-[min(50vh,380px)] overflow-y-auto py-2"
               >
                 {results.length === 0 && (
                   <li className="px-4 py-8 text-center text-muted">
-                    No results for &ldquo;{query}&rdquo;
+                    {t("empty", { query })}
                   </li>
                 )}
                 {results.map((c, i) => {
@@ -394,7 +419,7 @@ export function CommandMenu({
               </ul>
 
               <div className="flex items-center justify-between border-t border-line px-4 py-3 font-mono text-micro text-muted">
-                <span>↑↓ to move · Enter to run</span>
+                <span>{t("help")}</span>
                 <span
                   role="status"
                   aria-live="polite"

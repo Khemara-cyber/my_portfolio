@@ -1,16 +1,19 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { timeline } from "@/data/experience";
+import { useLocale, useTranslations } from "next-intl";
+import { getTimeline } from "@/data/experience";
+import type { Locale } from "@/i18n/routing";
 import { filled } from "@/lib/content";
 
 /** 04 — Education: a timeline, year on the left, title and description on the right. */
 export function Experience({ id = "education-title" }: { id?: string }) {
+  const t = useTranslations("education");
   return (
     <section aria-labelledby={id} className="shell section-y border-t border-line">
-      <SectionLabel index="04">Education</SectionLabel>
+      <SectionLabel index="04">{t("label")}</SectionLabel>
       <h2 id={id} className="text-section mt-6">
-        Studies and projects
+        {t("title")}
       </h2>
       <EducationTimeline className="mt-12 md:mt-16" />
     </section>
@@ -18,6 +21,7 @@ export function Experience({ id = "education-title" }: { id?: string }) {
 }
 
 export function EducationTimeline({ className }: { className?: string }) {
+  const timeline = getTimeline(useLocale() as Locale);
   return (
     <ol className={className}>
       {timeline.map((entry, i) => (

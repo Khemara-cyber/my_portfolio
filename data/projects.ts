@@ -6,200 +6,224 @@
  * text below is drafted ONLY from features you listed — confirm it.
  */
 
+import { localize, same, type L, type Locale, type Localized } from "@/data/l10n";
+
 export type ProjectCategory = "web";
 
 export type WireframeKind = "dashboard" | "exam" | "store";
 
-export type Media = {
-  src: string | null; // null = blueprint placeholder with a [TODO] label
+type MediaData = {
+  src: string | null; // null = no screenshot yet (the live demo or a sketch is shown)
   /** Which blueprint layout to draw while `src` is null */
   placeholder?: WireframeKind;
-  alt: string;
+  alt: L;
   /** width / height, e.g. 16/10 for web, 9/19.5 for mobile */
   ratio: number;
   todo?: string;
 };
 
-export type Project = {
+type ProjectData = {
   slug: string;
   name: string;
-  /** One line for lists and panels */
-  summary: string;
+  /** One line for lists and cards */
+  summary: L;
   categories: ProjectCategory[];
-  role: string;
+  role: L;
   /** 1 = solo. null = not provided yet */
   teamSize: number | null;
-  duration: string;
+  duration: L;
   year: string;
   stack: string[];
   links: { live: string | null; github: string | null };
   featured: boolean;
-  cover: Media;
-  gallery: Media[];
-  overview: string;
-  problem: string;
+  cover: MediaData;
+  gallery: MediaData[];
+  overview: L;
   /** "My role" chapter: what I did on the project */
-  myRole: string;
-  approach: string;
-  solution: string;
-  result: string;
-  features: string[];
-  learned: string;
+  myRole: L;
+  problem: L;
+  approach: L;
+  solution: L;
+  result: L;
+  features: L[];
+  learned: L;
 };
 
-export const projects: Project[] = [
+export type Media = Localized<MediaData>;
+export type Project = Localized<ProjectData>;
+
+const TODO = (text: string) => same(`[TODO: ${text}]`);
+
+const data: ProjectData[] = [
   {
     slug: "nexhire",
     name: "NexHire",
-    summary: "A full-stack job platform connecting employers and job seekers.",
+    summary: {
+      en: "A full-stack job platform connecting employers and job seekers.",
+      km: "វេទិកាស្វែងរកការងារ full-stack ដែលភ្ជាប់និយោជក និងអ្នកស្វែងរកការងារ។",
+    },
     categories: ["web"],
-    role: "[TODO: role]",
+    role: TODO("role"),
     teamSize: null, // [TODO: team size]
-    duration: "[TODO: duration]",
+    duration: TODO("duration"),
     year: "[TODO: year]",
     stack: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL", "NextAuth v5", "Cloudinary", "Vercel"],
     links: { live: null, github: null }, // [TODO: live + GitHub links]
     featured: true,
     cover: {
       src: null,
-      alt: "NexHire employer dashboard",
+      alt: { en: "NexHire employer dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់និយោជកក្នុង NexHire" },
       ratio: 16 / 10,
       placeholder: "dashboard",
       todo: "NexHire dashboard screenshot (16:10)",
     },
     gallery: [
-      { src: null, alt: "NexHire job seeker dashboard", ratio: 16 / 10, todo: "Job seeker dashboard (16:10)" },
-      { src: null, alt: "NexHire messaging view", ratio: 16 / 10, todo: "Messaging view (16:10)" },
-      { src: null, alt: "NexHire admin panel", ratio: 16 / 10, todo: "Admin panel with live stats (16:10)" },
+      { src: null, alt: { en: "NexHire job seeker dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់អ្នកស្វែងរកការងារក្នុង NexHire" }, ratio: 16 / 10, todo: "Job seeker dashboard (16:10)" },
+      { src: null, alt: { en: "NexHire messaging view", km: "ផ្ទាំងផ្ញើសារក្នុង NexHire" }, ratio: 16 / 10, todo: "Messaging view (16:10)" },
+      { src: null, alt: { en: "NexHire admin panel", km: "ផ្ទាំង admin ក្នុង NexHire" }, ratio: 16 / 10, todo: "Admin panel with live stats (16:10)" },
     ],
-    overview:
-      "NexHire is a job platform with separate dashboards for employers and job seekers, real-time messaging between three roles, subscription tiers and an admin panel with live statistics.",
-    myRole: "[TODO: what you did on NexHire]",
-    problem: "[TODO: the problem NexHire set out to solve, in your words]",
-    approach:
-      "Built on the Next.js App Router with TypeScript, Drizzle ORM and PostgreSQL. Authentication uses NextAuth v5 with Google OAuth, email verification and password reset; media uploads go through Cloudinary.",
-    solution:
-      "Role-based dashboards for employers and job seekers, a messaging system across three roles with edit, delete and archive, subscription tiers, and an admin panel showing live platform stats.",
-    result: "[TODO: one honest result — users, feedback, grade or what it proved]",
+    overview: {
+      en: "NexHire is a job platform with separate dashboards for employers and job seekers, real-time messaging between three roles, subscription tiers and an admin panel with live statistics.",
+      km: "NexHire ជាវេទិកាស្វែងរកការងារ ដែលមានផ្ទាំងគ្រប់គ្រងដាច់ដោយឡែកសម្រាប់និយោជក និងអ្នកស្វែងរកការងារ ការផ្ញើសារភ្លាមៗរវាងតួនាទីទាំងបី កម្រិតគម្រោងជាវ និងផ្ទាំង admin ដែលបង្ហាញស្ថិតិផ្ទាល់។",
+    },
+    myRole: TODO("what you did on NexHire"),
+    problem: TODO("the problem NexHire set out to solve, in your words"),
+    approach: {
+      en: "Built on the Next.js App Router with TypeScript, Drizzle ORM and PostgreSQL. Authentication uses NextAuth v5 with Google OAuth, email verification and password reset; media uploads go through Cloudinary.",
+      km: "បង្កើតលើ Next.js App Router ជាមួយ TypeScript, Drizzle ORM និង PostgreSQL។ ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណប្រើ NextAuth v5 ជាមួយ Google OAuth ការផ្ទៀងផ្ទាត់អ៊ីមែល និងការកំណត់ពាក្យសម្ងាត់ឡើងវិញ ហើយការបង្ហោះឯកសារមេឌៀឆ្លងកាត់ Cloudinary។",
+    },
+    solution: {
+      en: "Role-based dashboards for employers and job seekers, a messaging system across three roles with edit, delete and archive, subscription tiers, and an admin panel showing live platform stats.",
+      km: "ផ្ទាំងគ្រប់គ្រងតាមតួនាទីសម្រាប់និយោជក និងអ្នកស្វែងរកការងារ ប្រព័ន្ធផ្ញើសាររវាងតួនាទីទាំងបី ដែលអាចកែ លុប និងរក្សាទុកសារ កម្រិតគម្រោងជាវ និងផ្ទាំង admin ដែលបង្ហាញស្ថិតិរបស់វេទិកាផ្ទាល់។",
+    },
+    result: TODO("one honest result — users, feedback, grade or what it proved"),
     features: [
-      "Employer and job seeker dashboards",
-      "Real-time messaging across three roles (edit, delete, archive)",
-      "Google OAuth with NextAuth v5",
-      "Email verification and password reset",
-      "Subscription tiers",
-      "Cloudinary media uploads",
-      "Admin panel with live stats",
+      { en: "Employer and job seeker dashboards", km: "ផ្ទាំងគ្រប់គ្រងសម្រាប់និយោជក និងអ្នកស្វែងរកការងារ" },
+      { en: "Real-time messaging across three roles (edit, delete, archive)", km: "ការផ្ញើសារភ្លាមៗរវាងតួនាទីទាំងបី (កែ លុប រក្សាទុក)" },
+      { en: "Google OAuth with NextAuth v5", km: "Google OAuth ជាមួយ NextAuth v5" },
+      { en: "Email verification and password reset", km: "ការផ្ទៀងផ្ទាត់អ៊ីមែល និងការកំណត់ពាក្យសម្ងាត់ឡើងវិញ" },
+      { en: "Subscription tiers", km: "កម្រិតគម្រោងជាវ" },
+      { en: "Cloudinary media uploads", km: "ការបង្ហោះមេឌៀតាម Cloudinary" },
+      { en: "Admin panel with live stats", km: "ផ្ទាំង admin ជាមួយស្ថិតិផ្ទាល់" },
     ],
-    learned: "[TODO: what you learned building NexHire]",
+    learned: TODO("what you learned building NexHire"),
   },
   {
     slug: "esame",
     name: "ESAME",
-    summary: "An online exam platform for organizations, teachers and students.",
+    summary: {
+      en: "An online exam platform for organizations, teachers and students.",
+      km: "វេទិកាប្រឡងអនឡាញសម្រាប់ស្ថាប័ន គ្រូ និងសិស្ស។",
+    },
     categories: ["web"],
-    role: "Backend developer",
+    role: { en: "Backend developer", km: "អ្នកអភិវឌ្ឍ backend" },
     teamSize: 4,
-    duration: "[TODO: duration]",
+    duration: TODO("duration"),
     year: "2026",
     stack: ["Next.js", "TypeScript", "Neon PostgreSQL", "Drizzle ORM", "Cloudinary", "Vercel"],
     links: { live: null, github: null }, // [TODO: live + GitHub links]
     featured: false,
     cover: {
       src: null,
-      alt: "ESAME exam interface",
+      alt: { en: "ESAME exam interface", km: "ផ្ទាំងប្រឡងក្នុង ESAME" },
       ratio: 16 / 10,
       placeholder: "exam",
       todo: "ESAME exam screen (16:10)",
     },
     gallery: [
-      { src: null, alt: "ESAME student join screen", ratio: 16 / 10, todo: "Student ID + exam code join (16:10)" },
-      { src: null, alt: "ESAME teacher dashboard", ratio: 16 / 10, todo: "Teacher dashboard (16:10)" },
+      { src: null, alt: { en: "ESAME student join screen", km: "ផ្ទាំងចូលប្រឡងរបស់សិស្សក្នុង ESAME" }, ratio: 16 / 10, todo: "Student ID + exam code join (16:10)" },
+      { src: null, alt: { en: "ESAME teacher dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់គ្រូក្នុង ESAME" }, ratio: 16 / 10, todo: "Teacher dashboard (16:10)" },
     ],
-    overview:
-      "ESAME is an online exam platform built as a four-person team project at KIT, with admin, organization, teacher and student roles. Students join an exam with their student ID and an exam code.",
-    myRole: "Backend developer on a team of four. I built about 90 API files for the admin, organization, teacher and student modules, and handled the team\u2019s Git workflow.",
-    problem: "[TODO: the problem ESAME set out to solve]",
-    approach:
-      "I owned the backend: about 90 API files covering the admin, organization, teacher and student modules, on Next.js with Neon PostgreSQL and Drizzle ORM. I also handled the team's Git workflow and merge conflicts.",
-    solution:
-      "A role-based exam system where each role gets its own API surface, and students enter exams with a student ID and exam code instead of a full account flow.",
-    result: "[TODO: one honest result — grade, usage, feedback]",
+    overview: {
+      en: "ESAME is an online exam platform built as a four-person team project at KIT, with admin, organization, teacher and student roles. Students join an exam with their student ID and an exam code.",
+      km: "ESAME ជាវេទិកាប្រឡងអនឡាញ ដែលបង្កើតឡើងជាគម្រោងក្រុមបួននាក់នៅ KIT មានតួនាទី admin ស្ថាប័ន គ្រូ និងសិស្ស។ សិស្សចូលប្រឡងដោយប្រើអត្តលេខសិស្ស និងលេខកូដប្រឡង។",
+    },
+    myRole: {
+      en: "I owned the backend: about 90 API files covering the admin, organization, teacher and student modules, on Next.js with Neon PostgreSQL and Drizzle ORM. I also handled the team’s Git workflow and merge conflicts.",
+      km: "ខ្ញុំទទួលខុសត្រូវផ្នែក backend៖ ឯកសារ API ប្រហែល 90 ដែលគ្របដណ្តប់ម៉ូឌុល admin ស្ថាប័ន គ្រូ និងសិស្ស ដោយប្រើ Next.js ជាមួយ Neon PostgreSQL និង Drizzle ORM។ ខ្ញុំក៏គ្រប់គ្រង Git workflow និងដោះស្រាយ merge conflict របស់ក្រុមផងដែរ។",
+    },
+    problem: TODO("the problem ESAME set out to solve"),
+    approach: TODO("how ESAME was built, beyond your own part"),
+    solution: {
+      en: "A role-based exam system where each role gets its own API surface, and students enter exams with a student ID and exam code instead of a full account flow.",
+      km: "ប្រព័ន្ធប្រឡងតាមតួនាទី ដែលតួនាទីនីមួយៗមាន API ផ្ទាល់ខ្លួន ហើយសិស្សចូលប្រឡងដោយប្រើអត្តលេខសិស្ស និងលេខកូដប្រឡង ជំនួសឲ្យការបង្កើតគណនីពេញលេញ។",
+    },
+    result: TODO("one honest result — grade, usage, feedback"),
     features: [
-      "Admin, organization, teacher and student roles",
-      "Exam access with student ID + exam code",
-      "~90 backend API files across four modules",
-      "Cloudinary media handling",
+      { en: "Admin, organization, teacher and student roles", km: "តួនាទី admin ស្ថាប័ន គ្រូ និងសិស្ស" },
+      { en: "Exam access with student ID + exam code", km: "ចូលប្រឡងដោយអត្តលេខសិស្ស + លេខកូដប្រឡង" },
+      { en: "~90 backend API files across four modules", km: "ឯកសារ API ផ្នែក backend ប្រហែល 90 ក្នុងម៉ូឌុលបួន" },
+      { en: "Cloudinary media handling", km: "ការគ្រប់គ្រងមេឌៀតាម Cloudinary" },
     ],
-    learned: "[TODO: what you learned on ESAME — e.g. working in a team Git workflow]",
+    learned: TODO("what you learned on ESAME — e.g. working in a team Git workflow"),
   },
   {
     slug: "khmercraft",
     name: "KhmerCraft",
-    summary: "A marketplace for Cambodian artisans and their crafts.",
+    summary: {
+      en: "A marketplace for Cambodian artisans and their crafts.",
+      km: "ទីផ្សារសម្រាប់សិប្បករខ្មែរ និងស្នាដៃសិប្បកម្មរបស់ពួកគេ។",
+    },
     categories: ["web"],
-    role: "[TODO: role]",
+    role: TODO("role"),
     teamSize: null, // [TODO: team size]
-    duration: "[TODO: duration]",
+    duration: TODO("duration"),
     year: "[TODO: year]",
     stack: ["Angular 18", "TypeScript"],
     links: { live: null, github: null }, // [TODO: live + GitHub links]
     featured: false,
     cover: {
       src: null,
-      alt: "KhmerCraft marketplace home page",
+      alt: { en: "KhmerCraft marketplace home page", km: "ទំព័រដើមនៃទីផ្សារ KhmerCraft" },
       ratio: 16 / 10,
       placeholder: "store",
       todo: "KhmerCraft home page (16:10)",
     },
     gallery: [
-      { src: null, alt: "KhmerCraft product page", ratio: 16 / 10, todo: "Product page (16:10)" },
-      { src: null, alt: "KhmerCraft store page", ratio: 16 / 10, todo: "Store page (16:10)" },
+      { src: null, alt: { en: "KhmerCraft product page", km: "ទំព័រផលិតផលក្នុង KhmerCraft" }, ratio: 16 / 10, todo: "Product page (16:10)" },
+      { src: null, alt: { en: "KhmerCraft store page", km: "ទំព័រហាងក្នុង KhmerCraft" }, ratio: 16 / 10, todo: "Store page (16:10)" },
     ],
-    overview:
-      "KhmerCraft is a marketplace for Cambodian artisans, built in Angular 18 with multi-page client-side routing and a reusable product, store and category system.",
-    myRole: "[TODO: what you did on KhmerCraft]",
-    problem: "[TODO: the problem KhmerCraft set out to solve]",
-    approach:
-      "Angular 18 with client-side routing across multiple pages, and shared components so products, stores and categories are built from the same pieces.",
-    solution: "[TODO: describe the finished product in a sentence or two]",
-    result: "[TODO: one honest result]",
+    overview: {
+      en: "KhmerCraft is a marketplace for Cambodian artisans, built in Angular 18 with multi-page client-side routing and a reusable product, store and category system.",
+      km: "KhmerCraft ជាទីផ្សារសម្រាប់សិប្បករខ្មែរ ដែលបង្កើតដោយ Angular 18 មាន client-side routing ច្រើនទំព័រ និងប្រព័ន្ធផលិតផល ហាង និងប្រភេទ ដែលអាចប្រើឡើងវិញបាន។",
+    },
+    myRole: TODO("what you did on KhmerCraft"),
+    problem: TODO("the problem KhmerCraft set out to solve"),
+    approach: {
+      en: "Angular 18 with client-side routing across multiple pages, and shared components so products, stores and categories are built from the same pieces.",
+      km: "Angular 18 ជាមួយ client-side routing ឆ្លងកាត់ទំព័រច្រើន និង component រួមគ្នា ដើម្បីឲ្យផលិតផល ហាង និងប្រភេទ ត្រូវបានបង្កើតពីផ្នែកដូចគ្នា។",
+    },
+    solution: TODO("describe the finished product in a sentence or two"),
+    result: TODO("one honest result"),
     features: [
-      "Multi-page client-side routing",
-      "Reusable product, store and category system",
+      { en: "Multi-page client-side routing", km: "client-side routing ច្រើនទំព័រ" },
+      { en: "Reusable product, store and category system", km: "ប្រព័ន្ធផលិតផល ហាង និងប្រភេទ ដែលអាចប្រើឡើងវិញបាន" },
     ],
-    learned: "[TODO: what you learned on KhmerCraft]",
+    learned: TODO("what you learned on KhmerCraft"),
   },
 ];
 
-/** "Solo", "Team of 4" or a TODO marker */
-export function teamLabel(project: Project) {
-  if (project.teamSize === null) return "[TODO: team size]";
-  return project.teamSize === 1 ? "Solo" : `Team of ${project.teamSize}`;
+/** Every project in the given language. */
+export function getProjects(locale: Locale): Project[] {
+  return localize(data, locale);
 }
 
-export const featuredProject = projects.find((p) => p.featured) ?? projects[0];
-
-export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug);
+export function getProject(slug: string, locale: Locale) {
+  return getProjects(locale).find((p) => p.slug === slug);
 }
 
-/** The project after `slug`, wrapping around — for "Next project" links. */
-export function getNextProject(slug: string) {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+export function getFeaturedProject(locale: Locale) {
+  const all = getProjects(locale);
+  return all.find((p) => p.featured) ?? all[0];
 }
 
-export type WorkFilter = "all" | "web" | "team" | "solo";
-
-export function matchesFilter(project: Project, filter: WorkFilter) {
-  switch (filter) {
-    case "all":
-      return true;
-    case "web":
-      return project.categories.includes("web");
-    case "team":
-      return project.teamSize !== null && project.teamSize > 1;
-    case "solo":
-      return project.teamSize === 1;
-  }
+export function getNextProject(slug: string, locale: Locale) {
+  const all = getProjects(locale);
+  const i = all.findIndex((p) => p.slug === slug);
+  return all[(i + 1) % all.length];
 }
+
+/** Slugs, for static params and the sitemap */
+export const projectSlugs = data.map((p) => p.slug);
+/** Names, for the command menu (same in both languages) */
+export const projectNames = data.map((p) => ({ slug: p.slug, name: p.name }));

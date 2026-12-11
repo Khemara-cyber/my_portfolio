@@ -1,6 +1,7 @@
 import { site, activeSocials } from "@/data/site";
 import { education } from "@/data/experience";
 import type { Project } from "@/data/projects";
+import type { Locale } from "@/data/l10n";
 import { capabilities } from "@/data/skills";
 
 /** schema.org Person for the home page. Only confirmed facts. */
@@ -29,9 +30,20 @@ export function projectJsonLd(project: Project) {
     "@type": "CreativeWork",
     name: project.name,
     description: project.summary,
-    url: `${site.url}/work/${project.slug}`,
+    url: `${site.url}/en/work/${project.slug}`,
     keywords: project.stack.join(", "),
     author: { "@type": "Person", name: site.name.full, url: site.url },
     ...(/^\d{4}$/.test(project.year) ? { dateCreated: project.year } : {}),
+  };
+}
+
+/**
+ * Canonical + hreflang links for a page: en, km and x-default (English).
+ * `path` is the page without the locale, e.g. "/work".
+ */
+export function alternates(locale: Locale, path: string) {
+  return {
+    canonical: `/${locale}${path}`,
+    languages: { en: `/en${path}`, km: `/km${path}`, "x-default": `/en${path}` },
   };
 }

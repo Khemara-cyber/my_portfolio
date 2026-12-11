@@ -1,15 +1,19 @@
 import { ScrollHighlight } from "@/components/motion/ScrollHighlight";
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { site } from "@/data/site";
+import { useLocale, useTranslations } from "next-intl";
+import { getSite } from "@/data/site";
+import type { Locale } from "@/i18n/routing";
 import { emphasisWords } from "@/lib/text";
 
 /** How I work, in one paragraph. Words light up as it scrolls past. */
 export function Statement() {
+  const t = useTranslations("statement");
+  const statement = getSite(useLocale() as Locale).statement;
   return (
-    <section aria-label="About" className="shell section-y">
-      <ScrollHighlight words={emphasisWords(site.statement)} className="text-statement max-w-[34ch]" />
+    <section aria-label={t("label")} className="shell section-y">
+      <ScrollHighlight words={emphasisWords(statement)} className="text-statement max-w-[34ch]" />
       <ArrowLink href="/about" className="mt-8">
-        More about me
+        {t("more")}
       </ArrowLink>
     </section>
   );

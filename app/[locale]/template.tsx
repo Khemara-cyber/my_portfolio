@@ -7,7 +7,7 @@ import { ViewTransition } from "react";
  * morph between pages. Browsers without the View Transitions API simply
  * swap pages instantly.
  */
-export default function Template({ children }: LayoutProps<"/">) {
+export default function Template({ children }: LayoutProps<"/[locale]">) {
   return (
     <ViewTransition enter="page-fade" exit="page-fade" default="none">
       <div>{children}</div>

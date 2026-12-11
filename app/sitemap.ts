@@ -1,17 +1,19 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
+import { projectSlugs } from "@/data/projects";
 import { site } from "@/data/site";
 
+/** Every page in both languages, each listing its other-language version. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/work", "/about", "/contact"].map((path) => ({
-    url: `${site.url}${path}`,
-    changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.8,
-  }));
-  const cases = projects.map((p) => ({
-    url: `${site.url}/work/${p.slug}`,
-    changeFrequency: "yearly" as const,
-    priority: 0.7,
-  }));
-  return [...pages, ...cases];
+  const paths = [
+    ...["", "/work", "/about", "/contact"].map((path) => ({ path, priority: path === "" ? 1 : 0.8, changeFrequency: "monthly" as const })),
+    ...projectSlugs.map((slug) => ({ path: `/work/${slug}`, priority: 0.7, changeFrequency: "yearly" as const })),
+  ];
+  return paths.flatMap(({ path, priority, changeFrequency }) =>
+    (["en", "km"] as const).map((locale) => ({
+      url: `${site.url}/${locale}${path}`,
+      changeFrequency,
+      priority,
+      alternates: { languages: { en: `${site.url}/en${path}`, km: `${site.url}/km${path}` } },
+    })),
+  );
 }

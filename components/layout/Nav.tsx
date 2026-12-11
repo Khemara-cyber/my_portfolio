@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
 import { Logo } from "@/components/layout/Logo";
 import dynamic from "next/dynamic";
 import { openCommands } from "@/lib/commands";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import Link from "next/link";
-import { cvLinkProps, cvReady, site } from "@/data/site";
+import { useLocale, useTranslations } from "next-intl";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { Link, usePathname } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { cvLink, cvReady, site } from "@/data/site";
 import { cn, isActive } from "@/lib/utils";
 
 // Loaded the first time the menu is opened, so it isn't part of the first page load.
@@ -39,6 +41,8 @@ export function Nav() {
   const [menuLoaded, setMenuLoaded] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const shortcut = useShortcutLabel();
+  const t = useTranslations();
+  const cv = cvLink(useLocale() as Locale);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -76,7 +80,7 @@ export function Nav() {
           className={cn("absolute inset-x-0 bottom-0 h-px bg-line transition-opacity duration-150", scrolled ? "opacity-100" : "opacity-0")}
         />
         <nav
-          aria-label="Primary"
+          aria-label={t("nav.primary")}
           className="shell relative flex h-(--nav-h) items-center justify-between gap-6"
         >
           <Logo />
@@ -92,17 +96,18 @@ export function Nav() {
                     }
                     className="link-draw flex min-h-11 items-center text-ui transition-colors duration-150 hover:text-accent-ink"
                   >
-                    {item.label}
+                    {t(`common.${item.key}`)}
                   </Link>
                 </li>
               ))}
             </ul>
 
             <div className="flex items-center gap-2 lg:gap-4">
+              <LanguageSwitcher />
               <button
                 type="button"
                 onClick={openCommands}
-                aria-label="Open command menu"
+                aria-label={t("nav.openCommands")}
                 aria-keyshortcuts="Meta+K Control+K"
                 className="text-label flex min-h-11 items-center px-1 text-muted transition-colors duration-150 hover:text-fg"
               >
@@ -113,11 +118,11 @@ export function Nav() {
               <ThemeToggle />
               {cvReady && (
                 <a
-                  {...cvLinkProps}
+                  {...cv}
                   className="ml-2 inline-flex h-12 items-center gap-2 rounded-xs border border-muted/50 px-6 text-ui text-fg transition-colors duration-150 hover:border-fg hover:bg-surface focus-visible:border-fg focus-visible:bg-surface"
                 >
-                  Résumé <span aria-hidden>↓</span>
-                  <span className="sr-only">(PDF, opens in a new tab)</span>
+                  {t("common.resume")} <span aria-hidden>↓</span>
+                  <span className="sr-only">{t("common.resumeHint")}</span>
                 </a>
               )}
             </div>
@@ -135,7 +140,7 @@ export function Nav() {
               }}
               className="flex min-h-11 min-w-11 items-center justify-end gap-2 text-label"
             >
-              Menu
+              {t("nav.menu")}
               <span aria-hidden className="flex w-5 flex-col gap-2">
                 <span className="h-px w-full bg-current" />
                 <span className="h-px w-3/5 self-end bg-current" />

@@ -5,8 +5,9 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { animate } from "motion/react";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
-import Link from "next/link";
-import { teamLabel, type Project } from "@/data/projects";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import type { Project } from "@/data/projects";
 import { filled } from "@/lib/content";
 import { EASE_OUT } from "@/lib/motion";
 import { cn, pad } from "@/lib/utils";
@@ -30,6 +31,9 @@ const CHANGE_S = 0.4;
  * (WCAG 2.2.2).
  */
 export function WorkCarousel({ projects }: { projects: Project[] }) {
+  const t = useTranslations();
+  const teamLabel = (p: Project) =>
+    p.teamSize === null ? null : p.teamSize === 1 ? t("caseStudy.solo") : t("caseStudy.teamOf", { n: p.teamSize });
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -167,7 +171,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Project showcase"
+      aria-label={t("carousel.region")}
       className="relative"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={() => setHeld(false)}
@@ -199,7 +203,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
           <li
             key={project.slug}
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${projects.length}: ${project.name}`}
+            aria-label={t("carousel.slide", { n: i + 1, total: projects.length, name: project.name })}
             className="w-[86vw] shrink-0 snap-start last:snap-end md:w-[68vw] lg:w-[min(56vw,800px)]"
           >
             <Link
@@ -224,14 +228,14 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
               </ViewTransition>
               <div className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2">
                 <span className="text-label text-muted">{pad(i + 1)}</span>
-                <h2 className="text-h3">
+                <h2 lang="en" className="text-h3">
                   <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
                     <span className="link-draw inline-block">{project.name}</span>
                   </ViewTransition>
                 </h2>
-                {[filled(project.year), filled(teamLabel(project))].some(Boolean) && (
+                {[filled(project.year), teamLabel(project)].some(Boolean) && (
                   <p className="text-label col-start-2 text-muted">
-                    {[filled(project.year), filled(teamLabel(project))].filter(Boolean).join(" · ")}
+                    {[filled(project.year), teamLabel(project)].filter(Boolean).join(" · ")}
                   </p>
                 )}
                 <p className="col-start-2 max-w-[52ch] text-muted">{project.summary}</p>
@@ -259,7 +263,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
           {!reduced && projects.length > 1 && (
             <button
               type="button"
-              aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+              aria-label={paused ? t("carousel.play") : t("carousel.pause")}
               aria-pressed={paused}
               onClick={() => setPaused((p) => !p)}
               className="flex size-12 items-center justify-center rounded-xs border border-muted transition-colors duration-150 hover:border-fg focus-visible:border-fg"
@@ -269,8 +273,8 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
           )}
           {(
             [
-              { label: "Previous project", to: index - 1, disabled: index === 0, Icon: ArrowLeft },
-              { label: "Next project", to: index + 1, disabled: index >= projects.length - 1, Icon: ArrowRight },
+              { label: t("carousel.prev"), to: index - 1, disabled: index === 0, Icon: ArrowLeft },
+              { label: t("carousel.next"), to: index + 1, disabled: index >= projects.length - 1, Icon: ArrowRight },
             ] as const
           ).map(({ label, to, disabled, Icon }) => (
             <button

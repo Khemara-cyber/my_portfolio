@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
+import { LANG_SCROLL_KEY } from "@/lib/locale-client";
 import { resetScroll, useLenis } from "@/components/providers/SmoothScroll";
 import { setNavOrigin } from "@/lib/nav-origin";
 
@@ -10,13 +12,25 @@ import { setNavOrigin } from "@/lib/nav-origin";
  * - a link to a new page starts at the top (Lenis jumps too, so it never
  *   glides back to the old position), unless it points at an #anchor;
  * - Back/Forward keep the browser's restored position.
+ * - a language switch keeps the position (the pathname here has no /en or
+ *   /km, so it doesn't change; the saved value covers a full reload).
  * Also remembers which list (home or /work) a case study was opened from.
  */
 export function RouteScroll() {
   const pathname = usePathname();
   const lenis = useLenis();
+  const locale = useLocale();
   const first = useRef(true);
   const fromHistory = useRef(false);
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem(LANG_SCROLL_KEY);
+    if (saved === null) return;
+    sessionStorage.removeItem(LANG_SCROLL_KEY);
+    const y = Number(saved);
+    if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+    lenis.current?.resize();
+  }, [lenis, locale]);
 
   useEffect(() => {
     const onPop = () => (fromHistory.current = true);

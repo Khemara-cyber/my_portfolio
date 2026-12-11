@@ -5,7 +5,9 @@ import { ZoomInScene } from "@/components/motion/ZoomInScene";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { featuredProject as project } from "@/data/projects";
+import { useLocale, useTranslations } from "next-intl";
+import { getFeaturedProject } from "@/data/projects";
+import type { Locale } from "@/i18n/routing";
 
 /**
  * 01 — Featured (NexHire). Title, one line, chips and the case study link
@@ -13,29 +15,31 @@ import { featuredProject as project } from "@/data/projects";
  * section is pinned (ZoomInScene). Inside, the live demo plays.
  */
 export function FeaturedProject() {
+  const t = useTranslations();
+  const project = getFeaturedProject(useLocale() as Locale);
   return (
     <ZoomInScene labelledBy="featured-title" className="relative">
       <div className="shell section-y pb-12 md:pb-16">
-        <SectionLabel index="01">Featured</SectionLabel>
+        <SectionLabel index="01">{t("featured.label")}</SectionLabel>
         <div className="mt-6 grid-12 items-end gap-y-6">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
             <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
-              <h2 id="featured-title" className="text-section w-fit">
+              <h2 id="featured-title" lang="en" className="text-section w-fit">
                 {project.name}
               </h2>
             </ViewTransition>
             <p className="text-body mt-4 max-w-[52ch] text-muted">{project.summary}</p>
           </div>
           <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:justify-self-end">
-            <ul className="flex flex-wrap gap-2 lg:justify-end" aria-label="Tech">
-              {project.stack.slice(0, 4).map((t) => (
-                <li key={t} className="chip">
-                  {t}
+            <ul className="flex flex-wrap gap-2 lg:justify-end" aria-label={t("common.tech")}>
+              {project.stack.slice(0, 4).map((s) => (
+                <li key={s} lang="en" className="chip">
+                  {s}
                 </li>
               ))}
             </ul>
             <ArrowLink href={`/work/${project.slug}`} className="mt-4 lg:float-right">
-              Read case study
+              {t("common.readCaseStudy")}
             </ArrowLink>
           </div>
         </div>

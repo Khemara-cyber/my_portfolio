@@ -1,13 +1,17 @@
 import { CountUp } from "@/components/motion/CountUp";
-import { stats } from "@/data/skills";
+import { useLocale, useTranslations } from "next-intl";
+import { getStats } from "@/data/skills";
+import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
 /** Three real figures in one row: large number, small label. */
 export function Numbers() {
+  const t = useTranslations("numbers");
+  const stats = getStats(useLocale() as Locale);
   return (
     <section aria-labelledby="numbers-title" className="shell section-y border-t border-line">
       <h2 id="numbers-title" className="sr-only">
-        In numbers
+        {t("title")}
       </h2>
       <dl className="grid grid-cols-1 sm:grid-cols-3">
         {stats.map((stat, i) => (

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { getTheme, subscribeTheme, toggleTheme } from "@/lib/theme-client";
 import type { Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "dark" as Theme);
   const next: Theme = theme === "dark" ? "light" : "dark";
+  const t = useTranslations("theme");
 
   const toggle = () => toggleTheme(next);
 
@@ -16,7 +18,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${next} theme`}
+      aria-label={next === "light" ? t("toLight") : t("toDark")}
       className={cn(
         "group/theme relative flex size-11 items-center justify-center rounded-xs text-muted transition-colors duration-200 hover:text-fg",
         className,

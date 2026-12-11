@@ -1,14 +1,16 @@
 import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
 import { BackLink } from "@/components/sections/case/BackLink";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { LightboxProvider, LightboxTrigger } from "@/components/sections/case/Lightbox";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
-import Link from "next/link";
-import { getNextProject, getProject, projects, teamLabel } from "@/data/projects";
+import { Link } from "@/i18n/navigation";
+import { getNextProject, getProject, getProjects } from "@/data/projects";
+import type { Locale } from "@/i18n/routing";
 import { filled, isTodo } from "@/lib/content";
 import { cn, pad } from "@/lib/utils";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -32,42 +34,47 @@ function Chapter({ n, title, children }: { n: number; title: string; children: R
 
 /** The case study itself. Reads the slug, so it renders inside Suspense. */
 export async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
-  const project = getProject((await params).slug);
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations();
+  const project = getProject((await params).slug, locale);
   if (!project) notFound();
 
-  const number = projects.indexOf(project) + 1;
-  const next = getNextProject(project.slug);
+  const projects = getProjects(locale);
+  const number = projects.findIndex((p) => p.slug === project.slug) + 1;
+  const next = getNextProject(project.slug, locale);
+  const team =
+    project.teamSize === null ? null : project.teamSize === 1 ? t("caseStudy.solo") : t("caseStudy.teamOf", { n: project.teamSize });
   // Screens without their own blueprint borrow the cover's layout.
   const gallery = project.gallery.map((m) => ({ ...m, placeholder: m.placeholder ?? project.cover.placeholder }));
   const media = [project.cover, ...gallery];
 
   // Placeholder facts, links and chapters are left out until they're written.
   const meta = [
-    { term: "Role", value: filled(project.role) },
-    { term: "Team", value: filled(teamLabel(project)) },
-    { term: "Year", value: filled(project.year) },
+    { term: t("caseStudy.role"), value: filled(project.role) },
+    { term: t("caseStudy.team"), value: team },
+    { term: t("caseStudy.year"), value: filled(project.year) },
   ].filter((m): m is { term: string; value: string } => Boolean(m.value));
 
   const links = [
-    { label: "Live site", href: project.links.live },
-    { label: "Source code", href: project.links.github },
+    { label: t("caseStudy.liveSite"), href: project.links.live },
+    { label: t("caseStudy.source"), href: project.links.github },
   ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 
   const real = (text: string) => (isTodo(text) ? null : text);
-  const built = [real(project.overview), real(project.approach), real(project.solution)].filter((t): t is string => Boolean(t));
+  const built = [real(project.overview), real(project.approach), real(project.solution)].filter((x): x is string => Boolean(x));
   // Only real screenshots: never an empty box.
   const shots = gallery.filter((m) => m.src);
 
   const chapters: { title: string; body: React.ReactNode }[] = [
-    ...(real(project.problem) ? [{ title: "The problem", body: <Copy text={project.problem} /> }] : []),
+    ...(real(project.problem) ? [{ title: t("caseStudy.problem"), body: <Copy text={project.problem} /> }] : []),
     ...(built.length || project.features.length
       ? [
           {
-            title: "What I built",
+            title: t("caseStudy.built"),
             body: (
               <>
-                {built.map((t, i) => (
-                  <Copy key={i} text={t} className={i > 0 ? "mt-6" : undefined} />
+                {built.map((text, i) => (
+                  <Copy key={i} text={text} className={i > 0 ? "mt-6" : undefined} />
                 ))}
                 {project.features.length > 0 && (
                   <ul className="mt-8 grid gap-x-8 md:grid-cols-2">
@@ -83,13 +90,13 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
           },
         ]
       : []),
-    ...(real(project.myRole) ? [{ title: "My role", body: <Copy text={project.myRole} /> }] : []),
-    ...(real(project.result) ? [{ title: "Result", body: <Copy text={project.result} /> }] : []),
-    ...(real(project.learned) ? [{ title: "What I learned", body: <Copy text={project.learned} /> }] : []),
+    ...(real(project.myRole) ? [{ title: t("caseStudy.myRole"), body: <Copy text={project.myRole} /> }] : []),
+    ...(real(project.result) ? [{ title: t("caseStudy.result"), body: <Copy text={project.result} /> }] : []),
+    ...(real(project.learned) ? [{ title: t("caseStudy.learned"), body: <Copy text={project.learned} /> }] : []),
     ...(shots.length > 0
       ? [
           {
-            title: "Screenshots",
+            title: t("caseStudy.screenshots"),
             body: (
               <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
                 {shots.map((m, i) => (
@@ -119,10 +126,9 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
           <BackLink slug={project.slug} />
 
           <p className="text-label mt-12 text-muted md:mt-12">
-            Case study {pad(number)} <span aria-hidden>/</span>
-            <span className="sr-only">of</span> {pad(projects.length)}
+            {t("caseStudy.counter", { n: pad(number), total: pad(projects.length) })}
           </p>
-          <h1 className="text-section mt-6 [overflow-wrap:normal]">
+          <h1 lang="en" className="text-section mt-6 [overflow-wrap:normal]">
             <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
               <span className="inline-block">{project.name}</span>
             </ViewTransition>
@@ -141,7 +147,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
                     >
                       <span className="link-draw">{l.label}</span>
                       <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
-                      <span className="sr-only">(opens in a new tab)</span>
+                      <span className="sr-only">{t("common.newTab")}</span>
                     </a>
                 </li>
               ))}
@@ -156,12 +162,12 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
               </div>
             ))}
             <div className={cn("col-span-2 py-6", meta.length === 0 && "md:col-span-4", meta.length === 1 && "md:col-span-3")}>
-              <dt className="text-label text-muted">Stack</dt>
+              <dt className="text-label text-muted">{t("caseStudy.stack")}</dt>
               <dd className="mt-2">
-                <ul className="flex flex-wrap gap-2">
-                  {project.stack.map((t) => (
-                    <li key={t} className="chip">
-                      {t}
+                <ul lang="en" className="flex flex-wrap gap-2">
+                  {project.stack.map((s) => (
+                    <li key={s} className="chip">
+                      {s}
                     </li>
                   ))}
                 </ul>
@@ -200,14 +206,14 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         </div>
 
         {/* Next project */}
-        <nav aria-label="Next project" className="border-t border-line">
+        <nav aria-label={t("caseStudy.nextProject")} className="border-t border-line">
           <Link
             href={`/work/${next.slug}`}
             className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-24"
           >
             <div className="col-span-4 md:col-span-5 lg:col-span-7">
-              <p className="text-label text-muted">Next project</p>
-              <p className="text-section mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
+              <p className="text-label text-muted">{t("caseStudy.nextProject")}</p>
+              <p lang="en" className="text-section mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
                 <ViewTransition name={`title-${next.slug}`} share="morph" default="none">
                   <span className="inline-block">{next.name}</span>
                 </ViewTransition>

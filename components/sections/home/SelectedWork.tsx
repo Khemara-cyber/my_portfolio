@@ -1,9 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { HorizontalScroll } from "@/components/motion/HorizontalScroll";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { projects } from "@/data/projects";
+import { useLocale, useTranslations } from "next-intl";
+import { getProjects } from "@/data/projects";
+import type { Locale } from "@/i18n/routing";
 import { activeSocials } from "@/data/site";
 
 /**
@@ -13,7 +15,8 @@ import { activeSocials } from "@/data/site";
  */
 export function SelectedWork() {
   const github = activeSocials.find((s) => s.label === "GitHub");
-  const rest = projects.filter((p) => !p.featured);
+  const t = useTranslations();
+  const rest = getProjects(useLocale() as Locale).filter((p) => !p.featured);
 
   return (
     <HorizontalScroll
@@ -21,9 +24,9 @@ export function SelectedWork() {
       className="relative scroll-mt-(--nav-h) border-t border-line motion-safe:lg:flex motion-safe:lg:h-svh motion-safe:lg:flex-col motion-safe:lg:justify-center motion-safe:lg:overflow-hidden"
     >
       <div id="work" className="shell section-y pb-12 motion-safe:lg:pt-0 motion-safe:lg:pb-12">
-        <SectionLabel index="02">Work</SectionLabel>
+        <SectionLabel index="02">{t("work.label")}</SectionLabel>
         <h2 id="work-title" className="text-section mt-6">
-          Selected work
+          {t("work.title")}
         </h2>
       </div>
 
@@ -48,16 +51,16 @@ export function SelectedWork() {
             className="flex flex-col justify-center gap-6 border-t border-line pt-12 motion-safe:lg:w-[min(360px,30vw)] motion-safe:lg:shrink-0 motion-safe:lg:border-t-0 motion-safe:lg:border-l motion-safe:lg:pt-0 motion-safe:lg:pl-12"
           >
             <Link href="/work" className="group/all inline-flex items-baseline gap-4">
-              <span className="text-subsection link-draw">See all projects</span>
+              <span className="text-subsection link-draw">{t("work.seeAll")}</span>
               <span aria-hidden className="text-subsection text-accent-ink transition-transform duration-150 ease-out group-hover/all:translate-x-1">
                 →
               </span>
             </Link>
             {github && (
               <a href={github.href} target="_blank" rel="noopener noreferrer" className="group/gh text-label inline-flex min-h-11 items-center gap-2">
-                <span className="link-draw">Code on GitHub</span>
+                <span className="link-draw">{t("common.codeOnGithub")}</span>
                 <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-4 text-accent-ink" />
-                <span className="sr-only">(opens in a new tab)</span>
+                <span className="sr-only">{t("common.newTab")}</span>
               </a>
             )}
           </div>

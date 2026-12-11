@@ -1,9 +1,12 @@
 import { ArrowDown } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CurrentYear } from "@/components/ui/CurrentYear";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { SocialIcons } from "@/components/ui/SocialIcons";
-import Link from "next/link";
-import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/site";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { activeSocials, cvLink, cvReady, publicEmail, site } from "@/data/site";
 
 /** Column label: Geist Mono, 12px, uppercase, muted */
 const labelCls = "text-label text-muted";
@@ -11,16 +14,18 @@ const labelCls = "text-label text-muted";
 const linkCls =
   "inline-flex min-h-11 items-center gap-2 text-ui text-fg transition-colors duration-150 hover:text-accent-ink focus-visible:text-accent-ink";
 
-const PAGES = [{ label: "Home", href: "/" }, ...site.nav];
+const PAGES = [{ key: "home", href: "/" } as const, ...site.nav];
 
 /**
  * Site footer on its own --surface band (the single contact call-to-action
  * is the contact section on Home, so the footer doesn't repeat one):
  *   1. who I am · pages · contact · follow (12-col grid; 2×2 on phones)
- *   2. copyright, the Khmer line, and a status line like an IDE status bar
+ *   2. copyright and the language switcher
  * Empty items (unset socials, missing CV) are left out.
  */
 export function Footer() {
+  const t = useTranslations();
+  const cv = cvLink(useLocale() as Locale);
   return (
     <footer className="border-t border-line bg-surface">
       <div className="shell pt-16 pb-8">
@@ -29,17 +34,17 @@ export function Footer() {
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <p className="font-display text-2xl leading-tight tracking-[-0.01em]">{site.name.full}</p>
             <p className="mt-3 max-w-[32ch] text-ui text-muted">
-              Full-stack engineer in {site.location.city}, {site.location.country}.
+              {t("footer.tagline")}
             </p>
           </div>
 
-          <nav aria-label="Footer" className="col-span-2 md:col-span-4 lg:col-span-2 lg:col-start-6">
-            <p className={labelCls}>Pages</p>
+          <nav aria-label={t("footer.footerNav")} className="col-span-2 md:col-span-4 lg:col-span-2 lg:col-start-6">
+            <p className={labelCls}>{t("footer.pages")}</p>
             <ul className="mt-4">
               {PAGES.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={linkCls}>
-                    {item.label}
+                    {t(`common.${item.key}`)}
                   </Link>
                 </li>
               ))}
@@ -47,7 +52,7 @@ export function Footer() {
           </nav>
 
           <div className="col-span-2 md:col-span-4 lg:col-span-3">
-            <p className={labelCls}>Contact</p>
+            <p className={labelCls}>{t("footer.contact")}</p>
             <ul className="mt-4">
               {publicEmail && (
                 <li className="flex flex-wrap items-center gap-x-3">
@@ -59,16 +64,16 @@ export function Footer() {
                 </li>
               )}
               <li>
-                <a href={site.phone.href} className={linkCls}>
+                <a href={site.phone.href} lang="en" className={linkCls}>
                   {site.phone.display}
                 </a>
               </li>
               {cvReady && (
                 <li>
-                  <a {...cvLinkProps} className={linkCls}>
-                    Résumé
+                  <a {...cv} className={linkCls}>
+                    {t("common.resume")}
                     <ArrowDown aria-hidden strokeWidth={1.5} className="size-3.5" />
-                    <span className="sr-only">(PDF, opens in a new tab)</span>
+                    <span className="sr-only">{t("common.resumeHint")}</span>
                   </a>
                 </li>
               )}
@@ -77,16 +82,15 @@ export function Footer() {
 
           {activeSocials.length > 0 && (
             <div className="col-span-2 md:col-span-4 lg:col-span-2 lg:col-start-11">
-              <p className={labelCls}>Follow</p>
+              <p className={labelCls}>{t("footer.follow")}</p>
               <SocialIcons className="mt-2" />
             </div>
           )}
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-meta text-muted md:mt-16">
-          <p>
-            &copy; <CurrentYear /> {site.name.full}. All rights reserved.
-          </p>
+          <p>{t.rich("footer.rights", { year: () => <CurrentYear /> })}</p>
+          <LanguageSwitcher className="-my-3" />
         </div>
       </div>
     </footer>

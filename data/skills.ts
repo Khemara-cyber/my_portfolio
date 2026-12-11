@@ -1,36 +1,40 @@
 /**
  * Capabilities and tech. No percentages, no "levels": what I use and for what.
+ * Tech names stay in English in both languages.
  */
+import { localize, same, type L, type Locale } from "@/data/l10n";
 
-export type Capability = {
-  title: string;
-  description: string;
+type CapabilityData = {
+  title: L;
+  description: L;
   items: string[];
   /** Secondary list, e.g. "also worked with" */
-  also?: { label: string; items: string[] };
+  also?: { label: L; items: string[] };
 };
 
-export const capabilities: Capability[] = [
+const capabilityData: CapabilityData[] = [
   {
-    title: "Frontend",
-    description:
-      "Interfaces in React and Next.js, typed with TypeScript.",
+    title: same("Frontend"),
+    description: { en: "Interfaces in React and Next.js, typed with TypeScript.", km: "Interface ដោយ React និង Next.js ជាមួយ TypeScript។" },
     items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS", "Angular"],
   },
   {
-    title: "Backend",
-    description:
-      "APIs, auth and data models with Drizzle and PostgreSQL.",
+    title: same("Backend"),
+    description: { en: "APIs, auth and data models with Drizzle and PostgreSQL.", km: "API ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ និងម៉ូដែលទិន្នន័យ ជាមួយ Drizzle និង PostgreSQL។" },
     items: ["Route Handlers & Server Actions", "Drizzle ORM", "PostgreSQL (Neon)", "NextAuth v5 / OAuth", "REST APIs"],
   },
   {
-    title: "Tools",
-    description:
-      "Git workflows, deploys on Vercel, media through Cloudinary.",
+    title: { en: "Tools", km: "ឧបករណ៍" },
+    description: { en: "Git workflows, deploys on Vercel, media through Cloudinary.", km: "Git workflow ការ deploy លើ Vercel និងមេឌៀតាម Cloudinary។" },
     items: ["Git & GitHub", "Vercel", "Cloudinary"],
-    also: { label: "Also worked with", items: ["Flutter", "Dart"] },
+    also: { label: { en: "Also worked with", km: "ធ្លាប់ប្រើផងដែរ" }, items: ["Flutter", "Dart"] },
   },
 ];
+
+export type Capability = ReturnType<typeof getCapabilities>[number];
+export const getCapabilities = (locale: Locale) => localize(capabilityData, locale);
+/** English, for JSON-LD */
+export const capabilities = localize(capabilityData, "en");
 
 /** Marquee rows (logo + name), moving in opposite directions. */
 export type TechChip = { name: string; icon?: string };
@@ -55,16 +59,18 @@ export const techMarquee: [TechChip[], TechChip[]] = [
   ],
 ];
 
-export type Stat = {
+type StatData = {
   value: number;
   prefix?: string;
   suffix?: string;
-  label: string;
+  label: L;
 };
 
 /** Real, confirmed numbers only. [TODO: add more once you can verify them] */
-export const stats: Stat[] = [
-  { value: 3, label: "Full projects" },
-  { value: 90, prefix: "~", label: "API files" },
-  { value: 4, label: "Team of 4 on ESAME" },
+const statData: StatData[] = [
+  { value: 3, label: { en: "Full projects", km: "គម្រោងពេញលេញ" } },
+  { value: 90, prefix: "~", label: { en: "API files", km: "ឯកសារ API" } },
+  { value: 4, label: { en: "Team of 4 on ESAME", km: "ក្រុម 4 នាក់ក្នុង ESAME" } },
 ];
+
+export const getStats = (locale: Locale) => localize(statData, locale);

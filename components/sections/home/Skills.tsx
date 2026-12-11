@@ -15,7 +15,9 @@ import {
   SiVercel,
 } from "react-icons/si";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { capabilities, techMarquee, type TechChip } from "@/data/skills";
+import { useLocale, useTranslations } from "next-intl";
+import { getCapabilities, techMarquee, type TechChip } from "@/data/skills";
+import type { Locale } from "@/i18n/routing";
 
 const ICONS: Record<string, IconType> = {
   nextjs: SiNextdotjs,
@@ -36,7 +38,7 @@ const ICONS: Record<string, IconType> = {
 function Chip({ chip, copy }: { chip: TechChip; copy?: boolean }) {
   const Icon = chip.icon ? ICONS[chip.icon] : null;
   return (
-    <li className={copy ? "marquee-copy flex shrink-0 items-center gap-3 rounded-xs border border-line px-4 py-3 text-ui" : "flex shrink-0 items-center gap-3 rounded-xs border border-line px-4 py-3 text-ui"}>
+    <li lang="en" className={copy ? "marquee-copy flex shrink-0 items-center gap-3 rounded-xs border border-line px-4 py-3 text-ui" : "flex shrink-0 items-center gap-3 rounded-xs border border-line px-4 py-3 text-ui"}>
       {Icon && <Icon aria-hidden className="size-4.5 text-muted" />}
       {chip.name}
     </li>
@@ -64,12 +66,14 @@ function Row({ items, reverse }: { items: TechChip[]; reverse?: boolean }) {
 
 /** 03 — Skills: two marquee rows, then Frontend / Backend / Tools. */
 export function Skills() {
+  const t = useTranslations("skills");
+  const capabilities = getCapabilities(useLocale() as Locale);
   return (
     <section aria-labelledby="skills-title" className="section-y border-t border-line">
       <div className="shell">
-        <SectionLabel index="03">Skills</SectionLabel>
+        <SectionLabel index="03">{t("label")}</SectionLabel>
         <h2 id="skills-title" className="text-section mt-6 max-w-[20ch]">
-          From the interface down to the database
+          {t("title")}
         </h2>
       </div>
 
@@ -89,7 +93,7 @@ export function Skills() {
             <div key={cap.title} className="border-t border-line pt-6">
               <h3 className="text-h3">{cap.title}</h3>
               <p className="mt-2 text-ui text-muted">{cap.description}</p>
-              <ul className="mt-6 flex flex-col gap-2">
+              <ul lang="en" className="mt-6 flex flex-col gap-2">
                 {cap.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

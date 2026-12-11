@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { LiveDemo } from "@/components/demos/LiveDemo";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import type { Media } from "@/data/projects";
@@ -16,10 +17,11 @@ export function ProjectPreview({ slug, media, sizes, priority }: { slug: string;
 
 /** Small mono tag for the browser frame's address bar. */
 export function LiveTag() {
+  const t = useTranslations("common");
   return (
     <span className="text-label flex shrink-0 items-center gap-1.5 text-[0.625rem] text-muted">
       <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-      Live preview
+      {t("livePreview")}
     </span>
   );
 }

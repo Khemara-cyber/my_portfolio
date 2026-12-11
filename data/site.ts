@@ -5,8 +5,10 @@
 
 // Relative (not "@/…") so next.config.ts can import this file too.
 import { filled } from "../lib/content";
+import { localize, same, type L, type Locale } from "./l10n";
 
-export type NavItem = { label: string; href: string };
+/** `key` is the label in messages/*.json (common.work, …) */
+export type NavItem = { key: "work" | "about" | "contact"; href: string };
 
 export type SocialNetwork = "Facebook" | "Instagram" | "Telegram" | "LinkedIn" | "GitHub";
 
@@ -19,29 +21,25 @@ export type Social = {
 export type SiteConfig = {
   url: string;
   name: { full: string; short: string };
+  /** English role, for metadata and JSON-LD (the UI uses messages) */
   role: string;
-  /** *asterisks* mark the emphasised words */
-  tagline: string;
-  /** One sentence under the name in the hero */
-  heroSentence: string;
-  /** Scroll-highlight paragraph on the home page. *asterisks* = accent words */
-  statement: string;
-  /** Short stack line for the hero spec row */
-  stackSummary: string;
+  /** Scroll-highlight paragraph on the home page. *asterisks* = accent words.
+   *  Khmer: separate phrases with spaces, they light up phrase by phrase. */
+  statement: L;
   description: string;
   location: {
-    city: string;
+    city: L;
     countryCode: string;
-    country: string;
+    country: L;
   };
   email: string;
   /** Shown on the contact page only. `href` is the tel: form, no spaces. */
   phone: { display: string; href: string };
   availability: {
-    openTo: string;
-    startDate: string;
-    remote: string;
-    replyTime: string;
+    openTo: L;
+    startDate: L;
+    remote: L;
+    replyTime: L;
   };
   cv: { href: string; fileName: string; isPlaceholder: boolean };
   socials: Social[];
@@ -58,25 +56,24 @@ export const site: SiteConfig = {
     short: "Khemara",
   },
   role: "Full-stack Engineer",
-  tagline: "Full-stack engineer building products people *actually* use.",
-  heroSentence: "I build complete web products, from the database to the interface.",
-  statement:
-    "I build *the whole product*: the interface people use, the APIs behind it and the database underneath. On team projects I take the *backend work*, so the team can *ship*.",
-  stackSummary: "Next.js · TypeScript · PostgreSQL",
+  statement: {
+    en: "I build *the whole product*: the interface people use, the APIs behind it and the database underneath. On team projects I take the *backend work*, so the team can *ship*.",
+    km: "ខ្ញុំបង្កើត *ផលិតផលទាំងមូល*៖ interface ដែលមនុស្សប្រើ API នៅពីក្រោយ និង database នៅខាងក្រោមបំផុត។ ក្នុងគម្រោងក្រុម ខ្ញុំទទួលយក *ការងារ backend* ដើម្បីឲ្យក្រុមអាច *ចេញផលិតផលបាន*។",
+  },
   description:
     "Khemara is a full-stack engineer and Software Engineering student at Kirirom Institute of Technology, building web products with Next.js, TypeScript and PostgreSQL.",
   location: {
-    city: "Phnom Penh",
+    city: { en: "Phnom Penh", km: "ភ្នំពេញ" },
     countryCode: "KH",
-    country: "Cambodia",
+    country: { en: "Cambodia", km: "កម្ពុជា" },
   },
   email: "chankhemarasrun@gmail.com",
   phone: { display: "+855 90 333 775", href: "tel:+85590333775" },
   availability: {
-    openTo: "[TODO: internship / full-time / freelance]",
-    startDate: "[TODO: start date]",
-    remote: "[TODO: remote / hybrid / on-site]",
-    replyTime: "[TODO: usual reply time, e.g. within two days]",
+    openTo: same("[TODO: internship / full-time / freelance]"),
+    startDate: same("[TODO: start date]"),
+    remote: same("[TODO: remote / hybrid / on-site]"),
+    replyTime: same("[TODO: usual reply time, e.g. within two days]"),
   },
   cv: {
     // The résumé links also check at build time that this file exists and
@@ -95,9 +92,9 @@ export const site: SiteConfig = {
     { label: "GitHub", href: "https://github.com/SrunChankhemara25" },
   ],
   nav: [
-    { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { key: "work", href: "/work" },
+    { key: "about", href: "/about" },
+    { key: "contact", href: "/contact" },
   ],
   copyrightYear: 2026,
   colophon: "Next.js · Set in Instrument Serif, Geist & Geist Mono",
@@ -120,6 +117,20 @@ export const cvLinkProps = {
 
 /** True when the CV is marked real AND public/cv/khemara-cv.pdf exists (checked in next.config.ts). */
 export const cvReady = !site.cv.isPlaceholder && process.env.CV_FILE_READY === "true";
+
+/**
+ * Résumé link for a language: the English CV in both, unless a Khmer one
+ * (…-km.pdf) has been added to public/cv, which Khmer mode then uses.
+ */
+export function cvLink(locale: Locale) {
+  if (locale === "km" && process.env.CV_KM_READY === "true") {
+    return { ...cvLinkProps, href: site.cv.href.replace(/\.pdf$/, "-km.pdf"), download: site.cv.fileName.replace(/\.pdf$/, "-km.pdf") };
+  }
+  return cvLinkProps;
+}
+
+/** Site content in one language. */
+export const getSite = (locale: Locale) => localize(site, locale);
 
 export const activeSocials = site.socials.filter(
   (s): s is Social & { href: string } => s.href !== null,

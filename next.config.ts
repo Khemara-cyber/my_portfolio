@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 import { site } from "./data/site";
 
@@ -11,10 +12,13 @@ import { site } from "./data/site";
  */
 const cvFile = join(process.cwd(), "public", site.cv.href);
 const cvFileReady = existsSync(cvFile) && !readFileSync(cvFile).includes("[TODO]");
+// A Khmer CV is optional: used in Khmer mode once public/cv/…-km.pdf exists.
+const cvKmReady = existsSync(cvFile.replace(/\.pdf$/, "-km.pdf"));
 
 const nextConfig: NextConfig = {
   env: {
     CV_FILE_READY: String(cvFileReady),
+    CV_KM_READY: String(cvKmReady),
     BUILD_YEAR: String(new Date().getFullYear()),
   },
   cacheComponents: true,
@@ -29,4 +33,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+export default withNextIntl(nextConfig);

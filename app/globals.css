@@ -80,9 +80,11 @@
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
 
-  --font-display: var(--font-instrument-serif), "Times New Roman", serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  /* Kantumruy Pro only covers Khmer (unicode-range), so it fills in Khmer
+     glyphs in every stack while Latin text keeps the original fonts. */
+  --font-display: var(--font-instrument-serif), var(--font-kantumruy, "Kantumruy Pro"), "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-kantumruy, "Kantumruy Pro"), ui-monospace, "SFMono-Regular", monospace;
 }
 
 @theme {
@@ -615,4 +617,36 @@ body:has(.cv-sheet) main {
   body:has(.cv-sheet) main {
     padding: 0;
   }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Khmer (any element whose language is km; names, tech chips and
+   the phone number are marked lang="en" and keep the Latin rules).
+   Unlayered, so these win over the type utilities above.
+   - body text line-height 1.8, headings 1.4
+   - no uppercase, no letter-spacing
+   - labels in normal case at 13px (sans: the mono font has no Khmer)
+   - hero and section titles about 15% smaller
+   ────────────────────────────────────────────────────────────── */
+*:lang(km) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+body:lang(km),
+:is(p, li, dd, dt, label, legend, a, button, .text-body, .text-lead, .text-ui, .text-meta):lang(km) {
+  line-height: 1.8;
+}
+:is(h1, h2, h3, .text-hero, .text-section, .text-subsection, .text-statement, .text-h3):lang(km) {
+  line-height: 1.4;
+}
+.text-hero:lang(km) {
+  font-size: calc(clamp(3rem, 8vw, 7rem) * 0.85);
+}
+.text-section:lang(km) {
+  font-size: calc(clamp(2rem, 4vw, 3rem) * 0.85);
+}
+.text-label:lang(km) {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
