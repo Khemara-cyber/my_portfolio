@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { KhmerMotif } from "@/components/ui/KhmerOrnament";
+import { KhmerKnot } from "@/components/ui/KhmerOrnament";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -21,6 +21,8 @@ export default function NotFound() {
           <p aria-hidden className="font-display mt-6 text-[clamp(7rem,26vw,22rem)] leading-[0.8] tracking-[-0.04em] text-muted">
             404
           </p>
+          {/* The Khmer line, broken off here: it draws itself once. */}
+          <KhmerKnot width={240} draw className="mt-6 text-accent" />
           <h1 id="nf-title" className="text-h1 mt-8">
             This page wandered <em className="text-accent-ink">off</em>.
           </h1>
@@ -35,8 +37,7 @@ export default function NotFound() {
         </div>
 
         <nav aria-label="Site index" className="col-span-4 md:col-span-3 lg:col-span-4 lg:col-start-9">
-          <KhmerMotif size="h-4 w-28" className="text-line" />
-          <p className="text-label mt-8 text-muted">Pages</p>
+          <p className="text-label text-muted">Pages</p>
           <ul className="mt-2 border-t border-line">
             {pages.map((p, i) => (
               <li key={p.href} className="border-b border-line">

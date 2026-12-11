@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { InView } from "@/components/motion/InView";
-import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink } from "@/components/ui/Button";
-import { KhmerDivider } from "@/components/ui/KhmerOrnament";
 import { bio, interests, languages, languagesNote, portrait, principles } from "@/data/about";
 import { education } from "@/data/experience";
 import { capabilities } from "@/data/skills";
@@ -46,16 +43,17 @@ export default function AboutPage() {
           {/* The only photo on the site */}
           <div className="col-span-4 md:col-span-3 lg:col-span-4">
             {portrait.src && (
-              <Parallax className="aspect-[4/5] w-full max-w-[400px] border border-line bg-surface">
+              <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden border border-line bg-surface">
                 <Image
                   src={portrait.src}
                   alt={portrait.alt}
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(min-width: 768px) 400px, 92vw"
                   className="object-cover object-top"
                 />
-              </Parallax>
+              </div>
             )}
             <p className="text-label mt-3 text-muted">
               {site.location.city} · {site.location.coordinates}
@@ -65,9 +63,7 @@ export default function AboutPage() {
           <div className="col-span-4 md:col-span-5 lg:col-span-7 lg:col-start-6">
             <div className="flex flex-col gap-6">
               {paragraphs.map((p, i) => (
-                <InView key={i} delay={i * 0.05}>
-                  <p className={cn(i === 0 ? "text-h3" : "max-w-[60ch] text-muted")}>{p}</p>
-                </InView>
+                <p key={i} className={cn(i === 0 ? "text-h3" : "max-w-[60ch] text-muted")}>{p}</p>
               ))}
             </div>
 
@@ -107,12 +103,12 @@ export default function AboutPage() {
             How I work
           </h2>
           <ol className="col-span-4 grid gap-10 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
-            {principles.map((p, i) => (
+            {principles.map((p) => (
               <li key={p.title}>
-                <InView delay={i * 0.06}>
+                <div>
                   <h3 className="text-h3">{p.title}</h3>
                   <p className="mt-3 text-muted">{p.text}</p>
-                </InView>
+                </div>
               </li>
             ))}
           </ol>
@@ -126,8 +122,8 @@ export default function AboutPage() {
             (01) — Toolkit
           </h2>
           <div className="col-span-4 grid gap-10 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
-            {capabilities.map((c, i) => (
-              <InView key={c.title} delay={i * 0.08}>
+            {capabilities.map((c) => (
+              <div key={c.title}>
                 <h3 className="text-h3">{c.title}</h3>
                 <ul className="mt-4 flex flex-col gap-1.5 text-muted">
                   {c.items.map((item) => (
@@ -139,30 +135,29 @@ export default function AboutPage() {
                     {c.also.label}: <span className="normal-case">{c.also.items.join(", ")}</span>
                   </p>
                 )}
-              </InView>
+              </div>
             ))}
           </div>
         </div>
 
         <div className="grid-12 mt-16 gap-y-6 border-t border-line pt-12 md:mt-24 md:pt-16">
           <h2 className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">(02) — Education</h2>
-          <InView className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">
+          <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">
             <p className="text-title">{education.degree}</p>
             <p className="mt-2 text-muted">{education.school}</p>
             {years.length > 0 && <p className="text-label mt-4 text-muted">{years.join(" — ")}</p>}
-          </InView>
+          </div>
         </div>
 
         {interests && (
           <div className="grid-12 mt-16 gap-y-6 border-t border-line pt-12 md:mt-24 md:pt-16">
             <h2 className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">(03) — Outside of code</h2>
-            <InView className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">
+            <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">
               <p className="text-h3">{interests}</p>
-            </InView>
+            </div>
           </div>
         )}
 
-        <KhmerDivider className="mt-24" />
       </section>
     </>
   );

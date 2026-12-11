@@ -1,8 +1,7 @@
 import { ArrowDown } from "lucide-react";
-import { InView } from "@/components/motion/InView";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CurrentYear } from "@/components/ui/CurrentYear";
-import { KhmerMotif } from "@/components/ui/KhmerOrnament";
+import { KhmerKnot } from "@/components/ui/KhmerOrnament";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import Link from "next/link";
@@ -18,15 +17,15 @@ const PAGES = [{ label: "Home", href: "/" }, ...site.nav];
 
 /**
  * Site footer on its own --surface band (the single contact call-to-action
- * is the zoom-out section on Home, so the footer doesn't repeat one):
+ * is the contact section on Home, so the footer doesn't repeat one):
  *   1. who I am · pages · contact · follow (12-col grid; 2×2 on phones)
- *   2. copyright, Khmer ornament, live Phnom Penh time
+ *   2. copyright, the Khmer line, and a status line like an IDE status bar
  * Empty items (unset socials, missing CV) are left out.
  */
 export function Footer() {
   return (
     <footer className="border-t border-line bg-surface">
-      <InView variant="fade" className="shell pt-16 pb-8">
+      <div className="shell pt-16 pb-8">
         {/* Four columns */}
         <div className="grid-12 gap-y-10">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
@@ -90,18 +89,32 @@ export function Footer() {
           )}
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 grid items-center gap-4 border-t border-line pt-6 text-[0.8125rem] text-muted md:mt-16 md:grid-cols-[1fr_auto_1fr]">
+        {/* Bottom bar: copyright · the Khmer line · an IDE-style status line */}
+        <div className="mt-12 grid items-center gap-4 border-t border-line pt-6 text-[0.8125rem] text-muted md:mt-16 lg:grid-cols-[1fr_auto_1fr]">
           <p>
-            &copy; <CurrentYear /> {site.name.full}. All rights reserved.
+            &copy; <CurrentYear /> {site.name.full}
           </p>
-          <KhmerMotif className="text-muted opacity-50 md:justify-self-center" size="h-4 w-24" />
-          <p className="tabular-nums md:justify-self-end">
-            <LocalTime /> <span className="sr-only">in </span>
-            <span>{site.location.city}</span>
+          <KhmerKnot width={120} className="hidden text-accent lg:block lg:justify-self-center" />
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.6875rem] tracking-[0.02em] lg:justify-self-end">
+            <span className="tabular-nums">
+              {site.location.city} <LocalTime withZone={false} />
+            </span>
+            <span aria-hidden>·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+              Open to work
+            </span>
+            <span aria-hidden>·</span>
+            <span>Built with Next.js</span>
+            {process.env.BUILD_MONTH && (
+              <>
+                <span aria-hidden>·</span>
+                <span>Last updated {process.env.BUILD_MONTH}</span>
+              </>
+            )}
           </p>
         </div>
-      </InView>
+      </div>
     </footer>
   );
 }

@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { KhmerSpine } from "@/components/motion/KhmerSpine";
 import { Capabilities } from "@/components/sections/home/Capabilities";
 import { ContactCta } from "@/components/sections/home/ContactCta";
 import { Experience } from "@/components/sections/home/Experience";
-import { FeaturedProject } from "@/components/sections/home/FeaturedProject";
 import { Hero } from "@/components/sections/home/Hero";
-import { Numbers } from "@/components/sections/home/Numbers";
-import { SelectedWork } from "@/components/sections/home/SelectedWork";
+import { LiveWork } from "@/components/sections/home/LiveWork";
 import { Statement } from "@/components/sections/home/Statement";
-import { TechMarquee } from "@/components/sections/home/TechMarquee";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { personJsonLd } from "@/lib/seo";
 
@@ -16,19 +14,23 @@ export const metadata: Metadata = {
   openGraph: { url: "/" },
 };
 
+/**
+ * "Built in Cambodia, shipped live." The hero opens through a Khmer arch;
+ * below it one Khmer line runs down the page, tying a knot at every section
+ * (KhmerSpine), past the work shown as live, coded demos.
+ */
 export default function Home() {
   return (
     <>
       <JsonLd data={personJsonLd()} />
       <Hero />
-      <Statement />
-      <FeaturedProject />
-      <SelectedWork />
-      <Capabilities />
-      <TechMarquee />
-      <Experience />
-      <Numbers />
-      <ContactCta />
+      <KhmerSpine>
+        <Statement />
+        <LiveWork />
+        <Capabilities />
+        <Experience />
+        <ContactCta />
+      </KhmerSpine>
     </>
   );
 }

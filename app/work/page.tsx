@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { InView } from "@/components/motion/InView";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { WorkCarousel } from "@/components/sections/work/WorkCarousel";
 import { WorkIndex } from "@/components/sections/work/WorkIndex";
-import { KhmerDivider } from "@/components/ui/KhmerOrnament";
 import { projects } from "@/data/projects";
 import { pad } from "@/lib/utils";
 
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <>
+    <MotionProvider>
       <header className="shell pt-[calc(var(--nav-h)+clamp(64px,12vh,144px))] pb-16 md:pb-24">
         <div className="grid-12 items-end gap-y-8">
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
@@ -23,12 +22,12 @@ export default function WorkPage() {
               Selected <em className="text-accent-ink">work</em>
             </h1>
           </div>
-          <InView variant="fade" className="col-span-4 md:col-span-2 lg:col-span-3 lg:col-start-10">
+          <div className="col-span-4 md:col-span-2 lg:col-span-3 lg:col-start-10">
             <p className="text-muted">
               {pad(projects.length)} full projects: a job platform, an online exam system and a
               marketplace for Cambodian artisans.
             </p>
-          </InView>
+          </div>
         </div>
       </header>
 
@@ -42,8 +41,7 @@ export default function WorkPage() {
           </h2>
         </div>
         <WorkIndex projects={projects} />
-        <KhmerDivider className="mt-24" />
       </section>
-    </>
+    </MotionProvider>
   );
 }

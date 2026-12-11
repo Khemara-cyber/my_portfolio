@@ -321,122 +321,102 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* New page: opacity only, 200ms, no slide or overlay (app/template.tsx).
-   `backwards` so nothing lingers on the wrapper once it's done. */
-@keyframes page-in {
+/* ──────────────────────────────────────────────────────────────
+   Page transitions (View Transitions API, app/template.tsx)
+   - every page change: a quick crossfade (~200ms)
+   - project previews and titles (`.morph`): morph into the case study
+   - the nav stays put
+   Browsers without support swap pages instantly.
+   ────────────────────────────────────────────────────────────── */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
   from {
     opacity: 0;
   }
 }
-.page-enter {
-  animation: page-in 200ms ease-out backwards;
+::view-transition-old(.page-fade) {
+  animation: vt-out 150ms ease-in both;
+}
+::view-transition-new(.page-fade) {
+  animation: vt-in 200ms ease-out 50ms both;
+}
+::view-transition-group(.morph) {
+  /* Close to a spring with stiffness 300, damping 30 */
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+  z-index: 2;
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: fill;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-enter {
-    animation: none;
-  }
-}
-
-/* Theme switch: a short cross-fade via the View Transitions API */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 250ms;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Intro system (preloader + hero reveal)
-   The head script sets two attributes on <html> before first paint:
-   - data-preloader="active" | "skip"  → preloader shown or not
-   - data-intro="play"                 → hero reveal animations run
-   Without JS neither is set: preloader stays hidden, hero is static.
-   Hero text is fully rendered under the preloader, so it paints (LCP)
-   immediately and only animates once the preloader opens.
+   Hero reveal (pure CSS, runs on first paint)
+   0–600ms window opens from its centre · 300ms+ lines rise 60ms apart ·
+   the Khmer line frame settles in and its finial knot draws itself.
+   Reduced motion: everything is shown at once, static.
    ────────────────────────────────────────────────────────────── */
-
 @keyframes intro-rise {
   from {
     transform: translateY(110%);
   }
-  to {
-    transform: translateY(0);
-  }
 }
-
-@keyframes intro-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes intro-fade {
   from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
-
-@keyframes intro-draw-y {
+@keyframes win-open {
   from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
+    clip-path: var(--win-from);
   }
 }
-
-@keyframes intro-badge {
+@keyframes frame-in {
   from {
     opacity: 0;
-    transform: scale(0.6) rotate(-90deg);
+    transform: scale(0.94);
   }
+}
+@keyframes draw {
   to {
-    opacity: 1;
-    transform: scale(1) rotate(0);
+    stroke-dashoffset: 0;
   }
 }
 
-/* Failsafe: never leave the preloader up if hydration fails */
-@keyframes preloader-failsafe {
-  to {
-    visibility: hidden;
-  }
-}
-
-.preloader {
-  display: none;
-}
-
-html[data-preloader="active"] {
-  overflow: hidden;
-}
-
-html[data-preloader="active"] .preloader {
-  display: block;
-  animation: preloader-failsafe 0s 6s forwards;
-}
-
-.preloader [data-ornament-path] {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-/* Mask that clips rising characters; extra block padding keeps
-   ascenders/descenders and italic overhang from being cut. */
+/* Mask that clips rising lines; extra block padding keeps ascenders,
+   descenders and italic overhang from being cut. */
 .intro-mask {
   display: block;
   overflow: hidden;
@@ -444,138 +424,95 @@ html[data-preloader="active"] .preloader {
   margin-block: -0.06em -0.12em;
   padding-inline-end: 0.08em;
 }
-
-.intro-char {
-  display: inline-block;
-  will-change: transform;
-}
-
-html[data-intro="play"] .intro-char {
-  animation: intro-rise 500ms var(--ease-out) both;
-  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 22ms);
-}
-
-html[data-intro="play"] .intro-line {
-  animation: intro-rise 450ms var(--ease-out) both;
+.intro-line {
+  animation: intro-rise 400ms var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
-
-html[data-intro="play"] .intro-fade {
-  animation: intro-fade-up 450ms var(--ease-out) both;
+.intro-fade {
+  animation: intro-fade 400ms ease-out both;
   animation-delay: var(--d, 0ms);
 }
-
-html[data-intro="play"] .intro-grid {
-  transform-origin: top;
-  animation: intro-draw-y 500ms var(--ease-in-out) both;
-  animation-delay: calc(var(--i, 0) * 30ms);
+.hero-window {
+  animation: win-open 600ms var(--ease-out) both;
 }
-
-html[data-intro="play"] .intro-badge {
-  animation: intro-badge 500ms var(--ease-out) both;
+.hero-frame {
+  transform-origin: 50% 56%;
+  animation: frame-in 500ms var(--ease-out) 200ms both;
+}
+.knot-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 700ms var(--ease-in-out) forwards;
   animation-delay: var(--d, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-intro="play"] :is(.intro-char, .intro-line, .intro-fade, .intro-grid, .intro-badge) {
-    animation: intro-fade 300ms ease both;
-    animation-delay: 0ms;
+  .intro-line,
+  .intro-fade,
+  .hero-window,
+  .hero-frame {
+    animation: none;
+  }
+  .knot-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hero on scroll: tied straight to the scroll position (scrub), first 640px. */
+@keyframes hero-name-settle {
+  to {
+    transform: translateY(28px) scale(0.94);
+  }
+}
+@keyframes hero-name-tighten {
+  to {
+    transform: translateY(-0.07em);
+  }
+}
+@keyframes hero-window-settle {
+  to {
+    transform: translateY(64px) scale(0.8);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll-name,
+    .hero-scroll-tight,
+    .hero-scroll-window {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 640px;
+    }
+    .hero-scroll-name {
+      transform-origin: 0% 100%;
+      animation-name: hero-name-settle;
+    }
+    .hero-scroll-tight {
+      animation-name: hero-name-tighten;
+    }
+    .hero-scroll-window {
+      transform-origin: 50% 0%;
+      animation-name: hero-window-settle;
+    }
   }
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Rotating badge: outer ring turns at 9s/rev forever; an inner ring
-   only runs while hovered, so the speed-up composes without a jump.
+   Live demos: sized from their frame's width (container query units),
+   so they look the same at any size. Everything inside uses em.
    ────────────────────────────────────────────────────────────── */
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.demo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  user-select: none;
 }
-
-.badge-spin {
-  animation: spin 9s linear infinite;
-}
-
-.badge-boost {
-  animation: spin 3s linear infinite;
-  animation-play-state: paused;
-}
-
-.group\/badge:hover .badge-boost,
-.group\/badge:focus-visible .badge-boost {
-  animation-play-state: running;
-}
-
-/* Scroll cue: a short bar travelling down a hairline */
-@keyframes scroll-cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(300%);
-  }
-}
-
-.scroll-cue-bar {
-  animation: scroll-cue 1.6s var(--ease-in-out) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .badge-spin,
-  .badge-boost,
-  .scroll-cue-bar {
-    animation: none;
-  }
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Marquee: each track holds the sequence twice and moves -50%,
-   so the loop point is pixel-identical (no jump). Items carry their
-   own trailing space (no flex gap) to keep the halves equal.
-   ────────────────────────────────────────────────────────────── */
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-
-.marquee-track[data-direction="reverse"] {
-  animation-direction: reverse;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* Static: one copy of each list, wrapping inside the page margins */
-  .marquee-track {
-    animation: none;
-    width: 100%;
-    flex-wrap: wrap;
-    padding-inline: var(--page-x);
-  }
-
-  .marquee-track > [data-copy] {
-    flex-wrap: wrap;
-    flex-shrink: 1;
-    row-gap: 0.25em;
-  }
-
-  .marquee-track > [data-copy="2"],
-  .marquee-track [data-repeat] {
-    display: none;
-  }
+.demo-ui {
+  font-size: clamp(6px, 1.42cqw, 13px);
+  line-height: 1.35;
 }
 
 /* ──────────────────────────────────────────────────────────────

@@ -2,39 +2,15 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-import { THEME_COLORS, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+import { getTheme, subscribeTheme, toggleTheme } from "@/lib/theme-client";
+import type { Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-function applyThemeColor(theme: Theme) {
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
-}
-
-function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
-}
-
-const getTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
-
 export function ThemeToggle({ className }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "dark" as Theme);
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "dark" as Theme);
   const next: Theme = theme === "dark" ? "light" : "dark";
 
-  const toggle = () => {
-    const apply = () => {
-      document.documentElement.dataset.theme = next;
-      applyThemeColor(next);
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        /* private mode — theme still applies for this visit */
-      }
-    };
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced && "startViewTransition" in document) document.startViewTransition(apply);
-    else apply();
-  };
+  const toggle = () => toggleTheme(next);
 
   return (
     <button

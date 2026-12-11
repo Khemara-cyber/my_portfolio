@@ -3,14 +3,14 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { resetScroll, useLenis } from "@/components/providers/SmoothScroll";
-import { PAGE_ENTER_EVENT } from "@/lib/events";
+import { setNavOrigin } from "@/lib/nav-origin";
 
 /**
  * Scroll on route changes:
  * - a link to a new page starts at the top (Lenis jumps too, so it never
- *   glides back to the old position);
+ *   glides back to the old position), unless it points at an #anchor;
  * - Back/Forward keep the browser's restored position.
- * Then scroll scenes are told to re-measure the new page.
+ * Also remembers which list (home or /work) a case study was opened from.
  */
 export function RouteScroll() {
   const pathname = usePathname();
@@ -25,6 +25,7 @@ export function RouteScroll() {
   }, []);
 
   useEffect(() => {
+    setNavOrigin(pathname);
     if (first.current) {
       first.current = false;
       return;
@@ -33,11 +34,9 @@ export function RouteScroll() {
       fromHistory.current = false;
       // Lenis keeps its own target: sync it to wherever the browser restored.
       lenis.current?.resize();
-    } else {
+    } else if (!window.location.hash) {
       resetScroll(lenis.current);
     }
-    const id = requestAnimationFrame(() => window.dispatchEvent(new Event(PAGE_ENTER_EVENT)));
-    return () => cancelAnimationFrame(id);
   }, [pathname, lenis]);
 
   return null;

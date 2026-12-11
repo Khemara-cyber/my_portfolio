@@ -1,6 +1,9 @@
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { InView } from "@/components/motion/InView";
+import { ArrowUpRight } from "lucide-react";
+import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
+import { BackLink } from "@/components/sections/case/BackLink";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { LightboxProvider, LightboxTrigger } from "@/components/sections/case/Lightbox";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
@@ -22,7 +25,7 @@ function Chapter({ n, title, children }: { n: number; title: string; children: R
       <h2 id={`ch-${n}`} className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
         ({pad(n)}) — {title}
       </h2>
-      <InView className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">{children}</InView>
+      <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">{children}</div>
     </section>
   );
 }
@@ -103,25 +106,23 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
   ];
 
   return (
+    <MotionProvider>
     <LightboxProvider items={media}>
       <JsonLd data={projectJsonLd(project)} />
       <article>
         {/* Header */}
         <header className="shell pt-[calc(var(--nav-h)+clamp(48px,8vh,96px))]">
-          <Link href="/work" className="text-label group/back inline-flex min-h-11 items-center gap-2 text-muted hover:text-fg">
-            <ArrowLeft
-              aria-hidden
-              strokeWidth={1.25}
-              className="size-3.5 transition-transform duration-150 ease-out group-hover/back:-translate-x-0.5"
-            />
-            All work
-          </Link>
+          <BackLink slug={project.slug} />
 
           <p className="text-label mt-10 text-muted md:mt-12">
             Case study {pad(number)} <span aria-hidden>/</span>
             <span className="sr-only">of</span> {pad(projects.length)}
           </p>
-          <h1 className="text-h1 mt-5 [overflow-wrap:normal]">{project.name}</h1>
+          <h1 className="text-h1 mt-5 [overflow-wrap:normal]">
+            <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+              <span className="inline-block">{project.name}</span>
+            </ViewTransition>
+          </h1>
 
           <div className="grid-12 mt-10 gap-y-8 md:mt-14">
             <p className="text-h3 col-span-4 max-w-[36ch] md:col-span-5 lg:col-span-6">{project.summary}</p>
@@ -165,17 +166,24 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
           </div>
         </header>
 
-        {/* Cover */}
+        {/* Cover: the screenshot once there is one, the live demo until then.
+            Shares its view-transition name with the preview it was opened from. */}
         <div className="shell mt-8 md:mt-12">
-          <InView variant="fade">
-            <LightboxTrigger index={0} label={project.cover.alt}>
-              <div className="aspect-[16/10] w-full">
-                <BrowserFrame url={frameUrl(project)}>
-                  <ProjectMedia media={project.cover} priority sizes="(min-width: 1328px) 1200px, 92vw" />
+          <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
+            <div className="aspect-[16/10] w-full">
+              {project.cover.src ? (
+                <LightboxTrigger index={0} label={project.cover.alt}>
+                  <BrowserFrame url={frameUrl(project)}>
+                    <ProjectMedia media={project.cover} priority sizes="(min-width: 1328px) 1200px, 92vw" />
+                  </BrowserFrame>
+                </LightboxTrigger>
+              ) : (
+                <BrowserFrame url={frameUrl(project)} tag={<LiveTag />}>
+                  <ProjectPreview slug={project.slug} media={project.cover} sizes="(min-width: 1328px) 1200px, 92vw" />
                 </BrowserFrame>
-              </div>
-            </LightboxTrigger>
-          </InView>
+              )}
+            </div>
+          </ViewTransition>
         </div>
 
         {/* Story — chapters are data, numbered in order */}
@@ -196,20 +204,25 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
             <div className="col-span-4 md:col-span-5 lg:col-span-7">
               <p className="text-label text-muted">Next project</p>
               <p className="text-h1 mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
-                {next.name}
+                <ViewTransition name={`title-${next.slug}`} share="morph" default="none">
+                  <span className="inline-block">{next.name}</span>
+                </ViewTransition>
               </p>
               <p className="mt-4 max-w-[44ch] text-muted">{next.summary}</p>
             </div>
             <div className="col-span-4 md:col-span-3 lg:col-span-5">
-              <div className="relative aspect-[16/10] overflow-hidden border border-line">
-                <div className="absolute inset-0 transition-[scale] duration-150 ease-out group-hover/next:scale-[1.02] motion-reduce:transition-none">
-                  <ProjectMedia media={next.cover} sizes="(min-width: 1024px) 40vw, 92vw" />
+              <ViewTransition name={`frame-${next.slug}`} share="morph" default="none">
+                <div className="aspect-[16/10] w-full">
+                  <BrowserFrame url={frameUrl(next)} tag={next.cover.src ? undefined : <LiveTag />} className="transition-[border-color] duration-150 group-hover/next:border-muted">
+                    <ProjectPreview slug={next.slug} media={next.cover} sizes="(min-width: 1024px) 40vw, 92vw" />
+                  </BrowserFrame>
                 </div>
-              </div>
+              </ViewTransition>
             </div>
           </Link>
         </nav>
       </article>
     </LightboxProvider>
+    </MotionProvider>
   );
 }

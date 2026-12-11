@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { ViewTransition, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { animate } from "motion/react";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
-import { ProjectMedia } from "@/components/ui/ProjectMedia";
+import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
 import Link from "next/link";
 import { teamLabel, type Project } from "@/data/projects";
 import { filled } from "@/lib/content";
@@ -206,23 +206,28 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
               href={`/work/${project.slug}`}
               className="group/card block"
             >
-              <div className="aspect-[16/10] w-full">
-                <BrowserFrame url={frameUrl(project)}>
-                  <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute inset-0 transition-[scale] duration-150 ease-out group-hover/card:scale-[1.02] motion-reduce:transition-none">
-                      <ProjectMedia
-                        media={project.cover}
-                        priority={i === 0}
-                        sizes="(min-width: 1024px) 56vw, (min-width: 768px) 68vw, 86vw"
-                      />
-                    </div>
-                  </div>
-                </BrowserFrame>
-              </div>
+              <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
+                <div className="aspect-[16/10] w-full">
+                  <BrowserFrame
+                    url={frameUrl(project)}
+                    tag={project.cover.src ? undefined : <LiveTag />}
+                    className="transition-[border-color] duration-150 group-hover/card:border-muted"
+                  >
+                    <ProjectPreview
+                      slug={project.slug}
+                      media={project.cover}
+                      priority={i === 0}
+                      sizes="(min-width: 1024px) 56vw, (min-width: 768px) 68vw, 86vw"
+                    />
+                  </BrowserFrame>
+                </div>
+              </ViewTransition>
               <div className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2">
                 <span className="text-label text-muted">{pad(i + 1)}</span>
                 <h2 className="text-title">
-                  <span className="link-draw">{project.name}</span>
+                  <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+                    <span className="link-draw inline-block">{project.name}</span>
+                  </ViewTransition>
                 </h2>
                 {[filled(project.year), filled(teamLabel(project))].some(Boolean) && (
                   <p className="text-label col-start-2 text-muted">

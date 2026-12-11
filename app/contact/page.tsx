@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { InView } from "@/components/motion/InView";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { LocalTime } from "@/components/ui/LocalTime";
@@ -39,7 +39,7 @@ export default function ContactPage() {
               : "Questions about my work, a role or a project: reach me through the links below."}
           </p>
 
-          <InView variant="fade">
+          <div>
           <dl className="mt-10 flex flex-col divide-y divide-line border-y border-line">
             {publicEmail && (
               <div className="py-4">
@@ -84,7 +84,7 @@ export default function ContactPage() {
               </dd>
             </div>
           </dl>
-          </InView>
+          </div>
         </section>
 
         {showForm && (
@@ -92,9 +92,11 @@ export default function ContactPage() {
             <h2 id="form-title" className="text-h2">
               Send a message
             </h2>
-            <InView delay={0.05}>
-              <ContactForm email={publicEmail!} className="mt-8" />
-            </InView>
+            <div>
+              <MotionProvider>
+                <ContactForm email={publicEmail!} className="mt-8" />
+              </MotionProvider>
+            </div>
           </section>
         )}
       </div>

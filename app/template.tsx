@@ -1,6 +1,16 @@
-import { PageEnter } from "@/components/motion/PageEnter";
+import { ViewTransition } from "react";
 
-/** Remounts on every navigation: each new page fades in (see PageEnter). */
+/**
+ * Remounts on every route change. Wrapped in a ViewTransition, the old page
+ * fades out and the new one in (a quick ~200ms crossfade, `.page-fade` in
+ * globals.css), while named elements inside — project previews and titles —
+ * morph between pages. Browsers without the View Transitions API simply
+ * swap pages instantly.
+ */
 export default function Template({ children }: LayoutProps<"/">) {
-  return <PageEnter>{children}</PageEnter>;
+  return (
+    <ViewTransition enter="page-fade" exit="page-fade" default="none">
+      <div>{children}</div>
+    </ViewTransition>
+  );
 }

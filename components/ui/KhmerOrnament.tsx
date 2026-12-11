@@ -1,86 +1,128 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Line ornament inspired by Khmer "kbach" ornament and the lozenge
- * lattice of hol textiles: a central diamond holding a four-point
- * flower, flanked by two leaf forms and small diamonds.
+ * THE KHMER LINE — the site's one ornament.
  *
- * Every path has pathLength=1 so it can be "drawn" by animating
- * stroke-dashoffset from 1 → 0 (see the preloader).
+ * A single continuous stroke inspired by Angkor carving: a lotus-petal
+ * diamond (pointed top and bottom, curved flanks) with a leaf on each side
+ * and a small diamond knot at its heart. Because the knot is drawn as ONE
+ * path that enters at the top and leaves at the bottom, a line can run into
+ * it, tie the knot, and carry on — which is exactly what the scroll spine
+ * on the home page does.
+ *
+ * Used in four places only: the home spine (KhmerSpine), the hero photo
+ * frame, the footer and the 404 page.
  */
 
-const MOTIF_PATHS = [
-  // left run-in + small diamond
-  "M0 12 H20",
-  "M20 12 L26 8 L32 12 L26 16 Z",
-  "M32 12 H48",
-  // left leaf + midrib
-  "M70 12 C64 7 56 7 48 12 C56 17 64 17 70 12 Z",
-  "M52 12 H66",
-  // central diamond, inner flower, centre point
-  "M80 2 L90 12 L80 22 L70 12 Z",
-  "M80 7 C82 10 82 10 85 12 C82 14 82 14 80 17 C78 14 78 14 75 12 C78 10 78 10 80 7 Z",
-  "M80 11 L81 12 L80 13 L79 12 Z",
-  // right leaf + midrib
-  "M90 12 C96 7 104 7 112 12 C104 17 96 17 90 12 Z",
-  "M94 12 H108",
-  // right run-out + small diamond
-  "M112 12 H128",
-  "M128 12 L134 8 L140 12 L134 16 Z",
-  "M140 12 H160",
-];
+type Pt = (x: number, y: number) => string;
 
-type MotifProps = {
+/**
+ * Path commands for one knot, centred on (cx, cy), drawn from its top point
+ * to its bottom point (continue the line from there). Unit size: the knot
+ * is 32 tall and 42 wide (22 without leaves) at scale 1.
+ *
+ * `horizontal` lays it on its side (enters left, leaves right).
+ */
+export function knotPath(cx: number, cy: number, scale = 1, { leaves = true, horizontal = false } = {}) {
+  const p: Pt = (x, y) => {
+    const [dx, dy] = horizontal ? [y, x] : [x, y];
+    return `${round(cx + dx * scale)} ${round(cy + dy * scale)}`;
+  };
+  const c = (a: [number, number], b: [number, number], to: [number, number]) => `C${p(...a)} ${p(...b)} ${p(...to)}`;
+
+  return [
+    // top point → left flank (lotus petal)
+    c([-1, -9], [-11, -7], [-11, 0]),
+    // left leaf, out and back
+    leaves ? c([-14, -4], [-18, -3], [-21, 0]) + c([-18, 3], [-14, 4], [-11, 0]) : "",
+    // → bottom point → right flank
+    c([-11, 7], [-1, 9], [0, 16]),
+    c([1, 9], [11, 7], [11, 0]),
+    leaves ? c([14, -4], [18, -3], [21, 0]) + c([18, 3], [14, 4], [11, 0]) : "",
+    // → back to the top
+    c([11, -7], [1, -9], [0, -16]),
+    // heart: a small diamond on the axis, then down through it to the bottom point
+    `L${p(0, -6)} L${p(-5, 0)} L${p(0, 6)} L${p(5, 0)} L${p(0, -6)} L${p(0, 16)}`,
+  ].join(" ");
+}
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * Hero window: a Khmer arch (the lotus-bud outline of a prasat doorway) as
+ * clip-path polygon points in % of the box — pointed ogee top, straight
+ * sides, flat base. Generated once at module load.
+ */
+function archPoints(steps = 14): [number, number][] {
+  const cubic = (a: number, b: number, c: number, d: number, t: number) =>
+    (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d;
+  // Left half, base → apex: side up to the shoulder, convex swell, concave tip.
+  const left: [number, number][] = [[0, 100]];
+  const seg = (p0: number[], p1: number[], p2: number[], p3: number[]) => {
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      left.push([cubic(p0[0], p1[0], p2[0], p3[0], t), cubic(p0[1], p1[1], p2[1], p3[1], t)]);
+    }
+  };
+  left.push([0, 36]);
+  seg([0, 36], [0, 22], [9, 14], [24, 10]);
+  seg([24, 10], [36, 7], [46, 5], [50, 0]);
+  const right = left
+    .slice(0, -1)
+    .reverse()
+    .map(([x, y]) => [100 - x, y] as [number, number]);
+  return [...left, ...right];
+}
+
+export const ARCH = archPoints();
+
+/** The arch as a CSS polygon, optionally shrunk toward a centre point (for the opening). */
+export function archPolygon(shrink = 1, origin: [number, number] = [50, 56]) {
+  const pts = ARCH.map(([x, y]) => {
+    const px = origin[0] + (x - origin[0]) * shrink;
+    const py = origin[1] + (y - origin[1]) * shrink;
+    return `${round(px)}% ${round(py)}%`;
+  });
+  return `polygon(${pts.join(", ")})`;
+}
+
+/** The arch as an SVG path in a 100 × 100 box (stretched to the frame). */
+export const ARCH_PATH = `M${ARCH.map(([x, y]) => `${round(x)} ${round(y)}`).join(" L")} Z`;
+
+/**
+ * A horizontal run of the line with one knot in the middle — for the footer
+ * and the 404. `draw` makes it trace itself once when it first renders.
+ */
+export function KhmerKnot({
+  className,
+  width = 160,
+  draw,
+  title,
+}: {
   className?: string;
-  /** Size classes; replaces the default 160×24 rendering */
-  size?: string;
-  /**
-   * Adds `data-ornament-path` hooks for draw-on animations. Drawable paths
-   * skip non-scaling-stroke (it breaks pathLength-based dashes), so pass a
-   * strokeWidth in viewBox units instead.
-   */
-  drawable?: boolean;
-  strokeWidth?: number;
+  width?: number;
+  draw?: boolean;
   title?: string;
-};
-
-/** The motif alone (160×24). Decorative unless a title is given. */
-export function KhmerMotif({ className, size = "h-6 w-40", drawable, strokeWidth = 1, title }: MotifProps) {
+}) {
+  const h = 36;
+  const mid = width / 2;
+  const d = `M0 ${h / 2} H${mid - 16} ${knotPath(mid, h / 2, 1, { horizontal: true })} H${width}`;
   return (
     <svg
-      viewBox="0 0 160 24"
+      viewBox={`0 0 ${width} ${h}`}
+      width={width}
+      height={h}
       fill="none"
       stroke="currentColor"
-      strokeWidth={strokeWidth}
+      strokeWidth={1.25}
       strokeLinejoin="round"
-      className={cn("shrink-0 overflow-visible", size, className)}
+      strokeLinecap="round"
+      className={cn("shrink-0 overflow-visible", className)}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      {MOTIF_PATHS.map((d) => (
-        <path
-          key={d}
-          d={d}
-          pathLength={1}
-          vectorEffect={drawable ? undefined : "non-scaling-stroke"}
-          data-ornament-path={drawable ? "" : undefined}
-        />
-      ))}
+      <path d={d} pathLength={1} className={draw ? "knot-draw" : undefined} />
     </svg>
-  );
-}
-
-/**
- * Full-width divider: hairline — motif — hairline. The lines are divs so
- * they stretch with the container while the motif keeps its proportions.
- */
-export function KhmerDivider({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex items-center text-line", className)} aria-hidden>
-      <span className="h-px flex-1 bg-current" />
-      <KhmerMotif className="text-muted" />
-      <span className="h-px flex-1 bg-current" />
-    </div>
   );
 }

@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
-import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -59,20 +57,20 @@ export function CopyEmail({
       </button>
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-(--z-nav) flex justify-center px-4">
-        <AnimatePresence>
+        {/* CSS-only toast (opacity + transform, 250ms; no movement with reduced motion) */}
+        <p
+          className={cn(
+            "text-label flex items-center gap-3 rounded-xs border border-line bg-surface px-4 py-3 text-fg transition-[opacity,translate] duration-250 ease-out motion-reduce:translate-y-0",
+            copied ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
+          )}
+        >
           {copied && (
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.25, ease: EASE_OUT }}
-              className="text-label flex items-center gap-3 rounded-xs border border-line bg-surface px-4 py-3 text-fg"
-            >
+            <>
               <span aria-hidden className="size-1.5 rotate-45 bg-accent" />
               Email copied to clipboard
-            </motion.p>
+            </>
           )}
-        </AnimatePresence>
+        </p>
       </div>
     </>
   );
