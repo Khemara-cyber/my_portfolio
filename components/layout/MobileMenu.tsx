@@ -3,10 +3,12 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { ArrowUpRight, X } from "lucide-react";
+import { Command, X } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { openCommands } from "@/lib/commands";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import Link from "next/link";
-import { activeSocials, cvLinkProps, cvReady, site } from "@/data/site";
+import { cvLinkProps, cvReady, site } from "@/data/site";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 import { isActive, pad } from "@/lib/utils";
 
@@ -142,28 +144,24 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
               }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
             >
-              <div className="flex flex-wrap gap-x-6 gap-y-2">
-                {activeSocials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1 text-label"
-                  >
-                    {s.label}
-                    <ArrowUpRight
-                      strokeWidth={1.5}
-                      className="size-3.5"
-                      aria-hidden
-                    />
-                  </a>
-                ))}
+              <div className="flex items-center justify-between border-t border-line pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate();
+                    openCommands();
+                  }}
+                  className="inline-flex min-h-11 items-center gap-2 text-ui text-muted transition-colors duration-150 hover:text-fg"
+                >
+                  <Command aria-hidden strokeWidth={1.5} className="size-4.5" />
+                  Commands
+                </button>
+                <ThemeToggle />
               </div>
               {cvReady && (
                 <a
                   {...cvLinkProps}
-                  className="flex min-h-12 w-full items-center justify-center gap-2 border border-muted text-ui text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xs border border-muted/50 text-ui text-fg transition-colors duration-150 hover:border-fg hover:bg-surface focus-visible:border-fg focus-visible:bg-surface"
                 >
                   Résumé <span aria-hidden>↓</span>
                   <span className="sr-only">(PDF, opens in a new tab)</span>

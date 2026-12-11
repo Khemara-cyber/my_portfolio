@@ -1,74 +1,40 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Download } from "lucide-react";
+import { ZoomOutScene } from "@/components/motion/ZoomOutScene";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
-import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/site";
-import { filled } from "@/lib/content";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SocialIcons } from "@/components/ui/SocialIcons";
+import { cvLinkProps, cvReady, publicEmail } from "@/data/site";
 
 /**
- * Contact: the one call to action on the page. Get in touch is the main
- * action; email copy, résumé and GitHub are secondary.
+ * 05 — Contact. Zoom-out scene: "Let's build something" shrinks from 3× to
+ * its place while the section is pinned; email, résumé and icons fade up
+ * in the last 30% of the scroll.
  */
 export function ContactCta() {
-  const status = [filled(site.availability.openTo), filled(site.availability.remote)].filter(Boolean);
   return (
-    <section aria-labelledby="contact-cta-title" className="shell section-y">
-      <p className="text-label text-muted">Contact</p>
-
-      <h2 id="contact-cta-title" className="text-section mt-6 text-[clamp(3rem,9vw,7.5rem)]">
-        <span className="block">
-          Let&rsquo;s <span className="pr-[0.08em] text-accent-ink italic">build</span>
-        </span>
-        <span className="block pl-[8%] lg:pl-[16.666%]">something.</span>
-      </h2>
-
-      <div className="grid-12 mt-12 items-end gap-y-12 md:mt-16">
-        <div className="col-span-4 md:col-span-5 lg:col-span-6">
-          {status.length > 0 ? (
-            <>
-              <p className="text-label text-muted">Status</p>
-              <p className="mt-3 max-w-[40ch]">{status.join(". ")}.</p>
-            </>
-          ) : (
-            <p className="max-w-[40ch] text-muted">
-              Internships, junior roles or a project you want built: send a message and I&rsquo;ll reply.
-            </p>
-          )}
-          {publicEmail && (
-            <>
-              <p className="text-label mt-12 text-muted">Email</p>
-              <CopyEmail email={publicEmail} className="mt-2 text-[clamp(1.125rem,2vw,1.5rem)] leading-tight" />
-            </>
-          )}
+    <ZoomOutScene labelledBy="contact-cta-title" className="relative overflow-hidden border-t border-line">
+      <div className="shell section-y flex flex-col items-center text-center md:min-h-svh md:justify-center">
+        <div data-zo-rest>
+          <SectionLabel index="05">Contact</SectionLabel>
         </div>
-
-        <div className="col-span-4 flex flex-col gap-8 md:col-span-3 lg:col-span-5 lg:col-start-8 lg:items-end">
-          <ButtonLink href="/contact" icon={<ArrowUpRight strokeWidth={1.5} />} className="min-h-14 px-8">
-            Get in touch
-          </ButtonLink>
-          <div className="flex flex-wrap gap-x-6 gap-y-1 lg:justify-end">
-            {cvReady && (
-              <a {...cvLinkProps} className="text-label inline-flex min-h-11 items-center gap-2">
-                <span className="link-draw">Résumé</span>
-                <ArrowDown aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
-                <span className="sr-only">(PDF, opens in a new tab)</span>
-              </a>
-            )}
-            {activeSocials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-label inline-flex min-h-11 items-center gap-2"
-              >
-                <span className="link-draw">{s.label}</span>
-                <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            ))}
+        <h2 id="contact-cta-title" data-zo-title className="text-hero mt-6 max-w-[12ch] will-change-transform">
+          Let&rsquo;s build <em className="text-accent-ink">something</em>
+        </h2>
+        {publicEmail && (
+          <div data-zo-rest className="mt-12">
+            <CopyEmail email={publicEmail} className="text-lead" />
           </div>
+        )}
+        <div data-zo-rest className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          {cvReady && (
+            <ButtonLink href={cvLinkProps.href} download={cvLinkProps.download} newTab variant="outline" icon={<Download />} srHint="(PDF)">
+              Résumé
+            </ButtonLink>
+          )}
+          <SocialIcons />
         </div>
       </div>
-    </section>
+    </ZoomOutScene>
   );
 }

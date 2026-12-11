@@ -16,7 +16,7 @@ import { useInView, useReducedMotion } from "motion/react";
  */
 export function useDemo(durations: readonly number[]) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.35 });
+  const inView = useInView(ref, { amount: 0.4 });
   const reduced = useReducedMotion() ?? false;
   const [docVisible, setDocVisible] = useState(true);
   const [step, setStep] = useState(0);

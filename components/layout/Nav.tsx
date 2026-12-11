@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Command } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/layout/Logo";
 import dynamic from "next/dynamic";
@@ -9,7 +8,7 @@ import { openCommands } from "@/lib/commands";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import Link from "next/link";
 import { cvLinkProps, cvReady, site } from "@/data/site";
-import { cn, isActive, pad } from "@/lib/utils";
+import { cn, isActive } from "@/lib/utils";
 
 // Loaded the first time the menu is opened, so it isn't part of the first page load.
 const MobileMenu = dynamic(
@@ -28,8 +27,9 @@ function useShortcutLabel() {
 }
 
 /**
- * Sticky nav: hides on scroll down, returns on scroll up or keyboard focus.
- * The blurred background only appears once the page has scrolled.
+ * Nav, 72px, on a solid background: hides on scroll down, returns on scroll
+ * up or keyboard focus (200ms). A hairline appears once the page scrolls.
+ * Phones: logo + menu button; everything else is in the menu.
  */
 export function Nav() {
   const pathname = usePathname();
@@ -67,16 +67,13 @@ export function Nav() {
         style={{ viewTransitionName: "site-header" }}
         onFocusCapture={() => setHidden(false)}
         className={cn(
-          "fixed inset-x-0 top-0 z-(--z-nav) transition-transform duration-300 ease-out motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-(--z-nav) bg-bg transition-transform duration-200 ease-out motion-reduce:transition-none",
           hidden && !menuOpen && "-translate-y-full",
         )}
       >
         <div
           aria-hidden
-          className={cn(
-            "absolute inset-0 border-b border-line bg-bg/90 backdrop-blur-md transition-opacity duration-150",
-            scrolled ? "opacity-100" : "opacity-0",
-          )}
+          className={cn("absolute inset-x-0 bottom-0 h-px bg-line transition-opacity duration-150", scrolled ? "opacity-100" : "opacity-0")}
         />
         <nav
           aria-label="Primary"
@@ -84,30 +81,24 @@ export function Nav() {
         >
           <Logo />
 
-          <div className="hidden items-center gap-12 md:flex">
-            <ul className="flex items-center gap-8">
-              {site.nav.map((item, i) => (
+          <div className="hidden items-center gap-8 md:flex lg:gap-12">
+            <ul className="flex items-center gap-6 lg:gap-8">
+              {site.nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={
                       isActive(pathname, item.href) ? "page" : undefined
                     }
-                    className="group/nav flex min-h-11 items-center gap-2 text-sm"
+                    className="link-draw flex min-h-11 items-center text-ui transition-colors duration-150 hover:text-accent-ink"
                   >
-                    <span
-                      aria-hidden
-                      className="text-label text-micro text-muted transition-colors duration-200 group-hover/nav:text-accent-ink"
-                    >
-                      {pad(i + 1)}
-                    </span>
-                    <span className="link-draw">{item.label}</span>
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 lg:gap-4">
               <button
                 type="button"
                 onClick={openCommands}
@@ -123,7 +114,7 @@ export function Nav() {
               {cvReady && (
                 <a
                   {...cvLinkProps}
-                  className="inline-flex min-h-11 items-center gap-2 border border-muted px-4 text-sm text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
+                  className="ml-2 inline-flex h-12 items-center gap-2 rounded-xs border border-muted/50 px-6 text-ui text-fg transition-colors duration-150 hover:border-fg hover:bg-surface focus-visible:border-fg focus-visible:bg-surface"
                 >
                   Résumé <span aria-hidden>↓</span>
                   <span className="sr-only">(PDF, opens in a new tab)</span>
@@ -132,16 +123,7 @@ export function Nav() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1 md:hidden">
-            <button
-              type="button"
-              onClick={openCommands}
-              aria-label="Open command menu"
-              className="flex size-11 items-center justify-center text-muted transition-colors duration-150 hover:text-fg"
-            >
-              <Command aria-hidden strokeWidth={1.5} className="size-[18px]" />
-            </button>
-            <ThemeToggle />
+          <div className="flex items-center md:hidden">
             <button
               ref={menuButtonRef}
               type="button"

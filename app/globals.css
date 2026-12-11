@@ -127,7 +127,7 @@
 @utility text-statement {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
@@ -294,10 +294,13 @@
     transform-origin: left center;
   }
 
-  /* Current page: a thin accent underline (no box, no fill) */
+  /* Current page: accent text and a 2px accent underline (no box) */
+  &[aria-current="page"] {
+    color: var(--accent-ink);
+  }
   &[aria-current="page"]::after {
     background: var(--accent);
-    height: 1.5px;
+    height: 2px;
   }
 }
 
@@ -527,6 +530,49 @@ html.lenis body {
 }
 
 /* ──────────────────────────────────────────────────────────────
+   Marquee (Skills): two equal halves, moved -50% → a seamless 35s loop.
+   Row 2 runs the other way. Pauses on hover; edges fade out.
+   Reduced motion: still, wrapped onto several lines.
+   ────────────────────────────────────────────────────────────── */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  padding-right: 12px;
+  animation: marquee 35s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+    padding-inline: var(--page-x);
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .marquee-copy {
+    display: none;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
    Live demos: sized from their frame's width (container query units),
    so they look the same at any size. Everything inside uses em.
    ────────────────────────────────────────────────────────────── */
@@ -538,7 +584,7 @@ html.lenis body {
   user-select: none;
 }
 .demo-ui {
-  font-size: clamp(6px, 1.42cqw, 13px);
+  font-size: max(6px, 1.42cqw);
   line-height: 1.35;
 }
 

@@ -23,7 +23,7 @@ function Chapter({ n, title, children }: { n: number; title: string; children: R
   return (
     <section aria-labelledby={`ch-${n}`} className="grid-12 gap-y-6 border-t border-line py-12 md:py-16">
       <h2 id={`ch-${n}`} className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
-        ({pad(n)}) — {title}
+        {pad(n)} — {title}
       </h2>
       <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">{children}</div>
     </section>
@@ -46,7 +46,6 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
     { term: "Role", value: filled(project.role) },
     { term: "Team", value: filled(teamLabel(project)) },
     { term: "Year", value: filled(project.year) },
-    { term: "Duration", value: filled(project.duration) },
   ].filter((m): m is { term: string; value: string } => Boolean(m.value));
 
   const links = [
@@ -54,42 +53,49 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
     { label: "Source code", href: project.links.github },
   ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 
-  const prose = (title: string, text: string) => (isTodo(text) ? [] : [{ title, body: <Copy text={text} /> }]);
+  const real = (text: string) => (isTodo(text) ? null : text);
+  const built = [real(project.overview), real(project.approach), real(project.solution)].filter((t): t is string => Boolean(t));
+  // Only real screenshots: never an empty box.
+  const shots = gallery.filter((m) => m.src);
 
   const chapters: { title: string; body: React.ReactNode }[] = [
-    ...prose("Overview", project.overview),
-    ...prose("Problem", project.problem),
-    ...prose("Approach", project.approach),
-    ...prose("Solution", project.solution),
-    {
-      title: "Key features",
-      body: (
-        <ol className="grid gap-x-8 md:grid-cols-2">
-          {project.features.map((f, i) => (
-            <li key={f} className="flex gap-4 border-b border-line py-4">
-              <span aria-hidden className="text-label pt-1 text-muted tabular-nums">
-                {pad(i + 1)}
-              </span>
-              {f}
-            </li>
-          ))}
-        </ol>
-      ),
-    },
-    ...(gallery.length > 0
+    ...(real(project.problem) ? [{ title: "The problem", body: <Copy text={project.problem} /> }] : []),
+    ...(built.length || project.features.length
       ? [
           {
-            title: "Screens",
+            title: "What I built",
+            body: (
+              <>
+                {built.map((t, i) => (
+                  <Copy key={i} text={t} className={i > 0 ? "mt-6" : undefined} />
+                ))}
+                {project.features.length > 0 && (
+                  <ul className="mt-8 grid gap-x-8 md:grid-cols-2">
+                    {project.features.map((f) => (
+                      <li key={f} className="text-body border-b border-line py-4">
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            ),
+          },
+        ]
+      : []),
+    ...(real(project.myRole) ? [{ title: "My role", body: <Copy text={project.myRole} /> }] : []),
+    ...(real(project.result) ? [{ title: "Result", body: <Copy text={project.result} /> }] : []),
+    ...(real(project.learned) ? [{ title: "What I learned", body: <Copy text={project.learned} /> }] : []),
+    ...(shots.length > 0
+      ? [
+          {
+            title: "Screenshots",
             body: (
               <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
-                {gallery.map((m, i) => (
-                  <li
-                    key={m.alt}
-                    // An odd last item spans both columns so the grid never ends with a hole.
-                    className={cn(gallery.length % 2 === 1 && i === gallery.length - 1 && "md:col-span-2")}
-                  >
-                    <LightboxTrigger index={i + 1} label={m.alt}>
-                      <div className="relative w-full overflow-hidden border border-line" style={{ aspectRatio: m.ratio }}>
+                {shots.map((m, i) => (
+                  <li key={m.alt} className={cn(shots.length % 2 === 1 && i === shots.length - 1 && "md:col-span-2")}>
+                    <LightboxTrigger index={gallery.indexOf(m) + 1} label={m.alt}>
+                      <div className="relative w-full overflow-hidden rounded-xs border border-line" style={{ aspectRatio: m.ratio }}>
                         <ProjectMedia media={m} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 36vw, 92vw" />
                       </div>
                     </LightboxTrigger>
@@ -101,8 +107,6 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
           },
         ]
       : []),
-    ...prose("Result", project.result),
-    ...prose("What I learned", project.learned),
   ];
 
   return (
@@ -144,26 +148,26 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
             </ul>
           </div>
 
-          {meta.length > 0 && (
-            <dl className="mt-12 grid grid-cols-2 gap-x-6 border-t border-line md:mt-12 md:grid-cols-4">
-              {meta.map((m) => (
-                <div key={m.term} className="py-6">
-                  <dt className="text-label text-muted">{m.term}</dt>
-                  <dd className="mt-2">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          <div className="border-t border-line py-6">
-            <p className="text-label text-muted">Stack</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {project.stack.map((t) => (
-                <li key={t} className="chip">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 border-t border-line md:mt-16 md:grid-cols-4">
+            {meta.map((m) => (
+              <div key={m.term} className="py-6">
+                <dt className="text-label text-muted">{m.term}</dt>
+                <dd className="mt-2">{m.value}</dd>
+              </div>
+            ))}
+            <div className={cn("col-span-2 py-6", meta.length === 0 && "md:col-span-4", meta.length === 1 && "md:col-span-3")}>
+              <dt className="text-label text-muted">Stack</dt>
+              <dd className="mt-2">
+                <ul className="flex flex-wrap gap-2">
+                  {project.stack.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </header>
 
         {/* Cover: the screenshot once there is one, the live demo until then.

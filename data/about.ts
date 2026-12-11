@@ -39,6 +39,10 @@ export const principles: { title: string; text: string }[] = [
     title: "A tidy shared history",
     text: "I ran the Git workflow and merges for ESAME's team of four.",
   },
+  {
+    title: "Typed from the database up",
+    text: "Drizzle ORM schemas and TypeScript keep the database, the API and the interface in step.",
+  },
 ];
 
 export const languages: { name: string; level: string }[] = [

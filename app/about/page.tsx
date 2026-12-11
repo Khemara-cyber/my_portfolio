@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { bio, interests, languages, languagesNote, portrait, principles } from "@/data/about";
+import { Suspense } from "react";
+import { GithubHeatmap } from "@/components/sections/about/GithubHeatmap";
+import { EducationTimeline } from "@/components/sections/home/Experience";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { bio, languages, languagesNote, portrait, principles } from "@/data/about";
 import { education } from "@/data/experience";
-import { capabilities } from "@/data/skills";
-import { cvLinkProps, cvReady, site } from "@/data/site";
+import { activeSocials, cvLinkProps, cvReady, site } from "@/data/site";
 import { filled, isTodo } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -28,13 +31,13 @@ export default function AboutPage() {
     { term: "Open to", value: filled(site.availability.openTo) },
   ].filter((f): f is { term: string; value: string } => Boolean(f.value));
   const paragraphs = bio.filter((p) => !isTodo(p));
-  const years = [filled(education.started), filled(education.expectedGraduation)].filter(Boolean);
+  const github = activeSocials.find((s) => s.label === "GitHub");
 
   return (
     <>
       {/* Intro: portrait + bio */}
       <section aria-labelledby="about-title" className="shell page-top">
-        <p className="text-label text-muted">(02) — About</p>
+        <p className="text-label text-muted">About</p>
         <h1 id="about-title" className="text-section mt-6">
           Hello, I&rsquo;m <em className="text-accent-ink">{site.name.short}</em>.
         </h1>
@@ -43,7 +46,7 @@ export default function AboutPage() {
           {/* The only photo on the site */}
           <div className="col-span-4 md:col-span-3 lg:col-span-4">
             {portrait.src && (
-              <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden border border-line bg-surface">
+              <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-xs bg-surface">
                 <Image
                   src={portrait.src}
                   alt={portrait.alt}
@@ -98,67 +101,34 @@ export default function AboutPage() {
 
       {/* How I work */}
       <section aria-labelledby="principles-title" className="shell section-y">
-        <div className="grid-12 gap-y-6 border-t border-line pt-12 md:pt-16">
-          <h2 id="principles-title" className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
-            How I work
-          </h2>
-          <ol className="col-span-4 grid gap-12 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
-            {principles.map((p) => (
-              <li key={p.title}>
-                <div>
-                  <h3 className="text-h3">{p.title}</h3>
-                  <p className="mt-3 text-muted">{p.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <p className="text-label text-muted">How I work</p>
+        <h2 id="principles-title" className="text-section mt-6">
+          Four habits
+        </h2>
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {principles.map((p) => (
+            <li key={p.title} className="card">
+              <h3 className="text-h3">{p.title}</h3>
+              <p className="mt-2 text-ui text-muted">{p.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* What I work with — the same capabilities as the home page, condensed */}
-      <section aria-labelledby="toolkit-title" className="shell pb-(--section-y)">
-        <div className="grid-12 gap-y-6 border-t border-line pt-12 md:pt-16">
-          <h2 id="toolkit-title" className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
-            (01) — Toolkit
-          </h2>
-          <div className="col-span-4 grid gap-12 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
-            {capabilities.map((c) => (
-              <div key={c.title}>
-                <h3 className="text-h3">{c.title}</h3>
-                <ul className="mt-4 flex flex-col gap-2 text-muted">
-                  {c.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                {c.also && (
-                  <p className="text-label mt-4 text-muted">
-                    {c.also.label}: <span className="normal-case">{c.also.items.join(", ")}</span>
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid-12 mt-16 gap-y-6 border-t border-line pt-12 md:mt-24 md:pt-16">
-          <h2 className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">(02) — Education</h2>
-          <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">
-            <p className="text-h3">{education.degree}</p>
-            <p className="mt-2 text-muted">{education.school}</p>
-            {years.length > 0 && <p className="text-label mt-4 text-muted">{years.join(" — ")}</p>}
-          </div>
-        </div>
-
-        {interests && (
-          <div className="grid-12 mt-16 gap-y-6 border-t border-line pt-12 md:mt-24 md:pt-16">
-            <h2 className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">(03) — Outside of code</h2>
-            <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">
-              <p className="text-h3">{interests}</p>
-            </div>
-          </div>
-        )}
-
+      {/* Education */}
+      <section aria-labelledby="edu-title" className="shell section-y border-t border-line">
+        <SectionLabel index="04">Education</SectionLabel>
+        <h2 id="edu-title" className="text-section mt-6">
+          Studies and projects
+        </h2>
+        <EducationTimeline className="mt-12" />
       </section>
+
+      {github && (
+        <Suspense fallback={null}>
+          <GithubHeatmap login={github.href.replace(/\/$/, "").split("/").pop() ?? ""} href={github.href} />
+        </Suspense>
+      )}
     </>
   );
 }

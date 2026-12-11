@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -29,8 +30,9 @@ export default function ContactPage() {
     <div className="shell page-top pb-(--section-y)">
       <div className="grid-12 gap-y-16">
         <section aria-labelledby="contact-title" className={showForm ? "col-span-4 md:col-span-8 lg:col-span-5" : "col-span-4 md:col-span-6"}>
-          <h1 id="contact-title" className="text-section">
-            Contact
+          <SectionLabel index="05">Contact</SectionLabel>
+          <h1 id="contact-title" className="text-section mt-6">
+            Get in touch
           </h1>
           <p className="mt-6 max-w-[40ch] text-body text-muted">
             {showForm

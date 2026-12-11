@@ -14,8 +14,9 @@ const JOBS = [
   { title: "UI Designer", meta: "Siem Reap · Contract", count: 18 },
 ];
 
-/** Step durations (ms): reset, 3 job cards, typing, sent, reply typing, reply + stats. */
-const STEPS = [500, 260, 260, 520, MESSAGE.length * TYPE_MS + 360, 900, 1000, 3400] as const;
+/** Step durations (ms): reset, 3 job cards, typing, sent, reply typing, reply + stats. One loop = 8s. */
+const TYPING = MESSAGE.length * TYPE_MS + 360;
+const STEPS = [500, 260, 260, 520, TYPING, 900, 1000, 8000 - (500 + 260 + 260 + 520 + TYPING + 900 + 1000)] as const;
 const S = { cards: 1, typing: 4, sent: 5, replyTyping: 6, reply: 7 } as const;
 
 /**
@@ -52,7 +53,7 @@ export function NexHireDemo() {
   const sent = step >= S.sent;
   const replying = step === S.replyTyping;
   const replied = step >= S.reply;
-  const unread = replied ? 3 : 2;
+  const unread = replied ? 1 : 0;
 
   return (
     <div ref={ref} className="demo">
@@ -77,7 +78,10 @@ export function NexHireDemo() {
                   initial={reduced ? false : { scale: 0.6 }}
                   animate={{ scale: 1 }}
                   transition={SPRING}
-                  className="grid size-[1.5em] place-items-center rounded-full bg-accent text-[0.8em] font-medium text-on-accent tabular-nums"
+                  className={cn(
+                    "grid size-[1.5em] place-items-center rounded-full text-[0.8em] font-medium tabular-nums",
+                    unread ? "bg-accent text-on-accent" : "border border-line text-muted",
+                  )}
                 >
                   {unread}
                 </motion.span>

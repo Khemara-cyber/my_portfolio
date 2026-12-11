@@ -29,11 +29,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <p className="font-display text-2xl leading-tight tracking-[-0.01em]">{site.name.full}</p>
             <p className="mt-3 max-w-[32ch] text-ui text-muted">
-              Full-stack engineer based in {site.location.city}, {site.location.country}.
-            </p>
-            <p className="mt-6 inline-flex items-center gap-3 text-ui">
-              <span aria-hidden className="size-2 rounded-full bg-accent" />
-              Open to work
+              Full-stack engineer in {site.location.city}, {site.location.country}.
             </p>
           </div>
 

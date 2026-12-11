@@ -60,9 +60,8 @@ export const site: SiteConfig = {
   role: "Full-stack Engineer",
   tagline: "Full-stack engineer building products people *actually* use.",
   heroSentence: "I build complete web products, from the database to the interface.",
-  // [TODO: confirm statement] — drafted only from facts you gave me; reword freely.
   statement:
-    "I’m Khemara, a Software Engineering student at KIT who builds *the whole product* — the interface people touch, the APIs behind it and the database underneath. On team projects I take the *unglamorous backend work* and keep the Git history clean, so the rest of the team can *ship*.",
+    "I build *the whole product*: the interface people use, the APIs behind it and the database underneath. On team projects I take the *backend work*, so the team can *ship*.",
   stackSummary: "Next.js · TypeScript · PostgreSQL",
   description:
     "Khemara is a full-stack engineer and Software Engineering student at Kirirom Institute of Technology, building web products with Next.js, TypeScript and PostgreSQL.",

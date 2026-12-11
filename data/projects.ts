@@ -38,6 +38,8 @@ export type Project = {
   gallery: Media[];
   overview: string;
   problem: string;
+  /** "My role" chapter: what I did on the project */
+  myRole: string;
   approach: string;
   solution: string;
   result: string;
@@ -72,6 +74,7 @@ export const projects: Project[] = [
     ],
     overview:
       "NexHire is a job platform with separate dashboards for employers and job seekers, real-time messaging between three roles, subscription tiers and an admin panel with live statistics.",
+    myRole: "[TODO: what you did on NexHire]",
     problem: "[TODO: the problem NexHire set out to solve, in your words]",
     approach:
       "Built on the Next.js App Router with TypeScript, Drizzle ORM and PostgreSQL. Authentication uses NextAuth v5 with Google OAuth, email verification and password reset; media uploads go through Cloudinary.",
@@ -114,6 +117,7 @@ export const projects: Project[] = [
     ],
     overview:
       "ESAME is an online exam platform built as a four-person team project at KIT, with admin, organization, teacher and student roles. Students join an exam with their student ID and an exam code.",
+    myRole: "Backend developer on a team of four. I built about 90 API files for the admin, organization, teacher and student modules, and handled the team\u2019s Git workflow.",
     problem: "[TODO: the problem ESAME set out to solve]",
     approach:
       "I owned the backend: about 90 API files covering the admin, organization, teacher and student modules, on Next.js with Neon PostgreSQL and Drizzle ORM. I also handled the team's Git workflow and merge conflicts.",
@@ -153,6 +157,7 @@ export const projects: Project[] = [
     ],
     overview:
       "KhmerCraft is a marketplace for Cambodian artisans, built in Angular 18 with multi-page client-side routing and a reusable product, store and category system.",
+    myRole: "[TODO: what you did on KhmerCraft]",
     problem: "[TODO: the problem KhmerCraft set out to solve]",
     approach:
       "Angular 18 with client-side routing across multiple pages, and shared components so products, stores and categories are built from the same pieces.",

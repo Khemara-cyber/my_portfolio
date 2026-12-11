@@ -1,64 +1,46 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { timeline, type TimelineEntry } from "@/data/experience";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { timeline } from "@/data/experience";
 import { filled } from "@/lib/content";
 
-const KIND_LABEL: Record<TimelineEntry["kind"], string> = {
-  education: "Education",
-  project: "Project",
-  work: "Work",
-  award: "Award",
-};
-
-/** Education & experience: date and kind, entry, description. */
-export function Experience() {
+/** 04 — Education: a timeline, year on the left, title and description on the right. */
+export function Experience({ id = "education-title" }: { id?: string }) {
   return (
-    <section aria-labelledby="experience-title" className="shell section-y">
-      <div className="grid-12 gap-y-6">
-        <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">Experience</p>
-        <h2 id="experience-title" className="text-section col-span-4 md:col-span-8 lg:col-span-9">
-          Education &amp; <em>experience</em>
-        </h2>
-      </div>
-
-      <div className="mt-12 md:mt-16">
-        <ol className="flex flex-col">
-          {timeline.map((entry, i) => (
-            <li key={`${entry.title}-${i}`} className="grid-12 gap-y-3 border-t border-line py-8 md:py-12">
-              <div className="col-span-4 md:col-span-8 lg:col-span-3">
-                {filled(entry.period) && (
-                  <p className="text-label text-muted">
-                    <time>{entry.period}</time>
-                  </p>
-                )}
-                <p className={filled(entry.period) ? "text-label mt-1 text-muted" : "text-label text-muted"}>{KIND_LABEL[entry.kind]}</p>
-              </div>
-
-              <div className="col-span-4 md:col-span-4 lg:col-span-4 lg:col-start-4">
-                <h3 className="text-h3">
-                  {entry.href ? (
-                    <Link href={entry.href} className="group/t inline-flex items-baseline gap-2">
-                      <span className="link-draw">{entry.title}</span>
-                      <ArrowUpRight
-                        aria-hidden
-                        strokeWidth={1.5}
-                        className="size-4 translate-y-0.5 text-accent-ink transition-transform duration-150 ease-out group-hover/t:translate-x-0.5 group-hover/t:-translate-y-0"
-                      />
-                    </Link>
-                  ) : (
-                    entry.title
-                  )}
-                </h3>
-                {filled(entry.org) && <p className="mt-2 text-muted">{entry.org}</p>}
-              </div>
-
-              <div className="col-span-4 md:col-span-4 lg:col-span-5">
-                {filled(entry.description) && <p className="max-w-[48ch] text-muted">{entry.description}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section aria-labelledby={id} className="shell section-y border-t border-line">
+      <SectionLabel index="04">Education</SectionLabel>
+      <h2 id={id} className="text-section mt-6">
+        Studies and projects
+      </h2>
+      <EducationTimeline className="mt-12 md:mt-16" />
     </section>
+  );
+}
+
+export function EducationTimeline({ className }: { className?: string }) {
+  return (
+    <ol className={className}>
+      {timeline.map((entry, i) => (
+        <li key={`${entry.title}-${i}`} className="grid-12 gap-y-2 border-t border-line py-8 last:border-b">
+          <p className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
+            {filled(entry.period) ? <time>{entry.period}</time> : null}
+          </p>
+          <div className="col-span-4 md:col-span-6 lg:col-span-8">
+            <h3 className="text-h3">
+              {entry.href ? (
+                <Link href={entry.href} className="group/t inline-flex items-baseline gap-2">
+                  <span className="link-draw">{entry.title}</span>
+                  <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-4 text-accent-ink" />
+                </Link>
+              ) : (
+                entry.title
+              )}
+            </h3>
+            {filled(entry.org) && <p className="mt-1 text-ui text-muted">{entry.org}</p>}
+            {filled(entry.description) && <p className="text-body mt-4 max-w-[65ch] text-muted">{entry.description}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

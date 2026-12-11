@@ -1,0 +1,77 @@
+import { ViewTransition } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { LiveDemo } from "@/components/demos/LiveDemo";
+import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
+import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
+import type { Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
+
+/**
+ * Project card: media (live demo or screenshot, 16:10) in a browser frame,
+ * title, one line, 2–3 tech chips and an arrow. The media and title carry
+ * view-transition names, so they morph into the case study.
+ * `[data-tilt]` is picked up by the scroll scenes (3D rotate in).
+ */
+export function ProjectCard({
+  project,
+  live = false,
+  sizes,
+  className,
+  headingLevel: H = "h3",
+}: {
+  project: Project;
+  /** Always show the live demo (home), instead of a screenshot when there is one */
+  live?: boolean;
+  sizes: string;
+  className?: string;
+  headingLevel?: "h2" | "h3";
+}) {
+  const href = `/work/${project.slug}`;
+  const hasShot = Boolean(project.cover.src);
+
+  return (
+    <article aria-labelledby={`card-${project.slug}`} className={cn("group/card relative flex flex-col", className)}>
+      <div className="[perspective:1200px]">
+        <div data-tilt className="origin-bottom will-change-transform">
+          <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
+            <div className="relative aspect-[16/10]">
+              <BrowserFrame url={frameUrl(project)} tag={live || !hasShot ? <LiveTag /> : undefined}>
+                <div className="absolute inset-0 overflow-hidden">
+                  <div className="absolute inset-0 transition-transform duration-300 ease-out group-hover/card:scale-[1.03] motion-reduce:transition-none">
+                    {live ? <LiveDemo slug={project.slug} /> : <ProjectPreview slug={project.slug} media={project.cover} sizes={sizes} />}
+                  </div>
+                </div>
+              </BrowserFrame>
+            </div>
+          </ViewTransition>
+        </div>
+      </div>
+
+      <div className="mt-6 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+            <H id={`card-${project.slug}`} className="text-h3 w-fit">
+              <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+                {project.name}
+              </Link>
+            </H>
+          </ViewTransition>
+          <p className="mt-2 max-w-[48ch] text-ui text-muted">{project.summary}</p>
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech">
+            {project.stack.slice(0, 3).map((t) => (
+              <li key={t} className="chip">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ArrowRight
+          aria-hidden
+          strokeWidth={1.5}
+          className="mt-1 size-5 shrink-0 text-muted transition-[color,translate] duration-150 ease-out group-hover/card:translate-x-1 group-hover/card:text-accent-ink"
+        />
+      </div>
+    </article>
+  );
+}
