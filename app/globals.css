@@ -486,9 +486,11 @@ html.lenis body {
     clip-path: inset(0);
   }
 }
+/* Scales from the top edge, so the top of the photo (hair) is never
+   cropped more than at rest. */
 @keyframes photo-settle {
   from {
-    transform: scale(1.08);
+    transform: scale(1.04);
   }
 }
 
@@ -517,6 +519,7 @@ html.lenis body {
   animation: photo-open 700ms var(--ease-out) both;
 }
 .hero-photo-img {
+  transform-origin: 50% 0;
   animation: photo-settle 700ms var(--ease-out) both;
 }
 

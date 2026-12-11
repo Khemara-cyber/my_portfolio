@@ -30,7 +30,7 @@ export function WorkGrid({ projects, className }: { projects: Project[]; classNa
     <ul ref={ref} className={cn("grid gap-x-8 gap-y-16 md:grid-cols-2", className)}>
       {projects.map((p) => (
         <li key={p.slug}>
-          <ProjectCard project={p} sizes="(min-width: 768px) 46vw, 92vw" headingLevel="h3" />
+          <ProjectCard project={p} sizes="(min-width: 768px) 46vw, 92vw" headingLevel="h3" morph="grid" />
         </li>
       ))}
     </ul>

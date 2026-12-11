@@ -35,7 +35,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
+  // Always set, so share-image URLs are absolute even for an unknown locale
+  if (!isLocale(locale)) return { metadataBase: new URL(site.url) };
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(site.url),

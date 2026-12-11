@@ -1,7 +1,7 @@
-import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Morph, MorphFrom, MorphTarget } from "@/components/motion/Morph";
 import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
 import { BackLink } from "@/components/sections/case/BackLink";
 import { MotionProvider } from "@/components/providers/MotionProvider";
@@ -129,9 +129,9 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
             {t("caseStudy.counter", { n: pad(number), total: pad(projects.length) })}
           </p>
           <h1 lang="en" className="text-section mt-6 [overflow-wrap:normal]">
-            <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+            <MorphTarget slug={project.slug} part="title">
               <span className="inline-block">{project.name}</span>
-            </ViewTransition>
+            </MorphTarget>
           </h1>
 
           <div className="grid-12 mt-12 gap-y-8 md:mt-16">
@@ -179,7 +179,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         {/* Cover: the screenshot once there is one, the live demo until then.
             Shares its view-transition name with the preview it was opened from. */}
         <div className="shell mt-8 md:mt-12">
-          <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
+          <MorphTarget slug={project.slug} part="frame">
             <div className="aspect-[16/10] w-full">
               {project.cover.src ? (
                 <LightboxTrigger index={0} label={project.cover.alt}>
@@ -193,7 +193,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
                 </BrowserFrame>
               )}
             </div>
-          </ViewTransition>
+          </MorphTarget>
         </div>
 
         {/* Story — chapters are data, numbered in order */}
@@ -207,29 +207,31 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
 
         {/* Next project */}
         <nav aria-label={t("caseStudy.nextProject")} className="border-t border-line">
-          <Link
-            href={`/work/${next.slug}`}
-            className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-24"
-          >
-            <div className="col-span-4 md:col-span-5 lg:col-span-7">
-              <p className="text-label text-muted">{t("caseStudy.nextProject")}</p>
-              <p lang="en" className="text-section mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
-                <ViewTransition name={`title-${next.slug}`} share="morph" default="none">
-                  <span className="inline-block">{next.name}</span>
-                </ViewTransition>
-              </p>
-              <p className="mt-4 max-w-[44ch] text-muted">{next.summary}</p>
-            </div>
-            <div className="col-span-4 md:col-span-3 lg:col-span-5">
-              <ViewTransition name={`frame-${next.slug}`} share="morph" default="none">
-                <div className="aspect-[16/10] w-full">
-                  <BrowserFrame url={frameUrl(next)} tag={next.cover.src ? undefined : <LiveTag />} className="transition-[border-color] duration-150 group-hover/next:border-muted">
-                    <ProjectPreview slug={next.slug} media={next.cover} sizes="(min-width: 1024px) 40vw, 92vw" />
-                  </BrowserFrame>
-                </div>
-              </ViewTransition>
-            </div>
-          </Link>
+          <MorphFrom slug={next.slug}>
+            <Link
+              href={`/work/${next.slug}`}
+              className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-24"
+            >
+              <div className="col-span-4 md:col-span-5 lg:col-span-7">
+                <p className="text-label text-muted">{t("caseStudy.nextProject")}</p>
+                <p lang="en" className="text-section mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
+                  <Morph slug={next.slug} part="title">
+                    <span className="inline-block">{next.name}</span>
+                  </Morph>
+                </p>
+                <p className="mt-4 max-w-[44ch] text-muted">{next.summary}</p>
+              </div>
+              <div className="col-span-4 md:col-span-3 lg:col-span-5">
+                <Morph slug={next.slug} part="frame">
+                  <div className="aspect-[16/10] w-full">
+                    <BrowserFrame url={frameUrl(next)} tag={next.cover.src ? undefined : <LiveTag />} className="transition-[border-color] duration-150 group-hover/next:border-muted">
+                      <ProjectPreview slug={next.slug} media={next.cover} sizes="(min-width: 1024px) 40vw, 92vw" />
+                    </BrowserFrame>
+                  </div>
+                </Morph>
+              </div>
+            </Link>
+          </MorphFrom>
         </nav>
       </article>
     </LightboxProvider>

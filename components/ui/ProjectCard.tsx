@@ -1,4 +1,4 @@
-import { ViewTransition } from "react";
+import { Morph, MorphFrom, type MorphSource } from "@/components/motion/Morph";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -20,6 +20,7 @@ export function ProjectCard({
   sizes,
   className,
   headingLevel: H = "h3",
+  morph = "primary",
 }: {
   project: Project;
   /** Always show the live demo (home), instead of a screenshot when there is one */
@@ -27,6 +28,8 @@ export function ProjectCard({
   sizes: string;
   className?: string;
   headingLevel?: "h2" | "h3";
+  /** Placement, for the morph name (see Morph) */
+  morph?: MorphSource;
 }) {
   const t = useTranslations("common");
   const href = `/work/${project.slug}`;
@@ -36,7 +39,7 @@ export function ProjectCard({
     <article aria-labelledby={`card-${project.slug}`} className={cn("group/card relative flex flex-col", className)}>
       <div className="[perspective:1200px]">
         <div data-tilt className="origin-bottom will-change-transform">
-          <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
+          <Morph slug={project.slug} part="frame" source={morph}>
             <div className="relative aspect-[16/10]">
               <BrowserFrame url={frameUrl(project)} tag={live || !hasShot ? <LiveTag /> : undefined}>
                 <div className="absolute inset-0 overflow-hidden">
@@ -46,19 +49,21 @@ export function ProjectCard({
                 </div>
               </BrowserFrame>
             </div>
-          </ViewTransition>
+          </Morph>
         </div>
       </div>
 
       <div className="mt-6 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+          <Morph slug={project.slug} part="title" source={morph}>
             <H id={`card-${project.slug}`} lang="en" className="text-h3 w-fit">
-              <Link href={href} className="after:absolute after:inset-0 after:content-['']">
-                {project.name}
-              </Link>
+              <MorphFrom slug={project.slug} source={morph}>
+                <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+                  {project.name}
+                </Link>
+              </MorphFrom>
             </H>
-          </ViewTransition>
+          </Morph>
           <p className="mt-2 max-w-[48ch] text-ui text-muted">{project.summary}</p>
           <ul lang="en" className="mt-4 flex flex-wrap gap-2" aria-label={t("tech")}>
             {project.stack.slice(0, 3).map((s) => (

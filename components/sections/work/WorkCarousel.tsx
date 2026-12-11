@@ -1,8 +1,9 @@
 "use client";
 
-import { ViewTransition, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { animate } from "motion/react";
+import { Morph, setMorphSource } from "@/components/motion/Morph";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
 import { LiveTag, ProjectPreview } from "@/components/demos/ProjectPreview";
 import { Link } from "@/i18n/navigation";
@@ -218,9 +219,10 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
           >
             <Link
               href={`/work/${project.slug}`}
+              onClick={() => setMorphSource(project.slug, "primary")}
               className="group/card block"
             >
-              <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
+              <Morph slug={project.slug} part="frame">
                 <div className="aspect-[16/10] w-full">
                   <BrowserFrame
                     url={frameUrl(project)}
@@ -235,13 +237,13 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
                     />
                   </BrowserFrame>
                 </div>
-              </ViewTransition>
+              </Morph>
               <div className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2">
                 <span className="text-label text-muted">{pad(i + 1)}</span>
                 <h2 lang="en" className="text-h3">
-                  <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+                  <Morph slug={project.slug} part="title">
                     <span className="link-draw inline-block">{project.name}</span>
-                  </ViewTransition>
+                  </Morph>
                 </h2>
                 {[filled(project.year), teamLabel(project)].some(Boolean) && (
                   <p className="text-label col-start-2 text-muted">

@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { site } from "@/data/site";
 import "../globals.css";
+
+/** Absolute URLs for the share image this route inherits */
+export const metadata: Metadata = { metadataBase: new URL(site.url) };
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 

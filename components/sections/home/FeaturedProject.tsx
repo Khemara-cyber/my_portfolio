@@ -1,6 +1,6 @@
-import { ViewTransition } from "react";
 import { LiveDemo } from "@/components/demos/LiveDemo";
 import { LiveTag } from "@/components/demos/ProjectPreview";
+import { Morph, MorphFrom } from "@/components/motion/Morph";
 import { ZoomInScene } from "@/components/motion/ZoomInScene";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { BrowserFrame, frameUrl } from "@/components/ui/BrowserFrame";
@@ -23,11 +23,11 @@ export function FeaturedProject() {
         <SectionLabel index="01">{t("featured.label")}</SectionLabel>
         <div className="mt-6 grid-12 items-end gap-y-6">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
-            <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+            <Morph slug={project.slug} part="title">
               <h2 id="featured-title" lang="en" className="text-section w-fit">
                 {project.name}
               </h2>
-            </ViewTransition>
+            </Morph>
             <p className="text-body mt-4 max-w-[52ch] text-muted">{project.summary}</p>
           </div>
           <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:justify-self-end">
@@ -38,9 +38,11 @@ export function FeaturedProject() {
                 </li>
               ))}
             </ul>
-            <ArrowLink href={`/work/${project.slug}`} className="mt-4 lg:float-right">
-              {t("common.readCaseStudy")}
-            </ArrowLink>
+            <MorphFrom slug={project.slug}>
+              <ArrowLink href={`/work/${project.slug}`} className="mt-4 lg:float-right">
+                {t("common.readCaseStudy")}
+              </ArrowLink>
+            </MorphFrom>
           </div>
         </div>
       </div>
@@ -49,13 +51,13 @@ export function FeaturedProject() {
       <div data-zoom-stage className="relative md:flex md:h-svh md:items-center md:justify-center md:overflow-hidden">
         <div className="shell md:max-w-none md:p-0">
           <div data-zoom-frame className="relative aspect-[16/10] w-full will-change-transform md:aspect-auto md:h-svh md:w-screen">
-            <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
+            <Morph slug={project.slug} part="frame">
               <div className="absolute inset-0">
                 <BrowserFrame url={frameUrl(project)} tag={<LiveTag />}>
                   <LiveDemo slug={project.slug} />
                 </BrowserFrame>
               </div>
-            </ViewTransition>
+            </Morph>
           </div>
         </div>
       </div>
