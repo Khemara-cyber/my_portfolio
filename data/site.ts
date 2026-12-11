@@ -21,6 +21,8 @@ export type Social = {
 export type SiteConfig = {
   url: string;
   name: { full: string; short: string };
+  /** The name written in Khmer, shown on Khmer pages */
+  nameKm: { full: string; short: string };
   /** English role, for metadata and JSON-LD (the UI uses messages) */
   role: string;
   /** Scroll-highlight paragraph on the home page. *asterisks* = accent words.
@@ -54,6 +56,10 @@ export const site: SiteConfig = {
   name: {
     full: "Srun Chankhemara",
     short: "Khemara",
+  },
+  nameKm: {
+    full: "ស្រ៊ុន ច័ន្ទខេមរា",
+    short: "ខេមរា",
   },
   role: "Full-Stack Engineer",
   statement: {
@@ -131,6 +137,9 @@ export function cvLink(locale: Locale) {
 
 /** Site content in one language. */
 export const getSite = (locale: Locale) => localize(site, locale);
+
+/** My name as shown on a page in `locale` (Khmer script on Khmer pages). */
+export const displayName = (locale: Locale) => (locale === "km" ? site.nameKm : site.name);
 
 export const activeSocials = site.socials.filter(
   (s): s is Social & { href: string } => s.href !== null,

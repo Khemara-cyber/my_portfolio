@@ -322,7 +322,7 @@ export function CommandMenu({
               role="dialog"
               aria-modal="true"
               aria-label={t("dialog")}
-              className="relative w-full max-w-[560px] overflow-hidden rounded-xs border border-line bg-surface"
+              className="relative w-full max-w-[560px] overflow-hidden rounded-(--radius-card) border border-line bg-surface shadow-[0_24px_80px_-24px_color-mix(in_oklab,var(--accent)_45%,transparent)]"
               initial={{ scale: 0.97, y: -6 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.98, y: -4 }}
@@ -356,7 +356,7 @@ export function CommandMenu({
                   placeholder={t("placeholder")}
                   className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
                 />
-                <kbd className="text-label rounded-xs border border-line px-2 py-1 text-micro text-muted">
+                <kbd className="text-label rounded-full border border-line px-2 py-1 text-micro text-muted">
                   Esc
                 </kbd>
               </div>
@@ -394,8 +394,8 @@ export function CommandMenu({
                         onMouseMove={() => i !== current && setActive(i)}
                         onClick={() => runAt(i)}
                         className={cn(
-                          "mx-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-xs px-3 transition-colors duration-150",
-                          i === current ? "bg-bg text-fg" : "text-fg/90",
+                          "mx-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 transition-colors duration-150",
+                          i === current ? "bg-surface-deep text-fg" : "text-muted",
                         )}
                       >
                         {c.icon}

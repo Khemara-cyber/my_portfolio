@@ -5,12 +5,13 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { RouteScroll } from "@/components/motion/RouteScroll";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { CommandMenuLoader } from "@/components/ui/CommandMenuLoader";
 import { InlineScript } from "@/components/ui/InlineScript";
-import { site } from "@/data/site";
+import { displayName, site } from "@/data/site";
 import { isLocale, routing } from "@/i18n/routing";
 import { alternates } from "@/lib/seo";
 import { THEME_COLORS, themeScript } from "@/lib/theme";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(site.url),
-    title: { default: t("siteTitle"), template: `%s — ${site.name.short}` },
+    title: { default: t("siteTitle"), template: `%s — ${displayName(locale).short}` },
     description: t("description"),
     applicationName: t("siteName"),
     authors: [{ name: site.name.full, url: site.url }],
@@ -75,7 +76,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <NextIntlClientProvider>
           <SmoothScroll>
             <RouteScroll />
-            <SkipLink />
+            <ScrollProgress />
+          <SkipLink />
             <Nav />
             <main id="content" tabIndex={-1}>
               {children}

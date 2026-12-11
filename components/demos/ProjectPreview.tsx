@@ -19,8 +19,8 @@ export function ProjectPreview({ slug, media, sizes, priority }: { slug: string;
 export function LiveTag() {
   const t = useTranslations("common");
   return (
-    <span className="text-label flex shrink-0 items-center gap-1.5 text-[0.625rem] text-muted">
-      <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+    <span className="text-label flex shrink-0 items-center gap-1.5 text-[0.625rem] text-accent-ink">
+      <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-accent-ink motion-reduce:animate-none" />
       {t("livePreview")}
     </span>
   );

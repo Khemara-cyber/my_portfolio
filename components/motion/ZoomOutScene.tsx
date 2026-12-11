@@ -23,7 +23,7 @@ export function ZoomOutScene({ children, className, labelledBy, id }: { children
     mm.add("(min-width: 768px)", () => {
       gsap
         .timeline({
-          scrollTrigger: { trigger: root, start: "top top", end: "+=100%", pin: true, scrub: true, anticipatePin: 1 },
+          scrollTrigger: { trigger: root, start: "top top", end: "+=100%", pin: true, scrub: 0.3, anticipatePin: 1 },
         })
         .fromTo(q("[data-zo-title]"), { scale: 3 }, { scale: 1, ease: "none", duration: 1 }, 0)
         .fromTo(q("[data-zo-rest]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: "none", duration: 0.3, stagger: 0.02 }, 0.7);

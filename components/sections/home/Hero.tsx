@@ -5,9 +5,9 @@ import { SectionRail } from "@/components/layout/SectionRail";
 import { HeroParallax } from "@/components/motion/HeroParallax";
 import { ButtonLink } from "@/components/ui/Button";
 import { SocialIcons } from "@/components/ui/SocialIcons";
-import { portrait } from "@/data/about";
+import { portraitCutout as portrait } from "@/data/about";
 import { useLocale, useTranslations } from "next-intl";
-import { cvLink, cvReady, site } from "@/data/site";
+import { cvLink, cvReady, displayName } from "@/data/site";
 import type { Locale } from "@/i18n/routing";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -16,15 +16,27 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
  * Sizes, as CSS variables on the section:
  *   --name  the display name: 10vw (max 9rem), never wider than the column
  *   --L     one line of the name
- *   --ph    photo height on desktop: what's left of the screen after the nav,
- *           the name (2 lines, minus the 0.55 line the photo covers) and the
- *           bottom margin, so everything fits at 1280×720
+ *   --ov    how much of the second line the photo covers (in lines)
+ *   --ph    photo height on desktop: what's left of the screen after the nav
+ *           and the name (2 lines, minus the part the photo covers); the
+ *           photo stands on the bottom edge of the first screen
  */
-const sizes = {
-  "--name": "min(clamp(3.5rem, 10vw, 9rem), calc((100vw - 2 * var(--page-x)) * 0.135))",
-  "--L": "calc(var(--name) * 0.88)",
-  "--ph": "clamp(320px, calc(100svh - var(--nav-h) - 24px - 1.45 * var(--L) - 40px), 560px)",
-} as CSSProperties;
+const ph = "clamp(340px, calc(100svh - var(--nav-h) - 24px - (2 - var(--ov)) * var(--L)), 540px)";
+const sizes: Record<Locale, CSSProperties> = {
+  en: {
+    "--name": "min(clamp(3.5rem, 10vw, 9rem), calc((100vw - 2 * var(--page-x)) * 0.135))",
+    "--L": "calc(var(--name) * 0.88)",
+    "--ov": "0.85",
+    "--ph": ph,
+  } as CSSProperties,
+  // Khmer: smaller, with room above and below the line for vowel marks and subscripts
+  km: {
+    "--name": "min(clamp(2.75rem, 8vw, 7rem), calc((100vw - 2 * var(--page-x)) * 0.17))",
+    "--L": "calc(var(--name) * 1.3)",
+    "--ov": "0.3", // the Khmer name is narrower: cover less of it
+    "--ph": ph,
+  } as CSSProperties,
+};
 
 /**
  * Home hero. Desktop (≥1280px): the name in huge uppercase, centred, with
@@ -37,12 +49,14 @@ const sizes = {
  * (450–570ms). On scroll the photo frame drifts down 6% (GSAP).
  */
 export function Hero() {
-  const [first, ...rest] = site.name.full.split(" ");
+  const locale = useLocale() as Locale;
+  const name = displayName(locale).full;
+  const [first, ...rest] = name.split(" ");
   const t = useTranslations();
-  const cv = cvLink(useLocale() as Locale);
+  const cv = cvLink(locale);
 
   return (
-    <section id="top" aria-labelledby="hero-title" style={sizes} className="relative overflow-hidden">
+    <section id="top" aria-labelledby="hero-title" style={sizes[locale]} className="relative overflow-hidden">
       <SectionRail />
       {/* Glow behind the photo (the only gradient on the page) */}
       <div aria-hidden className="glow absolute top-[22%] left-1/2 aspect-square w-[min(820px,130vw)] -translate-x-1/2 xl:top-[20%]" />
@@ -50,9 +64,10 @@ export function Hero() {
       <div className="shell relative flex flex-col items-center pt-[calc(var(--nav-h)+24px)] pb-16 xl:h-svh xl:max-h-[1000px] xl:min-h-[680px] xl:pb-10">
         <h1
           id="hero-title"
-          lang="en"
-          aria-label={site.name.full}
-          className="text-hero relative z-0 text-center text-[length:var(--name)] leading-[0.88]"
+          lang={locale}
+          aria-label={name}
+          style={{ fontSize: "var(--name)", lineHeight: locale === "km" ? 1.3 : 0.88 }}
+          className="text-hero relative z-0 text-center"
         >
           <span aria-hidden className="intro-mask">
             <span className="intro-line block" style={d(150)}>
@@ -66,12 +81,12 @@ export function Hero() {
           </span>
         </h1>
 
-        {/* Photo: in front of the name's second line on desktop, below it on smaller screens */}
-        <HeroParallax className="relative z-10 mt-8 w-full max-w-[340px] xl:-mt-[calc(var(--L)*0.55)] xl:w-auto xl:max-w-none">
+        {/* Photo (background removed): in front of the name's second line on desktop, below it on smaller screens */}
+        <HeroParallax className="relative z-10 mt-4 w-full max-w-[400px] xl:-mt-[calc(var(--L)*var(--ov))] xl:-mb-10 xl:w-auto xl:max-w-none">
           <figure
             data-hero-photo
             data-parallax
-            className="hero-photo relative aspect-[4/5] w-full overflow-hidden rounded-(--radius-card) border border-line bg-surface will-change-transform xl:h-(--ph) xl:w-auto"
+            className="hero-photo relative aspect-square w-full will-change-transform [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,black_78%,transparent),linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] xl:h-(--ph) xl:w-auto"
           >
             <Image
               src={portrait.src}
@@ -79,14 +94,14 @@ export function Hero() {
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1280px) 448px, 340px"
-              className="hero-photo-img object-cover object-[center_20%]"
+              sizes="(min-width: 1280px) 620px, 400px"
+              className="hero-photo-img object-contain object-bottom"
             />
           </figure>
         </HeroParallax>
 
         {/* Role, sentence, buttons */}
-        <div className="relative z-10 mt-10 flex max-w-[44ch] flex-col items-center text-center xl:absolute xl:bottom-10 xl:left-(--page-x) xl:mt-0 xl:w-[calc(50%-var(--ph)*0.4-2.5rem)] xl:max-w-[400px] xl:items-start xl:text-left">
+        <div className="relative z-10 mt-10 flex max-w-[44ch] flex-col items-center text-center xl:absolute xl:bottom-10 xl:left-(--page-x) xl:mt-0 xl:w-[calc(50%-var(--ph)*0.5-1.5rem)] xl:max-w-[400px] xl:items-start xl:text-left">
           <p className="text-label intro-up text-muted" style={d(450)}>
             {t("hero.role")}
           </p>

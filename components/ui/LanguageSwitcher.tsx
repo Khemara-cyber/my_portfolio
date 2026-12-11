@@ -60,11 +60,11 @@ export function LanguageSwitcher({
                 "transition-colors duration-150",
                 variant === "inline"
                   ? "flex min-h-11 min-w-11 items-center justify-center px-1 text-meta"
-                  : "h-12 flex-1 rounded-xs border px-6 text-ui",
+                  : "h-12 flex-1 rounded-full border px-6 text-ui",
                 active
                   ? "font-semibold text-fg"
                   : "text-muted hover:text-fg",
-                variant === "buttons" && (active ? "border-fg" : "border-line hover:border-muted"),
+                variant === "buttons" && (active ? "border-accent-ink text-accent-ink" : "border-line hover:border-line-strong"),
               )}
             >
               {labels[locale]}

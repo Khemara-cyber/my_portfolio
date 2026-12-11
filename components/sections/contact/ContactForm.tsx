@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 // Boxed fields, same 2px corner and border as the topic chips. Focus: the
 // border turns accent and doubles (inset shadow, so nothing shifts).
 const fieldCls =
-  "mt-2 block w-full min-h-12 rounded-xs border border-muted bg-transparent px-4 py-3 text-fg placeholder:text-muted transition-[border-color,box-shadow] duration-150 hover:border-fg focus:border-accent-ink focus:shadow-[inset_0_0_0_1px_var(--accent-ink)] focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-accent-ink";
+  "mt-2 block w-full min-h-12 rounded-xl border border-line-strong bg-surface px-4 py-3 text-fg placeholder:text-muted transition-[border-color,box-shadow] duration-150 hover:border-muted focus:border-accent-ink focus:shadow-[inset_0_0_0_1px_var(--accent-ink)] focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-danger";
 
 function Field({
   id,
@@ -47,7 +47,7 @@ function Field({
       </div>
       {children}
       {/* Reserved line height: errors appearing never shift the layout */}
-      <p id={`${id}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
+      <p id={`${id}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-danger">
         {error?.message && t(`errors.${error.message}` as "errors.email")}
       </p>
     </div>
@@ -185,10 +185,10 @@ export function ContactForm({
               />
               <span
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-xs border border-muted px-4 text-ui transition-colors duration-150",
-                  "peer-hover:border-fg peer-checked:border-fg peer-checked:bg-fg peer-checked:text-bg",
+                  "inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-ui transition-colors duration-150",
+                  "peer-hover:border-muted peer-checked:border-accent peer-checked:bg-accent peer-checked:text-on-accent",
                   "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink",
-                  errors.reason && "border-accent-ink",
+                  errors.reason && "border-danger",
                 )}
               >
                 {t(`reasons.${REASON_KEYS[r]}`)}
@@ -196,7 +196,7 @@ export function ContactForm({
             </label>
           ))}
         </div>
-        <p id={`${ids.reason}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
+        <p id={`${ids.reason}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-danger">
           {errors.reason?.message && t(`errors.${errors.reason.message}` as "errors.reason")}
         </p>
       </fieldset>
@@ -207,7 +207,7 @@ export function ContactForm({
         error={errors.message}
         hint={
           <span
-            className={cn("text-xs tabular-nums", messageLength > MESSAGE_MAX ? "text-accent-ink" : "text-muted")}
+            className={cn("text-xs tabular-nums", messageLength > MESSAGE_MAX ? "text-danger" : "text-muted")}
             aria-hidden
           >
             {messageLength} / {MESSAGE_MAX}
@@ -235,7 +235,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-12 items-center gap-3 rounded-xs bg-accent px-6 text-label text-on-accent transition-colors duration-150 hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg disabled:opacity-70"
+          className="inline-flex min-h-12 items-center gap-3 btn bg-accent text-on-accent hover:bg-[color-mix(in_oklab,var(--accent)_82%,white)] focus-visible:bg-[color-mix(in_oklab,var(--accent)_82%,white)] disabled:opacity-70"
         >
           {isSubmitting ? t("sending") : t("send")}
           {isSubmitting ? (

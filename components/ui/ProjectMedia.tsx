@@ -1,11 +1,10 @@
 import Image from "next/image";
-import { Wireframe } from "@/components/ui/Wireframe";
 import type { Media } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 /**
- * Fills its (positioned) parent: the real image when `src` exists,
- * otherwise the blueprint placeholder. The parent owns the aspect ratio.
+ * Fills its (positioned) parent with the real image. Without one it renders
+ * nothing (never a sketch or placeholder). The parent owns the aspect ratio.
  */
 export function ProjectMedia({
   media,
@@ -30,5 +29,5 @@ export function ProjectMedia({
       />
     );
   }
-  return <Wireframe kind={media.placeholder ?? "dashboard"} label={media.alt} className={className} />;
+  return null;
 }

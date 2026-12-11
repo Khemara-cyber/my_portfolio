@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { getAbout, portrait } from "@/data/about";
 import { education, getEducation } from "@/data/experience";
-import { activeSocials, cvLink, cvReady, getSite, site } from "@/data/site";
+import { activeSocials, cvLink, cvReady, displayName, getSite } from "@/data/site";
 import { isLocale, type Locale } from "@/i18n/routing";
 import { filled, isTodo } from "@/lib/content";
 import { alternates } from "@/lib/seo";
@@ -51,18 +51,18 @@ export default async function AboutPage() {
   return (
     <>
       <section aria-labelledby="about-title" className="shell page-top">
-        <p className="text-label text-muted">{t("about.label")}</p>
+        <SectionLabel>{t("about.label")}</SectionLabel>
         <h1 id="about-title" className="text-section mt-6">
           {t("about.titleStart")}{" "}
-          <em lang="en" className="text-accent-ink">
-            {site.name.short}
+          <em lang={locale} className="text-accent-ink not-italic">
+            {displayName(locale as Locale).short}
           </em>
           {locale === "km" ? "។" : "."}
         </h1>
 
         <div className="grid-12 mt-12 gap-y-12 md:mt-16">
           <div className="col-span-4 md:col-span-3 lg:col-span-4">
-            <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-xs bg-surface">
+            <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-(--radius-card) border border-line bg-surface">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
@@ -78,15 +78,15 @@ export default async function AboutPage() {
           <div className="col-span-4 md:col-span-5 lg:col-span-7 lg:col-start-6">
             <div className="flex flex-col gap-6">
               {paragraphs.map((p, i) => (
-                <p key={i} className={cn(i === 0 ? "text-h3" : "text-body max-w-[65ch] text-muted")}>
+                <p key={i} className={cn(i === 0 ? "text-lead max-w-[60ch] text-fg" : "text-body max-w-[65ch] text-muted")}>
                   {p}
                 </p>
               ))}
             </div>
 
-            <dl className="mt-12 border-t border-line">
+            <dl className="card mt-12 px-6 py-2">
               {facts.map((f) => (
-                <div key={f.term} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-line py-4 md:grid-cols-[10rem_1fr]">
+                <div key={f.term} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-line py-4 last:border-b-0 md:grid-cols-[10rem_1fr]">
                   <dt className="text-label pt-1 text-muted">{f.term}</dt>
                   <dd>{f.value}</dd>
                 </div>
@@ -108,13 +108,13 @@ export default async function AboutPage() {
       </section>
 
       <section aria-labelledby="principles-title" className="shell section-y">
-        <p className="text-label text-muted">{t("about.howLabel")}</p>
+        <SectionLabel>{t("about.howLabel")}</SectionLabel>
         <h2 id="principles-title" className="text-section mt-6">
           {t("about.howTitle")}
         </h2>
         <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {about.principles.map((p) => (
-            <li key={p.title} className="card">
+            <li key={p.title} className="card card-hover">
               <h3 className="text-h3">{p.title}</h3>
               <p className="mt-2 text-ui text-muted">{p.text}</p>
             </li>
@@ -122,8 +122,8 @@ export default async function AboutPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="edu-title" className="shell section-y border-t border-line">
-        <SectionLabel index="04">{t("education.label")}</SectionLabel>
+      <section aria-labelledby="edu-title" className="shell section-y">
+        <SectionLabel>{t("education.label")}</SectionLabel>
         <h2 id="edu-title" className="text-section mt-6">
           {t("education.title")}
         </h2>

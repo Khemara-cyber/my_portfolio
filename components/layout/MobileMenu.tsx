@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { Command, X } from "lucide-react";
+import { Command, X, Download } from "lucide-react";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { openCommands } from "@/lib/commands";
@@ -166,9 +166,9 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
               {cvReady && (
                 <a
                   {...cv}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xs border border-muted/50 text-ui text-fg transition-colors duration-150 hover:border-fg hover:bg-surface focus-visible:border-fg focus-visible:bg-surface"
+                  className="btn w-full bg-accent text-on-accent hover:bg-[color-mix(in_oklab,var(--accent)_82%,white)]"
                 >
-                  {t("common.resume")} <span aria-hidden>↓</span>
+                  {t("common.resume")} <Download aria-hidden strokeWidth={1.5} className="size-4" />
                   <span className="sr-only">{t("common.resumeHint")}</span>
                 </a>
               )}

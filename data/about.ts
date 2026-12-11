@@ -17,12 +17,20 @@ export const portrait: Photo = {
   height: 576,
 };
 
+/** The same photo with the background removed (on-device, Apple Vision): the home hero. */
+export const portraitCutout: Photo = {
+  src: "/images/khemara-cutout.png",
+  alt: "Srun Chankhemara",
+  width: 576,
+  height: 576,
+};
+
 const data = {
   /** Paragraphs of the bio. The first is your confirmed role; the rest are TODO. */
   bio: [
     {
       en: "I’m Khemara, a Software Engineering student at Kirirom Institute of Technology in Cambodia. I enjoy problems that cross the whole stack: shaping the data, writing the API and making the final screen feel simple. I’ve built real projects on my own and as the backend developer in a team of four.",
-      km: "ខ្ញុំឈ្មោះ Khemara ជានិស្សិតផ្នែកវិស្វកម្មកម្មវិធី នៅវិទ្យាស្ថានបច្ចេកវិទ្យាគិរីរម្យ ប្រទេសកម្ពុជា។ ខ្ញុំចូលចិត្តបញ្ហាដែលពាក់ព័ន្ធគ្រប់ផ្នែកនៃកម្មវិធី៖ ការរៀបចំទិន្នន័យ ការសរសេរ API និងការធ្វើឱ្យអេក្រង់ចុងក្រោយងាយស្រួលប្រើ។ ខ្ញុំបានបង្កើតគម្រោងពិតប្រាកដទាំងដោយខ្លួនឯង និងជាអ្នកអភិវឌ្ឍ Backend ក្នុងក្រុមបួននាក់។",
+      km: "ខ្ញុំឈ្មោះ ខេមរា ជានិស្សិតផ្នែកវិស្វកម្មកម្មវិធី នៅវិទ្យាស្ថានបច្ចេកវិទ្យាគិរីរម្យ ប្រទេសកម្ពុជា។ ខ្ញុំចូលចិត្តបញ្ហាដែលពាក់ព័ន្ធគ្រប់ផ្នែកនៃកម្មវិធី៖ ការរៀបចំទិន្នន័យ ការសរសេរ API និងការធ្វើឱ្យអេក្រង់ចុងក្រោយងាយស្រួលប្រើ។ ខ្ញុំបានបង្កើតគម្រោងពិតប្រាកដទាំងដោយខ្លួនឯង និងជាអ្នកអភិវឌ្ឍ Backend ក្នុងក្រុមបួននាក់។",
     },
   ] as L[],
 

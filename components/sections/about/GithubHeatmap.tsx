@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { getContributions } from "@/lib/github";
 import { cn } from "@/lib/utils";
 
-const LEVEL_CLASS = ["bg-line", "bg-accent/25", "bg-accent/50", "bg-accent/75", "bg-accent"] as const;
+// The three theme colours, low → high: surface → surface-deep → accent → accent-text
+const LEVEL_CLASS = ["bg-surface border border-line", "bg-surface-deep", "bg-accent/70", "bg-accent", "bg-accent-ink"] as const;
 
 /**
  * GitHub contributions for the last year, as a heatmap in the site's

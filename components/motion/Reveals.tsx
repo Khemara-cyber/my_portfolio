@@ -11,6 +11,13 @@ const BLOCKS = "main .card, main [data-reveal]";
 const SKIP = "[data-zo-rest], [data-zo-title], [data-no-reveal], #hero-title";
 
 /**
+ * True once React has hydrated `n`. A page's own Suspense boundaries can
+ * hydrate after this effect runs; styling their server HTML before then
+ * makes React report a hydration mismatch, so those nodes are left visible.
+ */
+const hydrated = (n: Element) => Object.keys(n).some((k) => k.startsWith("__reactFiber$"));
+
+/**
  * Scroll reveals for one page (H), mounted by the template so they re-run
  * on every navigation:
  * - labels and titles: y 24 → 0, opacity and blur(6px) → 0, 500ms
@@ -25,7 +32,7 @@ export function Reveals({ children }: { children: ReactNode }) {
     const el = root.current!;
     const fold = window.innerHeight * 0.85;
     const pick = (sel: string) =>
-      gsap.utils.toArray<HTMLElement>(el.querySelectorAll(sel)).filter((n) => !n.closest(SKIP) && n.getBoundingClientRect().top > fold);
+      gsap.utils.toArray<HTMLElement>(el.querySelectorAll(sel)).filter((n) => hydrated(n) && !n.closest(SKIP) && n.getBoundingClientRect().top > fold);
 
     const titles = pick(TITLES);
     const blocks = pick(BLOCKS).filter((n) => !titles.includes(n));

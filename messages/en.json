@@ -108,15 +108,6 @@
     "all": "All projects",
     "title": "Things I’ve built"
   },
-  "carousel": {
-    "region": "Project showcase",
-    "slide": "{n} of {total}: {name}",
-    "play": "Play slideshow",
-    "pause": "Pause slideshow",
-    "prev": "Previous project",
-    "next": "Next project",
-    "goTo": "Go to slide {n}"
-  },
   "caseStudy": {
     "backHome": "Back to home",
     "allWork": "All projects",

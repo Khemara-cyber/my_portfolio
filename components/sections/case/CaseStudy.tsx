@@ -23,9 +23,13 @@ function Copy({ text, className }: { text: string; className?: string }) {
 /** One editorial row: numbered label on the left, content on the right. */
 function Chapter({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={`ch-${n}`} className="grid-12 gap-y-6 border-t border-line py-12 md:py-16">
-      <h2 id={`ch-${n}`} className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
-        {pad(n)} — {title}
+    <section aria-labelledby={`ch-${n}`} className="grid-12 gap-y-6 py-12 md:py-16">
+      <h2 id={`ch-${n}`} className="text-label col-span-4 flex items-center gap-3 self-start text-muted md:col-span-2 lg:col-span-3">
+        <span lang="en" className="text-accent-ink">
+          {pad(n)}
+        </span>
+        <span aria-hidden className="h-px w-6 bg-line-strong" />
+        {title}
       </h2>
       <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">{children}</div>
     </section>
@@ -45,8 +49,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
   const team =
     project.teamSize === null ? null : project.teamSize === 1 ? t("caseStudy.solo") : t("caseStudy.teamOf", { n: project.teamSize });
   // Screens without their own blueprint borrow the cover's layout.
-  const gallery = project.gallery.map((m) => ({ ...m, placeholder: m.placeholder ?? project.cover.placeholder }));
-  const media = [project.cover, ...gallery];
+  const gallery = project.gallery;
 
   // Placeholder facts, links and chapters are left out until they're written.
   const meta = [
@@ -64,6 +67,9 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
   const built = [real(project.overview), real(project.approach), real(project.solution)].filter((x): x is string => Boolean(x));
   // Only real screenshots: never an empty box.
   const shots = gallery.filter((m) => m.src);
+  // The lightbox only ever holds real images: the cover (if there is one) then the screenshots.
+  const coverShot = project.cover.src ? [project.cover] : [];
+  const media = [...coverShot, ...shots];
 
   const chapters: { title: string; body: React.ReactNode }[] = [
     ...(real(project.problem) ? [{ title: t("caseStudy.problem"), body: <Copy text={project.problem} /> }] : []),
@@ -77,9 +83,10 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
                   <Copy key={i} text={text} className={i > 0 ? "mt-6" : undefined} />
                 ))}
                 {project.features.length > 0 && (
-                  <ul className="mt-8 grid gap-x-8 md:grid-cols-2">
+                  <ul className="card mt-10 grid gap-x-8 md:grid-cols-2">
                     {project.features.map((f) => (
-                      <li key={f} className="text-body border-b border-line py-4">
+                      <li key={f} className="text-body flex gap-3 py-3">
+                        <span aria-hidden className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-accent-ink" />
                         {f}
                       </li>
                     ))}
@@ -101,8 +108,8 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
               <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
                 {shots.map((m, i) => (
                   <li key={m.alt} className={cn(shots.length % 2 === 1 && i === shots.length - 1 && "md:col-span-2")}>
-                    <LightboxTrigger index={gallery.indexOf(m) + 1} label={m.alt}>
-                      <div className="relative w-full overflow-hidden rounded-xs border border-line" style={{ aspectRatio: m.ratio }}>
+                    <LightboxTrigger index={coverShot.length + shots.indexOf(m)} label={m.alt}>
+                      <div className="relative w-full overflow-hidden rounded-(--radius-card) border border-line" style={{ aspectRatio: m.ratio }}>
                         <ProjectMedia media={m} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 36vw, 92vw" />
                       </div>
                     </LightboxTrigger>
@@ -125,7 +132,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         <header className="shell pt-[calc(var(--nav-h)+clamp(48px,8vh,96px))]">
           <BackLink slug={project.slug} />
 
-          <p className="text-label mt-12 text-muted md:mt-12">
+          <p className="text-label mt-12 text-accent-ink">
             {t("caseStudy.counter", { n: pad(number), total: pad(projects.length) })}
           </p>
           <h1 lang="en" className="text-section mt-6 [overflow-wrap:normal]">
@@ -135,7 +142,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
           </h1>
 
           <div className="grid-12 mt-12 gap-y-8 md:mt-16">
-            <p className="text-h3 col-span-4 max-w-[36ch] md:col-span-5 lg:col-span-6">{project.summary}</p>
+            <p className="text-lead col-span-4 max-w-[48ch] text-fg/85 md:col-span-5 lg:col-span-7">{project.summary}</p>
             <ul className="col-span-4 flex flex-col gap-1 md:col-span-3 md:items-end lg:col-span-4 lg:col-start-9">
               {links.map((l) => (
                 <li key={l.label}>
@@ -154,7 +161,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
             </ul>
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 gap-x-6 border-t border-line md:mt-16 md:grid-cols-4">
+          <dl className="card mt-12 grid grid-cols-2 gap-x-6 px-6 py-0 md:mt-16 md:grid-cols-4">
             {meta.map((m) => (
               <div key={m.term} className="py-6">
                 <dt className="text-label text-muted">{m.term}</dt>
@@ -206,14 +213,14 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         </div>
 
         {/* Next project */}
-        <nav aria-label={t("caseStudy.nextProject")} className="border-t border-line">
+        <nav aria-label={t("caseStudy.nextProject")} className="shell pb-(--section-y)">
           <MorphFrom slug={next.slug}>
             <Link
               href={`/work/${next.slug}`}
-              className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-24"
+              className="group/next card card-hover grid-12 items-center gap-y-8 p-6 md:p-10"
             >
               <div className="col-span-4 md:col-span-5 lg:col-span-7">
-                <p className="text-label text-muted">{t("caseStudy.nextProject")}</p>
+                <p className="text-label text-accent-ink">{t("caseStudy.nextProject")}</p>
                 <p lang="en" className="text-section mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
                   <Morph slug={next.slug} part="title">
                     <span className="inline-block">{next.name}</span>
@@ -224,7 +231,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
               <div className="col-span-4 md:col-span-3 lg:col-span-5">
                 <Morph slug={next.slug} part="frame">
                   <div className="aspect-[16/10] w-full">
-                    <BrowserFrame url={frameUrl(next)} tag={next.cover.src ? undefined : <LiveTag />} className="transition-[border-color] duration-150 group-hover/next:border-muted">
+                    <BrowserFrame url={frameUrl(next)} tag={next.cover.src ? undefined : <LiveTag />} className="transition-[border-color] duration-200 group-hover/next:border-line-strong">
                       <ProjectPreview slug={next.slug} media={next.cover} sizes="(min-width: 1024px) 40vw, 92vw" />
                     </BrowserFrame>
                   </div>

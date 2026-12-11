@@ -7,7 +7,7 @@ import { useScrollScene } from "@/components/motion/useScrollScene";
  * Apple-style zoom-in. The wrapper finds:
  *   [data-zoom-stage]  the pinned viewport (100svh)
  *   [data-zoom-frame]  the mockup: scale 0.7 → 1, radius 24px → 0
- * ≥768px: pinned from "top top" for one screen ("+=100%"), scrub 1:1.
+ * ≥768px: pinned from "top top" for one screen ("+=100%"), scrub 0.3.
  * Phones: no pin; the mockup is a normal 16:10 frame.
  * Reduced motion: the end state, still.
  */
@@ -23,7 +23,7 @@ export function ZoomInScene({ children, className, labelledBy, id }: { children:
     mm.add("(min-width: 768px)", () => {
       gsap.fromTo(
         q("[data-zoom-frame]"),
-        { scale: 0.7, clipPath: "inset(0% round 24px)" },
+        { scale: 0.72, clipPath: "inset(0% round 24px)" },
         {
           scale: 1,
           clipPath: "inset(0% round 0px)",
@@ -33,7 +33,7 @@ export function ZoomInScene({ children, className, labelledBy, id }: { children:
             start: "top top",
             end: "+=100%",
             pin: true,
-            scrub: true,
+            scrub: 0.3,
             anticipatePin: 1,
           },
         },

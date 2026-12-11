@@ -4,15 +4,16 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CurrentYear } from "@/components/ui/CurrentYear";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { SocialIcons } from "@/components/ui/SocialIcons";
+import { Logo } from "@/components/layout/Logo";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { activeSocials, cvLink, cvReady, publicEmail, site } from "@/data/site";
+import { activeSocials, cvLink, cvReady, displayName, publicEmail, site } from "@/data/site";
 
 /** Column label: Geist Mono, 12px, uppercase, muted */
 const labelCls = "text-label text-muted";
-/** Footer link: 15px, full text colour, accent on hover/focus (150ms), 44px tall */
+/** Footer link: 15px, muted, full text on hover/focus (200ms), 44px tall */
 const linkCls =
-  "inline-flex min-h-11 items-center gap-2 text-ui text-fg transition-colors duration-150 hover:text-accent-ink focus-visible:text-accent-ink";
+  "inline-flex min-h-11 items-center gap-2 text-ui text-muted transition-colors duration-200 hover:text-fg focus-visible:text-fg";
 
 const PAGES = [{ key: "home", href: "/" } as const, ...site.nav];
 
@@ -25,14 +26,16 @@ const PAGES = [{ key: "home", href: "/" } as const, ...site.nav];
  */
 export function Footer() {
   const t = useTranslations();
-  const cv = cvLink(useLocale() as Locale);
+  const locale = useLocale() as Locale;
+  const cv = cvLink(locale);
   return (
     <footer className="border-t border-line bg-surface">
       <div className="shell pt-16 pb-8">
         {/* Four columns */}
         <div className="grid-12 gap-y-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
-            <p className="font-display text-2xl leading-tight tracking-[-0.01em]">{site.name.full}</p>
+            <Logo />
+            <p lang={locale} className="font-display mt-4 text-xl font-bold tracking-[-0.02em] [&:lang(km)]:tracking-normal">{displayName(locale).full}</p>
             <p className="mt-3 max-w-[32ch] text-ui text-muted">
               {t("footer.tagline")}
             </p>
@@ -83,7 +86,7 @@ export function Footer() {
           {activeSocials.length > 0 && (
             <div className="col-span-2 md:col-span-4 lg:col-span-2 lg:col-start-11">
               <p className={labelCls}>{t("footer.follow")}</p>
-              <SocialIcons className="mt-2" />
+              <SocialIcons round className="mt-4" />
             </div>
           )}
         </div>

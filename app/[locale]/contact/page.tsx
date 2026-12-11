@@ -38,7 +38,7 @@ export default async function ContactPage() {
     <div className="shell page-top pb-(--section-y)">
       <div className="grid-12 gap-y-16">
         <section aria-labelledby="contact-title" className={showForm ? "col-span-4 md:col-span-8 lg:col-span-5" : "col-span-4 md:col-span-6"}>
-          <SectionLabel index="05">{t("contactCta.label")}</SectionLabel>
+          <SectionLabel>{t("contactCta.label")}</SectionLabel>
           <h1 id="contact-title" className="text-section mt-6">
             {t("contact.title")}
           </h1>
@@ -47,7 +47,7 @@ export default async function ContactPage() {
           </p>
 
           <div>
-          <dl className="mt-12 flex flex-col divide-y divide-line border-y border-line">
+          <dl className="card mt-12 flex flex-col divide-y divide-line px-6 py-2">
             {publicEmail && (
               <div className="py-4">
                 <dt className="text-label text-muted">{t("contact.email")}</dt>
