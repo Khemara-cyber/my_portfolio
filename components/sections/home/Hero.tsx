@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowDown, Download } from "lucide-react";
 import { SectionRail } from "@/components/layout/SectionRail";
+import { PortraitHover } from "@/components/motion/PortraitHover";
 import { HeroParallax } from "@/components/motion/HeroParallax";
 import { ButtonLink } from "@/components/ui/Button";
 import { SocialIcons } from "@/components/ui/SocialIcons";
@@ -60,13 +61,15 @@ export function Hero() {
       <SectionRail />
       {/* Glow behind the photo (the only gradient on the page) */}
       <div aria-hidden className="glow absolute top-[22%] left-1/2 aspect-square w-[min(820px,130vw)] -translate-x-1/2 xl:top-[20%]" />
+      {/* Light that follows the cursor over the portrait (PortraitHover) */}
+      <div aria-hidden className="hero-spot pointer-events-none absolute inset-0" />
 
       <div className="shell relative flex flex-col items-center pt-[calc(var(--nav-h)+24px)] pb-16 xl:h-svh xl:max-h-[1000px] xl:min-h-[680px] xl:pb-10">
         <h1
           id="hero-title"
           lang={locale}
           aria-label={name}
-          style={{ fontSize: "var(--name)", lineHeight: locale === "km" ? 1.3 : 0.88 }}
+          style={{ fontSize: "var(--name)", lineHeight: locale === "km" ? 1.3 : 0.88, translate: "var(--name-x, 0px) var(--name-y, 0px)" }}
           className="text-hero relative z-0 text-center"
         >
           <span aria-hidden className="intro-mask">
@@ -88,15 +91,17 @@ export function Hero() {
             data-parallax
             className="hero-photo relative aspect-square w-full will-change-transform [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,black_78%,transparent),linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] xl:h-(--ph) xl:w-auto"
           >
-            <Image
-              src={portrait.src}
-              alt={portrait.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1280px) 620px, 400px"
-              className="hero-photo-img object-contain object-bottom"
-            />
+            <PortraitHover>
+              <Image
+                src={portrait.src}
+                alt={portrait.alt}
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1280px) 620px, 400px"
+                className="hero-photo-img object-contain object-bottom"
+              />
+            </PortraitHover>
           </figure>
         </HeroParallax>
 

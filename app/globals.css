@@ -605,6 +605,16 @@ html.lenis body {
   animation: intro-fade 400ms ease-out both;
   animation-delay: var(--d, 0ms);
 }
+/* Hover light behind the portrait: positioned and faded by PortraitHover */
+.hero-spot {
+  opacity: var(--spot-o, 0);
+  background: radial-gradient(
+    560px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in oklab, var(--accent-text) 24%, transparent),
+    color-mix(in oklab, var(--accent) 12%, transparent) 35%,
+    transparent 70%
+  );
+}
 .hero-photo {
   animation: photo-open 700ms var(--ease-out) both;
 }
