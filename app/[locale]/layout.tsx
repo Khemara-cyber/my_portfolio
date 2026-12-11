@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif, Kantumruy_Pro } from "next/font/google";
+import { Geist_Mono, Inter, Kantumruy_Pro, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -16,16 +16,12 @@ import { alternates } from "@/lib/seo";
 import { THEME_COLORS, themeScript } from "@/lib/theme";
 import "../globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Preloaded on purpose: loading it late made every label swap fonts after
-// first paint, a measurable layout shift.
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+// Display, labels, nav and buttons (variable: one file for every weight)
+const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
+// Body
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// Code-like text inside the live demos only, so it isn't preloaded
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
 // Khmer script only (unicode-range), so English pages never download it.
 const kantumruy = Kantumruy_Pro({ variable: "--font-kantumruy", subsets: ["khmer"], preload: false });
 
@@ -69,7 +65,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       lang={locale}
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${kantumruy.variable}`}
+      className={`${grotesk.variable} ${inter.variable} ${geistMono.variable} ${kantumruy.variable}`}
     >
       <head>
         <meta name="theme-color" content={THEME_COLORS.dark} suppressHydrationWarning />

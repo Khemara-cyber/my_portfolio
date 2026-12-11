@@ -1,51 +1,16 @@
 import { ImageResponse } from "next/og";
 
-/** Site colours for the icons (same as the dark theme tokens). */
-const BG = "#0e0e0c";
-const ACCENT = "#ff5b1f";
+/** The site mark: a "K" on the accent purple, same drawing as app/icon.svg. */
+export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#66318B"/><path d="M22 16v32M22 33l16-17M27 28l13 20" fill="none" stroke="#F1F1F1" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-/**
- * Loads just the glyphs "SC" of Instrument Serif (the display font) at build
- * time. If the font can't be fetched, the icon falls back to a plain serif.
- */
-async function serifGlyphs(): Promise<ArrayBuffer | null> {
-  try {
-    const css = await (await fetch("https://fonts.googleapis.com/css2?family=Instrument+Serif&text=SC")).text();
-    const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    if (!url) return null;
-    const res = await fetch(url);
-    return res.ok ? await res.arrayBuffer() : null;
-  } catch {
-    return null;
-  }
-}
-
-/** "SC" monogram on the dark ground, with a thin accent rule under it. */
-export async function monogram(px: number) {
-  const font = await serifGlyphs();
+/** The mark as a PNG (home-screen icon). Full-bleed square: iOS rounds it. */
+export function monogram(px: number) {
+  const src = `data:image/svg+xml;base64,${Buffer.from(MARK_SVG.replace('rx="16"', 'rx="0"')).toString("base64")}`;
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: BG,
-          color: "#ede8df",
-          fontFamily: font ? "Instrument Serif" : "serif",
-        }}
-      >
-        <div style={{ fontSize: px * 0.56, lineHeight: 1, letterSpacing: -px * 0.02 }}>SC</div>
-        <div style={{ width: px * 0.36, height: Math.max(1, Math.round(px * 0.035)), background: ACCENT, marginTop: px * 0.06 }} />
-      </div>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={src} width={px} height={px} alt="" />
     ),
-    {
-      width: px,
-      height: px,
-      fonts: font ? [{ name: "Instrument Serif", data: font, style: "normal", weight: 400 }] : undefined,
-    },
+    { width: px, height: px },
   );
 }

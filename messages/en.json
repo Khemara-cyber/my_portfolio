@@ -35,7 +35,8 @@
     "menu": "Menu",
     "close": "Close",
     "mobile": "Mobile",
-    "commands": "Commands"
+    "commands": "Commands",
+    "sections": "Sections on this page"
   },
   "footer": {
     "tagline": "Building useful software from Phnom Penh, Cambodia.",

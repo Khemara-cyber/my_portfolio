@@ -11,7 +11,7 @@ import { useScrollScene } from "@/components/motion/useScrollScene";
  * everything stays reachable by keyboard and screen readers.
  * Reduced motion: the end state, still.
  */
-export function ZoomOutScene({ children, className, labelledBy }: { children: ReactNode; className?: string; labelledBy: string }) {
+export function ZoomOutScene({ children, className, labelledBy, id }: { children: ReactNode; className?: string; labelledBy: string; id?: string }) {
   const ref = useRef<HTMLElement>(null);
 
   useScrollScene(ref, ({ gsap, reduced }) => {
@@ -33,7 +33,7 @@ export function ZoomOutScene({ children, className, labelledBy }: { children: Re
   });
 
   return (
-    <section ref={ref} aria-labelledby={labelledBy} className={className}>
+    <section ref={ref} id={id} aria-labelledby={labelledBy} className={className}>
       {children}
     </section>
   );

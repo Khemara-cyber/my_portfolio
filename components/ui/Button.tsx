@@ -4,15 +4,16 @@ import { cn, isExternal } from "@/lib/utils";
 
 type Variant = "primary" | "outline";
 
-/** 48px tall, 24px side padding, 2px radius. Hover only changes colours (150ms). */
-const base =
-  "relative inline-flex h-12 items-center justify-center gap-3 rounded-xs px-6 whitespace-nowrap text-label transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50";
+/** Pill, 48px tall. Hover only changes colours (200ms). */
+const base = "btn relative whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   /** Filled */
-  primary: "bg-accent text-on-accent hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg",
-  /** Secondary: 1px outline */
-  outline: "border border-muted/50 text-fg hover:border-fg hover:bg-surface focus-visible:border-fg focus-visible:bg-surface",
+  /** Accent pill, slightly lighter on hover */
+  primary:
+    "bg-accent text-on-accent hover:bg-[color-mix(in_oklab,var(--accent)_82%,white)] focus-visible:bg-[color-mix(in_oklab,var(--accent)_82%,white)]",
+  /** Secondary: 1px outline pill, transparent */
+  outline: "border border-line-strong text-fg hover:border-accent-ink hover:bg-surface focus-visible:bg-surface",
 };
 
 function Icon({ children }: { children?: ReactNode }) {

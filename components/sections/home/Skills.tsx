@@ -69,7 +69,7 @@ export function Skills() {
   const t = useTranslations("skills");
   const capabilities = getCapabilities(useLocale() as Locale);
   return (
-    <section aria-labelledby="skills-title" className="section-y border-t border-line">
+    <section id="skills" aria-labelledby="skills-title" className="section-y border-t border-line">
       <div className="shell">
         <SectionLabel index="03">{t("label")}</SectionLabel>
         <h2 id="skills-title" className="text-section mt-6 max-w-[20ch]">

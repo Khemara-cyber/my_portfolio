@@ -27,7 +27,7 @@ function Art({ category }: { category: Category }) {
     <svg viewBox="0 0 40 30" fill="none" stroke="currentColor" strokeWidth="0.9" className="size-full text-muted" aria-hidden>
       {category === "Silk" && (
         <>
-          <path d="M8 22 C14 10 26 10 32 22" className="text-accent" stroke="currentColor" />
+          <path d="M8 22 C14 10 26 10 32 22" className="text-accent-ink" stroke="currentColor" />
           <path d="M8 18 C14 6 26 6 32 18" />
           <path d="M12 24 L28 24" />
         </>
@@ -35,13 +35,13 @@ function Art({ category }: { category: Category }) {
       {category === "Pottery" && (
         <>
           <path d="M16 6 H24 M17 6 C17 10 11 12 11 18 C11 23 15 25 20 25 C25 25 29 23 29 18 C29 12 23 10 23 6" />
-          <path d="M12 17 H28" className="text-accent" stroke="currentColor" />
+          <path d="M12 17 H28" className="text-accent-ink" stroke="currentColor" />
         </>
       )}
       {category === "Silver" && (
         <>
           <path d="M20 5 L30 15 L20 25 L10 15 Z" />
-          <path d="M20 10 L25 15 L20 20 L15 15 Z" className="text-accent" stroke="currentColor" />
+          <path d="M20 10 L25 15 L20 20 L15 15 Z" className="text-accent-ink" stroke="currentColor" />
         </>
       )}
     </svg>

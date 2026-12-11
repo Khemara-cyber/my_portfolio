@@ -17,7 +17,7 @@ export function ContactCta() {
   const t = useTranslations();
   const cv = cvLink(useLocale() as Locale);
   return (
-    <ZoomOutScene labelledBy="contact-cta-title" className="relative overflow-hidden border-t border-line">
+    <ZoomOutScene id="contact" labelledBy="contact-cta-title" className="relative overflow-hidden border-t border-line">
       <div className="shell section-y flex flex-col items-center text-center md:min-h-svh md:justify-center">
         <div data-zo-rest>
           <SectionLabel index="05">{t("contactCta.label")}</SectionLabel>

@@ -15,14 +15,14 @@ const ICONS: Record<SocialNetwork, IconType> = {
 
 /**
  * Monochrome brand icons for the social links that are set in data/site.ts
- * (unset ones are left out). Each sits in a 44×44 tap area, muted at rest,
- * full text colour on hover or keyboard focus (150ms).
+ * (unset ones are left out). 44×44, muted at rest, full text colour on
+ * hover or keyboard focus. `round`: outlined circle buttons.
  */
-export function SocialIcons({ className, size = "md" }: { className?: string; size?: "sm" | "md" }) {
+export function SocialIcons({ className, size = "md", round = false }: { className?: string; size?: "sm" | "md"; round?: boolean }) {
   const t = useTranslations("common");
   if (activeSocials.length === 0) return null;
   return (
-    <ul className={cn("-ml-3 flex flex-wrap", className)}>
+    <ul className={cn("flex flex-wrap", round ? "gap-2" : "-ml-3", className)}>
       {activeSocials.map(({ label, href }) => {
         const Icon = ICONS[label];
         return (
@@ -32,9 +32,13 @@ export function SocialIcons({ className, size = "md" }: { className?: string; si
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${label} ${t("newTab")}`}
-              className="flex size-11 items-center justify-center rounded-xs text-muted transition-colors duration-150 hover:text-fg focus-visible:text-fg"
+              className={cn(
+                round
+                  ? "icon-btn"
+                  : "flex size-11 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:text-fg focus-visible:text-fg",
+              )}
             >
-              <Icon aria-hidden className={size === "sm" ? "size-4" : "size-5"} />
+              <Icon aria-hidden className={size === "sm" || round ? "size-4" : "size-5"} />
             </a>
           </li>
         );

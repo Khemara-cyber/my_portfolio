@@ -11,7 +11,7 @@ import { useScrollScene } from "@/components/motion/useScrollScene";
  * Phones: no pin; the mockup is a normal 16:10 frame.
  * Reduced motion: the end state, still.
  */
-export function ZoomInScene({ children, className, labelledBy }: { children: ReactNode; className?: string; labelledBy: string }) {
+export function ZoomInScene({ children, className, labelledBy, id }: { children: ReactNode; className?: string; labelledBy: string; id?: string }) {
   const ref = useRef<HTMLElement>(null);
 
   useScrollScene(ref, ({ gsap, reduced }) => {
@@ -44,7 +44,7 @@ export function ZoomInScene({ children, className, labelledBy }: { children: Rea
   });
 
   return (
-    <section ref={ref} aria-labelledby={labelledBy} className={className}>
+    <section ref={ref} id={id} aria-labelledby={labelledBy} className={className}>
       {children}
     </section>
   );

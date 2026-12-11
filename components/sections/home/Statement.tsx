@@ -10,7 +10,7 @@ export function Statement() {
   const t = useTranslations("statement");
   const statement = getSite(useLocale() as Locale).statement;
   return (
-    <section aria-label={t("label")} className="shell section-y">
+    <section id="approach" aria-label={t("label")} className="shell section-y">
       <ScrollHighlight words={emphasisWords(statement)} className="text-statement max-w-[34ch]" />
       <ArrowLink href="/about" className="mt-8">
         {t("more")}

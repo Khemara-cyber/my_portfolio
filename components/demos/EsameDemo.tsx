@@ -149,7 +149,7 @@ export function EsameDemo() {
                   transition={SPRING}
                   className="absolute top-[1.2em] right-[1.4em] flex items-center gap-[0.5em] rounded-full border border-line bg-bg px-[0.8em] py-[0.35em] text-[0.8em]"
                 >
-                  <svg viewBox="0 0 16 16" className="size-[1.1em] text-accent" fill="none" aria-hidden>
+                  <svg viewBox="0 0 16 16" className="size-[1.1em] text-accent-ink" fill="none" aria-hidden>
                     <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.25" />
                     <motion.path
                       d="M4.8 8.3l2.1 2.1 4.3-4.6"

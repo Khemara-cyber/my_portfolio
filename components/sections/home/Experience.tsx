@@ -10,7 +10,7 @@ import { filled } from "@/lib/content";
 export function Experience({ id = "education-title" }: { id?: string }) {
   const t = useTranslations("education");
   return (
-    <section aria-labelledby={id} className="shell section-y border-t border-line">
+    <section id="education" aria-labelledby={id} className="shell section-y border-t border-line">
       <SectionLabel index="04">{t("label")}</SectionLabel>
       <h2 id={id} className="text-section mt-6">
         {t("title")}

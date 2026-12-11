@@ -18,7 +18,7 @@ export function FeaturedProject() {
   const t = useTranslations();
   const project = getFeaturedProject(useLocale() as Locale);
   return (
-    <ZoomInScene labelledBy="featured-title" className="relative">
+    <ZoomInScene id="featured" labelledBy="featured-title" className="relative">
       <div className="shell section-y pb-12 md:pb-16">
         <SectionLabel index="01">{t("featured.label")}</SectionLabel>
         <p className="text-subsection mt-6 text-muted">{t("featured.title")}</p>

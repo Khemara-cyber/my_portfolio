@@ -1,37 +1,48 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens — "Engineered Editorial"
-   Brief names (--bg, --text…) are the source of truth; Tailwind
-   colour utilities are mapped onto them in @theme inline below.
+   Design tokens: dark purple, 60-30-10
+   60% --bg (page) · 30% --surface family (containers) · 10% --accent
+   (attention). Neutrals for text. Components use the Tailwind names
+   mapped in @theme inline below, never raw hex.
    ────────────────────────────────────────────────────────────── */
 
 :root,
 [data-theme="dark"] {
-  --bg: #0e0e0c;
-  --surface: #171714;
-  --line: #2a2a26;
-  --text: #ede8df;
-  --muted: #8c877d;
-  --accent: #ff5b1f;
-  /* Accent used for text/links. Same as --accent on dark (≈6.2:1). */
-  --accent-ink: #ff5b1f;
-  /* Text placed ON an accent fill — dark in both themes (≈6.2:1). */
-  --on-accent: #0e0e0c;
+  /* 60: dominant */
+  --bg: #0a020d;
+  /* 30: secondary */
+  --surface: #1c1026;
+  --surface-deep: #361856; /* featured panel + contact glow area only */
+  --line: #2a1a3a;
+  --line-strong: #6e5f80;
+  /* 10: accent */
+  --accent: #66318b; /* fills: buttons, chips, progress, glow */
+  --accent-text: #b48ce6; /* small purple text and lines (7.6:1) */
+  /* neutrals */
+  --text: #f1f1f1;
+  --muted: #a9a1b3;
+  --on-accent: #f1f1f1;
+  --danger: #ef4444;
+  --glow: color-mix(in oklab, var(--accent) 25%, transparent);
+  --hover-glow: 0 0 0 1px color-mix(in oklab, var(--accent-text) 40%, transparent), 0 12px 40px -12px color-mix(in oklab, var(--accent) 45%, transparent);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f2eee6;
-  --surface: #e8e3d9;
-  --line: #d6d0c4;
-  --text: #121210;
-  /* Darkened from the brief's #6B675F, which was 4.4:1 on --surface. */
-  --muted: #65615a;
-  --accent: #ff5b1f;
-  /* #FF5B1F is only 2.7:1 on light bg — text uses this darker ink (≈5.2:1). */
-  --accent-ink: #b0380a;
-  --on-accent: #0e0e0c;
+  --bg: #f7f5fa;
+  --surface: #ffffff;
+  --surface-deep: #efe6f7;
+  --line: #e4dcee;
+  --line-strong: #8b7f99;
+  --accent: #66318b;
+  --accent-text: #66318b;
+  --text: #120a18;
+  --muted: #5e5468;
+  --on-accent: #f1f1f1;
+  --danger: #dc2626;
+  --glow: color-mix(in oklab, var(--accent) 15%, transparent);
+  --hover-glow: 0 0 0 1px color-mix(in oklab, var(--accent-text) 40%, transparent), 0 12px 32px -14px color-mix(in oklab, var(--accent) 35%, transparent);
   color-scheme: light;
 }
 
@@ -45,7 +56,7 @@
   /* skip link, toasts */
   --z-overlay: 100;
 
-  --nav-h: 72px;
+  --nav-h: 76px;
 
   /* Page side padding: 24px phones, 32px tablets, 48px desktop */
   --page-x: 24px;
@@ -54,7 +65,7 @@
 
   /* Durations */
   --dur-micro: 150ms;
-  --dur-ui: 400ms;
+  --dur-ui: 200ms;
 }
 
 @media (min-width: 768px) {
@@ -76,14 +87,19 @@
   --color-line: var(--line);
   --color-fg: var(--text);
   --color-muted: var(--muted);
+  --color-surface-deep: var(--surface-deep);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  /* "accent-ink" = the light accent tint for text, lines, dots and focus */
+  --color-accent-ink: var(--accent-text);
   --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
 
   /* Kantumruy Pro only covers Khmer (unicode-range), so it fills in Khmer
-     glyphs in every stack while Latin text keeps the original fonts. */
-  --font-display: var(--font-instrument-serif), var(--font-kantumruy, "Kantumruy Pro"), "Times New Roman", serif;
-  --font-sans: var(--font-geist-sans), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
+     glyphs in every stack while Latin text keeps its own font. */
+  --font-display: var(--font-grotesk), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
+  /* Code-like text inside the live demos only */
   --font-mono: var(--font-geist-mono), var(--font-kantumruy, "Kantumruy Pro"), ui-monospace, "SFMono-Regular", monospace;
 }
 
@@ -91,68 +107,74 @@
   /* One easing set. Replaces Tailwind's defaults on purpose. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --radius-xs: 2px;
+  --radius-xs: 6px;
+  --radius-card: 16px;
 }
 
 /* ──────────────────────────────────────────────────────────────
    Typography scale
    ────────────────────────────────────────────────────────────── */
 
-/* Hero name */
+/* Hero name: Space Grotesk 700, uppercase */
 @utility text-hero {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3rem, 8vw, 7rem);
-  line-height: 0.95;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  line-height: 0.88;
   letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
 /* Section titles */
 @utility text-section {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 /* Sub-headings inside a section (form title, story headings) */
 @utility text-subsection {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
 }
 
 /* The statement paragraph on the home page */
 @utility text-statement {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 /* Card titles: 20px medium */
 @utility text-h3 {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 /* Hero sentence, contact details: 20px */
 @utility text-lead {
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-size: 1.125rem;
+  line-height: 1.6;
+
+  @media (min-width: 768px) {
+    font-size: 1.25rem;
+  }
 }
 
 /* Body: 16px phones, 17px from 768px */
 @utility text-body {
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.65;
 
   @media (min-width: 768px) {
     font-size: 1.0625rem;
@@ -169,47 +191,115 @@
   line-height: 1.5;
 }
 
-/* Small mono label: 12px, uppercase, 0.1em tracking */
+/* Label / nav / button text: Space Grotesk 500, 12px, uppercase, 0.14em */
 @utility text-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
-/* Tiny mono text inside frames and key hints (11px) */
+/* Tiny text inside frames and key hints (11px) */
 @utility text-micro {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: 0.6875rem;
   line-height: 1.4;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 /* ──────────────────────────────────────────────────────────────
    Components
    ────────────────────────────────────────────────────────────── */
 
-/* Card: surface, 1px line, 2px radius, 24px padding, no shadow */
+/* Card: surface, 1px border, 16px radius. Hover (card-hover): purple edge, soft glow, 2px lift */
 @utility card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--radius-card);
   padding: 24px;
 }
 
-/* Tag / chip: 12px mono, 1px line, 4px 10px, 2px radius */
+@utility card-hover {
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+
+  &:hover,
+  &:has(a:focus-visible) {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--accent-text) 40%, transparent);
+    box-shadow: var(--hover-glow);
+  }
+}
+
+/* Pill buttons: primary (accent fill) and secondary (outline) */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding-inline: 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+/* Round 44px icon button (socials, theme, ⌘K) */
+@utility icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition:
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--text);
+    border-color: color-mix(in oklab, var(--accent-text) 50%, transparent);
+    background: var(--surface);
+  }
+}
+
+/* Soft radial accent glow (the only gradient). Put on an aria-hidden box. */
+@utility glow {
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--glow), var(--glow) 35%, transparent);
+  filter: blur(48px);
+}
+
+/* Tag / chip: 12px, pill, 1px border */
 @utility chip {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-mono);
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.4;
   border: 1px solid var(--line);
-  border-radius: 2px;
-  padding: 4px 10px;
+  border-radius: 999px;
+  padding: 5px 12px;
   color: var(--muted);
+  background: color-mix(in oklab, var(--surface) 60%, transparent);
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -267,7 +357,7 @@
 
   &:hover,
   &:focus-visible {
-    color: var(--accent-ink);
+    color: var(--accent-text);
     text-decoration-color: currentColor;
   }
 }
@@ -298,11 +388,11 @@
 
   /* Current page: accent text and a 2px accent underline (no box) */
   &[aria-current="page"] {
-    color: var(--accent-ink);
+    color: var(--accent-text);
   }
   &[aria-current="page"]::after {
-    background: var(--accent);
-    height: 2px;
+    background: var(--accent-text);
+    height: 1px;
   }
 }
 
@@ -336,7 +426,7 @@
   h2,
   h3,
   h4 {
-    font-weight: 400;
+    font-weight: 700;
     text-wrap: balance;
   }
 
@@ -350,9 +440,9 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-ink);
+    outline: 2px solid var(--accent-text);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   /* Main gets focus from the skip link / back-to-top; no ring needed */
@@ -644,10 +734,14 @@ body:lang(km),
   line-height: 1.4;
 }
 .text-hero:lang(km) {
-  font-size: calc(clamp(3rem, 8vw, 7rem) * 0.85);
+  font-size: calc(clamp(3.5rem, 10vw, 9rem) * 0.7);
 }
 .text-section:lang(km) {
-  font-size: calc(clamp(2rem, 4vw, 3rem) * 0.85);
+  font-size: calc(clamp(2rem, 4vw, 3.25rem) * 0.85);
+}
+:is(.text-label, .text-micro, .btn, .text-hero):lang(km) {
+  letter-spacing: 0;
+  text-transform: none;
 }
 .text-label:lang(km) {
   font-family: var(--font-sans);
