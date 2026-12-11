@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { KhmerSpine } from "@/components/motion/KhmerSpine";
 import { Capabilities } from "@/components/sections/home/Capabilities";
 import { ContactCta } from "@/components/sections/home/ContactCta";
 import { Experience } from "@/components/sections/home/Experience";
@@ -24,13 +23,11 @@ export default function Home() {
     <>
       <JsonLd data={personJsonLd()} />
       <Hero />
-      <KhmerSpine>
         <Statement />
         <LiveWork />
         <Capabilities />
         <Experience />
         <ContactCta />
-      </KhmerSpine>
     </>
   );
 }

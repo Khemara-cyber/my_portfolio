@@ -11,7 +11,7 @@ import { filled } from "@/lib/content";
 export function ContactCta() {
   const status = [filled(site.availability.openTo), filled(site.availability.remote)].filter(Boolean);
   return (
-    <section aria-labelledby="contact-cta-title" data-spine-section className="shell section-y">
+    <section aria-labelledby="contact-cta-title" className="shell section-y">
       <p className="text-label text-muted">Contact</p>
 
       <h2 id="contact-cta-title" className="text-section mt-6 text-[clamp(3rem,9vw,7.5rem)]">

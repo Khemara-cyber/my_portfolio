@@ -16,8 +16,6 @@ const nextConfig: NextConfig = {
   env: {
     CV_FILE_READY: String(cvFileReady),
     BUILD_YEAR: String(new Date().getFullYear()),
-    // Footer status line: "Last updated Dec 2026"
-    BUILD_MONTH: new Date().toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "Asia/Phnom_Penh" }),
   },
   cacheComponents: true,
   partialPrefetching: true,

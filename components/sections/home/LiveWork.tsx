@@ -15,7 +15,7 @@ import { cn, pad } from "@/lib/utils";
  */
 export function LiveWork() {
   return (
-    <section id="work" aria-labelledby="work-title" data-spine-section className="shell section-y scroll-mt-(--nav-h)">
+    <section id="work" aria-labelledby="work-title" className="shell section-y scroll-mt-(--nav-h)">
       <div className="grid-12 gap-y-6">
         <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">Live work</p>
         <div className="col-span-4 md:col-span-8 lg:col-span-10">

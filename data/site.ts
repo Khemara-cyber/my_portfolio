@@ -22,6 +22,8 @@ export type SiteConfig = {
   role: string;
   /** *asterisks* mark the emphasised words */
   tagline: string;
+  /** One sentence under the name in the hero */
+  heroSentence: string;
   /** Scroll-highlight paragraph on the home page. *asterisks* = accent words */
   statement: string;
   /** Short stack line for the hero spec row */
@@ -31,9 +33,6 @@ export type SiteConfig = {
     city: string;
     countryCode: string;
     country: string;
-    coordinates: string;
-    timeZone: string;
-    timeZoneLabel: string;
   };
   email: string;
   /** Shown on the contact page only. `href` is the tel: form, no spaces. */
@@ -60,6 +59,7 @@ export const site: SiteConfig = {
   },
   role: "Full-stack Engineer",
   tagline: "Full-stack engineer building products people *actually* use.",
+  heroSentence: "I build complete web products, from the database to the interface.",
   // [TODO: confirm statement] — drafted only from facts you gave me; reword freely.
   statement:
     "I’m Khemara, a Software Engineering student at KIT who builds *the whole product* — the interface people touch, the APIs behind it and the database underneath. On team projects I take the *unglamorous backend work* and keep the Git history clean, so the rest of the team can *ship*.",
@@ -70,9 +70,6 @@ export const site: SiteConfig = {
     city: "Phnom Penh",
     countryCode: "KH",
     country: "Cambodia",
-    coordinates: "11.5564° N, 104.9282° E",
-    timeZone: "Asia/Phnom_Penh",
-    timeZoneLabel: "ICT",
   },
   email: "chankhemarasrun@gmail.com",
   phone: { display: "+855 90 333 775", href: "tel:+85590333775" },

@@ -1,8 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { CurrentYear } from "@/components/ui/CurrentYear";
-import { KhmerKnot } from "@/components/ui/KhmerOrnament";
-import { LocalTime } from "@/components/ui/LocalTime";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import Link from "next/link";
 import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/site";
@@ -89,29 +87,9 @@ export function Footer() {
           )}
         </div>
 
-        {/* Bottom bar: copyright · the Khmer line · an IDE-style status line */}
-        <div className="mt-12 grid items-center gap-4 border-t border-line pt-6 text-meta text-muted md:mt-16 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-meta text-muted md:mt-16">
           <p>
-            &copy; <CurrentYear /> {site.name.full}
-          </p>
-          <KhmerKnot width={120} className="hidden text-accent lg:block lg:justify-self-center" />
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-micro tracking-[0.02em] lg:justify-self-end">
-            <span className="tabular-nums">
-              {site.location.city} <LocalTime withZone={false} />
-            </span>
-            <span aria-hidden>·</span>
-            <span className="inline-flex items-center gap-2">
-              <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-              Open to work
-            </span>
-            <span aria-hidden>·</span>
-            <span>Built with Next.js</span>
-            {process.env.BUILD_MONTH && (
-              <>
-                <span aria-hidden>·</span>
-                <span>Last updated {process.env.BUILD_MONTH}</span>
-              </>
-            )}
+            &copy; <CurrentYear /> {site.name.full}. All rights reserved.
           </p>
         </div>
       </div>

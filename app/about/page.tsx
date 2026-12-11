@@ -56,7 +56,7 @@ export default function AboutPage() {
               </div>
             )}
             <p className="text-label mt-3 text-muted">
-              {site.location.city} · {site.location.coordinates}
+              {site.location.city}, {site.location.country}
             </p>
           </div>
 

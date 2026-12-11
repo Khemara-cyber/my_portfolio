@@ -1,148 +1,72 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
-import { HeroName, HeroTighten, HeroWindowScale } from "@/components/sections/home/HeroMotion";
-import { ARCH_PATH, archPolygon, knotPath } from "@/components/ui/KhmerOrnament";
-import { LocalTime } from "@/components/ui/LocalTime";
+import { ArrowDown, Download } from "lucide-react";
+import { ButtonLink } from "@/components/ui/Button";
 import { portrait } from "@/data/about";
-import { site } from "@/data/site";
-import { emphasisWords } from "@/lib/text";
+import { cvLinkProps, cvReady, site } from "@/data/site";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-/** Apex finial: a short stem rising from the arch into one knot. */
-// Drawn upward: a negative scale turns the knot so it is entered from below.
-const FINIAL = `M20 64 V46 ${knotPath(20, 34, -0.75)} V12`;
-
 /**
- * Home hero. The photo is seen through a Khmer arch — the lotus-bud outline
- * of a prasat doorway — with the Khmer line as its frame and a knot as
- * its finial. Pure CSS on load (see "Hero reveal" in globals.css):
- *   0–600ms     the window opens from its centre outward (clip-path)
- *   300–880ms   the name rises line by line (60ms apart), then the rest
- *   200–900ms   the frame settles in, the finial knot draws itself
- * Then HeroMotion links the name and window to the scroll.
- * Fits the first screen at 1280×720 and up.
+ * Home hero: text 7/12, photo 5/12 on desktop; photo first on phones.
+ * The intro is pure CSS ("Hero intro" in globals.css), done by 1.2s:
+ *   0–700ms     photo opens from the bottom (clip-path) and settles (scale)
+ *   150–830ms   the name rises line by line (80ms apart)
+ *   450–970ms   label, sentence and buttons fade up (60ms apart)
+ * Fits the first screen at 1280×720 and 1440×900.
  */
 export function Hero() {
-  const [family, given] = site.name.full.split(" ");
-  const tagline = emphasisWords(site.tagline);
+  const [first, ...rest] = site.name.full.split(" ");
 
   return (
-    <section aria-labelledby="hero-title" className="relative flex flex-col lg:h-svh lg:max-h-[1000px] lg:min-h-[640px]">
-      <div className="shell flex flex-1 flex-col pt-[calc(var(--nav-h)+16px)] pb-12 lg:pb-12">
-        {/* Margin notes */}
-        <div className="text-label intro-fade flex flex-wrap items-start justify-between gap-x-6 gap-y-2 text-muted" style={d(480)}>
-          <p>
-            {site.location.city.toUpperCase()}, {site.location.countryCode}
-            <span className="hidden sm:inline"> · {site.location.coordinates}</span>
+    <section aria-labelledby="hero-title" className="shell pt-[calc(var(--nav-h)+32px)] pb-16 lg:pt-[calc(var(--nav-h)+48px)]">
+      <div className="grid-12 items-center gap-y-12">
+        <div className="col-span-4 md:col-span-8 lg:col-span-7">
+          <p className="text-label intro-up text-muted" style={d(450)}>
+            {site.role}
           </p>
-          <p className="flex gap-3">
-            <span>Local</span>
-            <LocalTime withZone={false} className="text-fg" />
-            <span>{site.location.timeZoneLabel}</span>
+          <h1 id="hero-title" aria-label={site.name.full} className="text-hero mt-6">
+            <span aria-hidden className="intro-mask">
+              <span className="intro-line block" style={d(150)}>
+                {first}
+              </span>
+            </span>
+            <span aria-hidden className="intro-mask">
+              <span className="intro-line block" style={d(230)}>
+                {rest.join(" ")}
+              </span>
+            </span>
+          </h1>
+          <p className="text-lead intro-up mt-8 max-w-[40ch] text-muted" style={d(510)}>
+            {site.heroSentence}
           </p>
+          <div className="intro-up mt-8 flex flex-wrap gap-4" style={d(570)}>
+            <ButtonLink href="#work" icon={<ArrowDown />}>
+              See my work
+            </ButtonLink>
+            {cvReady && (
+              <ButtonLink href={cvLinkProps.href} download={cvLinkProps.download} newTab variant="outline" icon={<Download />} srHint="(PDF)">
+                Résumé
+              </ButtonLink>
+            )}
+          </div>
         </div>
 
-        <div className="grid flex-1 items-center gap-x-12 gap-y-16 pt-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-4 xl:gap-x-24">
-          <HeroName>
-            <p className="intro-mask">
-              <span className="text-label intro-line block text-muted" style={d(240)}>
-                {site.role} — Built in Cambodia, shipped live
-              </span>
-            </p>
-            <h1
-              id="hero-title"
-              aria-label={site.name.full}
-              className="text-section mt-6 text-[clamp(3.25rem,13vw,5rem)] leading-[0.92] lg:text-[min(7.4vw,7.25rem)]"
-            >
-              <span aria-hidden className="intro-mask">
-                <span className="intro-line block" style={d(300)}>
-                  {family}
-                </span>
-              </span>
-              <HeroTighten>
-                <span aria-hidden className="intro-mask pl-[6%] lg:pl-[12%]">
-                  <span className="intro-line block" style={d(360)}>
-                    {given}
-                  </span>
-                </span>
-              </HeroTighten>
-            </h1>
-
-            <div className="mt-8 lg:mt-12 lg:pl-[12%]">
-              <p className="intro-mask">
-                <span className="intro-line block max-w-[28ch] text-[clamp(1.125rem,1.6vw,1.4rem)] leading-[1.3] tracking-[-0.01em]" style={d(420)}>
-                  {tagline.map((w, i) => (
-                    <span key={i}>
-                      {w.emphasis ? <em className="font-display text-[1.1em] text-accent-ink">{w.text}</em> : w.text}
-                      {i < tagline.length - 1 && !tagline[i + 1].joinPrev && " "}
-                    </span>
-                  ))}
-                </span>
-              </p>
-              <a href="#work" className="intro-fade group/live text-label mt-6 inline-flex min-h-11 items-center gap-2" style={d(480)}>
-                <span className="link-draw">See the work, live</span>
-                <ArrowDown
-                  aria-hidden
-                  strokeWidth={1.5}
-                  className="size-3.5 text-accent-ink transition-transform duration-150 ease-out group-hover/live:translate-y-0.5"
-                />
-              </a>
-            </div>
-          </HeroName>
-
-          {/* The window */}
-          <HeroWindowScale className="mx-auto w-full max-w-[300px] pt-12 sm:max-w-[340px] lg:mx-0 lg:w-auto lg:max-w-none lg:pt-12">
-            <figure className="relative aspect-[4/5] w-full lg:h-[min(calc(100svh-var(--nav-h)-150px),640px)] lg:w-auto">
-              <div
-                className="hero-window absolute inset-0 bg-surface"
-                style={{ clipPath: archPolygon(), "--win-from": archPolygon(0.04) } as CSSProperties}
-              >
-                <Image
-                  src={portrait.src}
-                  alt={portrait.alt}
-                  fill
-                  preload
-                  fetchPriority="high"
-                  sizes="(min-width: 1024px) 520px, 340px"
-                  className="object-cover object-top"
-                />
-              </div>
-
-              {/* The Khmer line as the frame, 10px outside the window */}
-              <svg
-                aria-hidden
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                fill="none"
-                className="hero-frame pointer-events-none absolute -inset-2.5 size-[calc(100%+20px)] overflow-visible text-accent"
-              >
-                <path d={ARCH_PATH} stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              </svg>
-
-              {/* Finial */}
-              <svg
-                aria-hidden
-                viewBox="0 0 40 64"
-                width={40}
-                height={64}
-                fill="none"
-                className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 -translate-y-full overflow-visible text-accent"
-              >
-                <path
-                  d={FINIAL}
-                  pathLength={1}
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  className="knot-draw"
-                  style={d(420)}
-                />
-              </svg>
-            </figure>
-          </HeroWindowScale>
+        <div className="order-first col-span-4 md:col-span-6 lg:order-none lg:col-span-5 lg:justify-self-end">
+          <figure
+            data-hero-photo
+            className="hero-photo relative aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-xs bg-surface lg:h-[min(550px,calc(100svh-var(--nav-h)-96px))] lg:w-auto"
+          >
+            <Image
+              src={portrait.src}
+              alt={portrait.alt}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 440px, (min-width: 768px) 60vw, 92vw"
+              className="hero-photo-img object-cover object-top"
+            />
+          </figure>
         </div>
       </div>
     </section>

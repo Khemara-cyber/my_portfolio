@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
-import { LocalTime } from "@/components/ui/LocalTime";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/site";
 import { filled } from "@/lib/content";
@@ -76,13 +75,12 @@ export default function ContactPage() {
                 </dd>
               </div>
             )}
-            <div className="py-4">
-              <dt className="text-label text-muted">Local time, {site.location.city}</dt>
-              <dd className="mt-2">
-                <LocalTime />
-                {replyTime && <span className="block text-ui text-muted">{replyTime}</span>}
-              </dd>
-            </div>
+            {replyTime && (
+              <div className="py-4">
+                <dt className="text-label text-muted">Replies</dt>
+                <dd className="mt-2 text-ui text-muted">{replyTime}</dd>
+              </div>
+            )}
           </dl>
           </div>
         </section>

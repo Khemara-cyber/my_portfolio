@@ -13,7 +13,7 @@ const KIND_LABEL: Record<TimelineEntry["kind"], string> = {
 /** Education & experience: date and kind, entry, description. */
 export function Experience() {
   return (
-    <section aria-labelledby="experience-title" data-spine-section className="shell section-y">
+    <section aria-labelledby="experience-title" className="shell section-y">
       <div className="grid-12 gap-y-6">
         <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">Experience</p>
         <h2 id="experience-title" className="text-section col-span-4 md:col-span-8 lg:col-span-9">

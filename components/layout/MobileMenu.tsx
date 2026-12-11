@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { useLenis } from "@/components/providers/SmoothScroll";
-import { LocalTime } from "@/components/ui/LocalTime";
 import Link from "next/link";
 import { activeSocials, cvLinkProps, cvReady, site } from "@/data/site";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
@@ -161,10 +160,6 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                   </a>
                 ))}
               </div>
-              <p className="text-label text-muted">
-                {site.location.city}, {site.location.countryCode} ·{" "}
-                <LocalTime withZone={false} />
-              </p>
               {cvReady && (
                 <a
                   {...cvLinkProps}

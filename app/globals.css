@@ -450,14 +450,21 @@ html.lenis body {
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Hero reveal (pure CSS, runs on first paint)
-   0–600ms window opens from its centre · 300ms+ lines rise 60ms apart ·
-   the Khmer line frame settles in and its finial knot draws itself.
-   Reduced motion: everything is shown at once, static.
+   Hero intro (pure CSS, plays once on load, done by 1.2s)
+   photo: clip-path inset(100% 0 0 0) → inset(0) + scale 1.08 → 1, 700ms
+   name: lines rise from a mask, 600ms, 80ms apart from 150ms
+   label, sentence, buttons: opacity + 12px rise, 400ms, 60ms apart from 450ms
+   Reduced motion: a plain 200ms fade.
    ────────────────────────────────────────────────────────────── */
 @keyframes intro-rise {
   from {
-    transform: translateY(110%);
+    transform: translateY(100%);
+  }
+}
+@keyframes intro-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 @keyframes intro-fade {
@@ -465,104 +472,57 @@ html.lenis body {
     opacity: 0;
   }
 }
-@keyframes win-open {
+@keyframes photo-open {
   from {
-    clip-path: var(--win-from);
+    clip-path: inset(100% 0 0 0);
   }
-}
-@keyframes frame-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-}
-@keyframes draw {
   to {
-    stroke-dashoffset: 0;
+    clip-path: inset(0);
+  }
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(1.08);
   }
 }
 
 /* Mask that clips rising lines; extra block padding keeps ascenders,
-   descenders and italic overhang from being cut. */
+   descenders and Khmer vowel marks from being cut. */
 .intro-mask {
   display: block;
   overflow: hidden;
-  padding-block: 0.06em 0.12em;
-  margin-block: -0.06em -0.12em;
+  padding-block: 0.06em 0.14em;
+  margin-block: -0.06em -0.14em;
   padding-inline-end: 0.08em;
 }
 .intro-line {
-  animation: intro-rise 400ms var(--ease-out) both;
+  animation: intro-rise 600ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.intro-up {
+  animation: intro-up 400ms var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
 .intro-fade {
   animation: intro-fade 400ms ease-out both;
   animation-delay: var(--d, 0ms);
 }
-.hero-window {
-  animation: win-open 600ms var(--ease-out) both;
+.hero-photo {
+  animation: photo-open 700ms var(--ease-out) both;
 }
-.hero-frame {
-  transform-origin: 50% 56%;
-  animation: frame-in 500ms var(--ease-out) 200ms both;
-}
-.knot-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 700ms var(--ease-in-out) forwards;
-  animation-delay: var(--d, 0ms);
+.hero-photo-img {
+  animation: photo-settle 700ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-line,
-  .intro-fade,
-  .hero-window,
-  .hero-frame {
+  .hero-photo,
+  .hero-photo-img {
     animation: none;
   }
-  .knot-draw {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Hero on scroll: tied straight to the scroll position (scrub), first 640px. */
-@keyframes hero-name-settle {
-  to {
-    transform: translateY(28px) scale(0.94);
-  }
-}
-@keyframes hero-name-tighten {
-  to {
-    transform: translateY(-0.07em);
-  }
-}
-@keyframes hero-window-settle {
-  to {
-    transform: translateY(64px) scale(0.8);
-  }
-}
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-scroll-name,
-    .hero-scroll-tight,
-    .hero-scroll-window {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 0 640px;
-    }
-    .hero-scroll-name {
-      transform-origin: 0% 100%;
-      animation-name: hero-name-settle;
-    }
-    .hero-scroll-tight {
-      animation-name: hero-name-tighten;
-    }
-    .hero-scroll-window {
-      transform-origin: 50% 0%;
-      animation-name: hero-window-settle;
-    }
+  .intro-up,
+  .intro-fade {
+    animation: intro-fade 200ms ease-out both;
   }
 }
 

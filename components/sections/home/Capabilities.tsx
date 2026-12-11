@@ -7,7 +7,7 @@ import { pad } from "@/lib/utils";
  */
 export function Capabilities() {
   return (
-    <section aria-labelledby="capabilities-title" data-spine-section className="shell section-y">
+    <section aria-labelledby="capabilities-title" className="shell section-y">
       <div className="grid-12 gap-y-6">
         <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">Capabilities</p>
         <h2 id="capabilities-title" className="text-section col-span-4 max-w-[18ch] md:col-span-8 lg:col-span-9">

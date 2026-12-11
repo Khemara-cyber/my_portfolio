@@ -11,7 +11,7 @@ export function Statement() {
   const words = emphasisWords(site.statement);
 
   return (
-    <section aria-labelledby="statement-label" data-spine-section className="shell section-y">
+    <section aria-labelledby="statement-label" className="shell section-y">
       <div className="grid-12 gap-y-8">
         <p id="statement-label" className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">
           About
