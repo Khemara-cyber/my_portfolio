@@ -72,7 +72,7 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
                 className="text-label inline-flex min-h-11 items-center gap-2 px-2"
                 autoFocus
               >
-                Close <X aria-hidden strokeWidth={1.25} className="size-4" />
+                Close <X aria-hidden strokeWidth={1.5} className="size-4" />
               </button>
             </div>
 
@@ -116,7 +116,7 @@ export function LightboxProvider({ items, children }: { items: Media[]; children
                     onClick={() => step(by)}
                     className="flex size-12 items-center justify-center rounded-xs border border-line transition-colors duration-200 hover:border-fg"
                   >
-                    <Icon aria-hidden strokeWidth={1.25} className="size-4" />
+                    <Icon aria-hidden strokeWidth={1.5} className="size-4" />
                   </button>
                 ))}
               </div>
@@ -153,7 +153,7 @@ export function LightboxTrigger({
         aria-hidden
         className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-xs border border-line bg-bg/80 opacity-0 transition-opacity duration-200 group-hover/lb:opacity-100 group-focus-visible/lb:opacity-100"
       >
-        <Maximize2 strokeWidth={1.25} className="size-3.5" />
+        <Maximize2 strokeWidth={1.5} className="size-3.5" />
       </span>
     </button>
   );

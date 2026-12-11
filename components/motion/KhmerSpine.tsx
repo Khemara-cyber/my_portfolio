@@ -145,7 +145,7 @@ export function KhmerSpine({ children }: { children: ReactNode }) {
             ref={pathRef}
             d={geo.d}
             stroke="currentColor"
-            strokeWidth={1.25}
+            strokeWidth={1.5}
             strokeLinejoin="round"
             strokeLinecap="round"
             style={{ strokeDasharray: "0 100000" }}

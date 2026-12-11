@@ -14,7 +14,7 @@ export function ContactCta() {
     <section aria-labelledby="contact-cta-title" data-spine-section className="shell section-y">
       <p className="text-label text-muted">Contact</p>
 
-      <h2 id="contact-cta-title" className="text-display-xl mt-6 text-[clamp(3rem,9vw,7.5rem)]">
+      <h2 id="contact-cta-title" className="text-section mt-6 text-[clamp(3rem,9vw,7.5rem)]">
         <span className="block">
           Let&rsquo;s <span className="pr-[0.08em] text-accent-ink italic">build</span>
         </span>
@@ -35,21 +35,21 @@ export function ContactCta() {
           )}
           {publicEmail && (
             <>
-              <p className="text-label mt-10 text-muted">Email</p>
+              <p className="text-label mt-12 text-muted">Email</p>
               <CopyEmail email={publicEmail} className="mt-2 text-[clamp(1.125rem,2vw,1.5rem)] leading-tight" />
             </>
           )}
         </div>
 
         <div className="col-span-4 flex flex-col gap-8 md:col-span-3 lg:col-span-5 lg:col-start-8 lg:items-end">
-          <ButtonLink href="/contact" icon={<ArrowUpRight strokeWidth={1.25} />} className="min-h-14 px-8">
+          <ButtonLink href="/contact" icon={<ArrowUpRight strokeWidth={1.5} />} className="min-h-14 px-8">
             Get in touch
           </ButtonLink>
           <div className="flex flex-wrap gap-x-6 gap-y-1 lg:justify-end">
             {cvReady && (
-              <a {...cvLinkProps} className="text-label inline-flex min-h-11 items-center gap-1.5">
+              <a {...cvLinkProps} className="text-label inline-flex min-h-11 items-center gap-2">
                 <span className="link-draw">Résumé</span>
-                <ArrowDown aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
+                <ArrowDown aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
                 <span className="sr-only">(PDF, opens in a new tab)</span>
               </a>
             )}
@@ -59,10 +59,10 @@ export function ContactCta() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-label inline-flex min-h-11 items-center gap-1.5"
+                className="text-label inline-flex min-h-11 items-center gap-2"
               >
                 <span className="link-draw">{s.label}</span>
-                <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
+                <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             ))}

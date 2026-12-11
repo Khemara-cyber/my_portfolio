@@ -18,7 +18,7 @@ export function Statement() {
         </p>
 
         <div className="col-span-4 md:col-span-8 lg:col-span-10">
-          <p className="text-h2 max-w-[30ch] text-[clamp(1.875rem,4vw,3.5rem)] leading-[1.1]">
+          <p className="text-subsection max-w-[30ch] text-[clamp(1.875rem,4vw,3.5rem)] leading-[1.1]">
             {words.map((w, i) => (
               <Fragment key={i}>
                 <span className={cn(w.emphasis && "font-display text-accent-ink italic")}>{w.text}</span>

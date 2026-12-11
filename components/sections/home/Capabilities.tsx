@@ -10,7 +10,7 @@ export function Capabilities() {
     <section aria-labelledby="capabilities-title" data-spine-section className="shell section-y">
       <div className="grid-12 gap-y-6">
         <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">Capabilities</p>
-        <h2 id="capabilities-title" className="text-h1 col-span-4 max-w-[18ch] md:col-span-8 lg:col-span-9">
+        <h2 id="capabilities-title" className="text-section col-span-4 max-w-[18ch] md:col-span-8 lg:col-span-9">
           From the interface down to the <em>database</em>.
         </h2>
       </div>
@@ -19,10 +19,10 @@ export function Capabilities() {
         {capabilities.map((cap, i) => (
           <li key={cap.title} className="relative">
             <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-line" />
-            <div className="grid-12 gap-y-6 py-10 md:py-14">
+            <div className="grid-12 gap-y-6 py-12 md:py-16">
               <div className="col-span-4 flex items-baseline gap-4 md:col-span-3 lg:col-span-4">
                 <span className="text-label text-muted">{pad(i + 1)}</span>
-                <h3 className="text-h2">{cap.title}</h3>
+                <h3 className="text-subsection">{cap.title}</h3>
               </div>
               <div className="col-span-4 md:col-span-5 lg:col-span-4">
                 <p className="max-w-[44ch] text-muted">{cap.description}</p>

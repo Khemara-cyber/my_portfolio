@@ -23,14 +23,14 @@ export default function NotFound() {
           </p>
           {/* The Khmer line, broken off here: it draws itself once. */}
           <KhmerKnot width={240} draw className="mt-6 text-accent" />
-          <h1 id="nf-title" className="text-h1 mt-8">
+          <h1 id="nf-title" className="text-section mt-8">
             This page wandered <em className="text-accent-ink">off</em>.
           </h1>
           <p className="mt-4 max-w-[48ch] text-muted">
             The link may be old, or the page has moved. Everything that exists is listed here.
           </p>
-          <div className="mt-10">
-            <ButtonLink href="/" icon={<ArrowUpRight strokeWidth={1.25} />}>
+          <div className="mt-12">
+            <ButtonLink href="/" icon={<ArrowUpRight strokeWidth={1.5} />}>
               Back to home
             </ButtonLink>
           </div>
@@ -48,13 +48,13 @@ export default function NotFound() {
               </li>
             ))}
           </ul>
-          <p className="text-label mt-10 text-muted">Case studies</p>
+          <p className="text-label mt-12 text-muted">Case studies</p>
           <ul className="mt-2 border-t border-line">
             {projects.map((p) => (
               <li key={p.slug} className="border-b border-line">
                 <Link href={`/work/${p.slug}`} className="flex min-h-12 items-center justify-between gap-4">
                   <span className="link-draw">{p.name}</span>
-                  <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
+                  <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
                 </Link>
               </li>
             ))}

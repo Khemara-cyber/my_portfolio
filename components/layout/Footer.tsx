@@ -11,7 +11,7 @@ import { activeSocials, cvLinkProps, cvReady, publicEmail, site } from "@/data/s
 const labelCls = "text-label text-muted";
 /** Footer link: 15px, full text colour, accent on hover/focus (150ms), 44px tall */
 const linkCls =
-  "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] text-fg transition-colors duration-150 hover:text-accent-ink focus-visible:text-accent-ink";
+  "inline-flex min-h-11 items-center gap-2 text-ui text-fg transition-colors duration-150 hover:text-accent-ink focus-visible:text-accent-ink";
 
 const PAGES = [{ label: "Home", href: "/" }, ...site.nav];
 
@@ -27,13 +27,13 @@ export function Footer() {
     <footer className="border-t border-line bg-surface">
       <div className="shell pt-16 pb-8">
         {/* Four columns */}
-        <div className="grid-12 gap-y-10">
+        <div className="grid-12 gap-y-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
-            <p className="font-display text-[1.5rem] leading-tight tracking-[-0.01em]">{site.name.full}</p>
-            <p className="mt-3 max-w-[32ch] text-[0.9375rem] text-muted">
+            <p className="font-display text-2xl leading-tight tracking-[-0.01em]">{site.name.full}</p>
+            <p className="mt-3 max-w-[32ch] text-ui text-muted">
               Full-stack engineer based in {site.location.city}, {site.location.country}.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2.5 text-[0.9375rem]">
+            <p className="mt-6 inline-flex items-center gap-3 text-ui">
               <span aria-hidden className="size-2 rounded-full bg-accent" />
               Open to work
             </p>
@@ -73,7 +73,7 @@ export function Footer() {
                 <li>
                   <a {...cvLinkProps} className={linkCls}>
                     Résumé
-                    <ArrowDown aria-hidden strokeWidth={1.25} className="size-3.5" />
+                    <ArrowDown aria-hidden strokeWidth={1.5} className="size-3.5" />
                     <span className="sr-only">(PDF, opens in a new tab)</span>
                   </a>
                 </li>
@@ -90,17 +90,17 @@ export function Footer() {
         </div>
 
         {/* Bottom bar: copyright · the Khmer line · an IDE-style status line */}
-        <div className="mt-12 grid items-center gap-4 border-t border-line pt-6 text-[0.8125rem] text-muted md:mt-16 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="mt-12 grid items-center gap-4 border-t border-line pt-6 text-meta text-muted md:mt-16 lg:grid-cols-[1fr_auto_1fr]">
           <p>
             &copy; <CurrentYear /> {site.name.full}
           </p>
           <KhmerKnot width={120} className="hidden text-accent lg:block lg:justify-self-center" />
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.6875rem] tracking-[0.02em] lg:justify-self-end">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-micro tracking-[0.02em] lg:justify-self-end">
             <span className="tabular-nums">
               {site.location.city} <LocalTime withZone={false} />
             </span>
             <span aria-hidden>·</span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-2">
               <span aria-hidden className="size-1.5 rounded-full bg-accent" />
               Open to work
             </span>

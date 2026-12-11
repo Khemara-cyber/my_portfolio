@@ -34,7 +34,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
     <div>
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-6 border-b border-line pb-6">
-        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5 md:gap-2">
+        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2 md:gap-2">
           {options.map((f) => {
             const count = f.count;
             const active = filter === f.id;
@@ -79,10 +79,10 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               >
                 <Link
                   href={`/work/${project.slug}`}
-                  className="group/row grid-12 items-baseline gap-y-3 py-8 md:py-10"
+                  className="group/row grid-12 items-baseline gap-y-3 py-8 md:py-12"
                 >
                   <span className="text-label col-span-4 text-muted tabular-nums md:col-span-1">{pad(n)}</span>
-                  <h3 className="text-title col-span-4 transition-[translate,color] duration-150 ease-out group-hover/row:translate-x-1 group-hover/row:text-accent-ink group-focus-visible/row:text-accent-ink motion-reduce:transition-none md:col-span-4 lg:col-span-4">
+                  <h3 className="text-h3 col-span-4 transition-[translate,color] duration-150 ease-out group-hover/row:translate-x-1 group-hover/row:text-accent-ink group-focus-visible/row:text-accent-ink motion-reduce:transition-none md:col-span-4 lg:col-span-4">
                     {project.name}
                   </h3>
                   {/* Facts, not the summary: the carousel above already shows that */}
@@ -114,7 +114,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                   <span className="col-span-1 flex justify-end self-center lg:col-start-12">
                     <ArrowUpRight
                       aria-hidden
-                      strokeWidth={1.25}
+                      strokeWidth={1.5}
                       className="size-5 text-muted transition-[translate,color] duration-150 ease-out group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 group-hover/row:text-accent-ink"
                     />
                   </span>

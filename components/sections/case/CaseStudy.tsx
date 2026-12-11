@@ -15,7 +15,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { projectJsonLd } from "@/lib/seo";
 
 function Copy({ text, className }: { text: string; className?: string }) {
-  return <p className={cn("max-w-[62ch] text-[1.1875rem] leading-[1.55]", className)}>{text}</p>;
+  return <p className={cn("max-w-[62ch] text-lead", className)}>{text}</p>;
 }
 
 /** One editorial row: numbered label on the left, content on the right. */
@@ -114,17 +114,17 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         <header className="shell pt-[calc(var(--nav-h)+clamp(48px,8vh,96px))]">
           <BackLink slug={project.slug} />
 
-          <p className="text-label mt-10 text-muted md:mt-12">
+          <p className="text-label mt-12 text-muted md:mt-12">
             Case study {pad(number)} <span aria-hidden>/</span>
             <span className="sr-only">of</span> {pad(projects.length)}
           </p>
-          <h1 className="text-h1 mt-5 [overflow-wrap:normal]">
+          <h1 className="text-section mt-6 [overflow-wrap:normal]">
             <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
               <span className="inline-block">{project.name}</span>
             </ViewTransition>
           </h1>
 
-          <div className="grid-12 mt-10 gap-y-8 md:mt-14">
+          <div className="grid-12 mt-12 gap-y-8 md:mt-16">
             <p className="text-h3 col-span-4 max-w-[36ch] md:col-span-5 lg:col-span-6">{project.summary}</p>
             <ul className="col-span-4 flex flex-col gap-1 md:col-span-3 md:items-end lg:col-span-4 lg:col-start-9">
               {links.map((l) => (
@@ -136,7 +136,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
                       className="text-label group/x inline-flex min-h-11 items-center gap-2"
                     >
                       <span className="link-draw">{l.label}</span>
-                      <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-3.5 text-accent-ink" />
+                      <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
                 </li>
@@ -145,11 +145,11 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
           </div>
 
           {meta.length > 0 && (
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 border-t border-line md:mt-12 md:grid-cols-4">
+            <dl className="mt-12 grid grid-cols-2 gap-x-6 border-t border-line md:mt-12 md:grid-cols-4">
               {meta.map((m) => (
-                <div key={m.term} className="py-5">
+                <div key={m.term} className="py-6">
                   <dt className="text-label text-muted">{m.term}</dt>
-                  <dd className="mt-1.5">{m.value}</dd>
+                  <dd className="mt-2">{m.value}</dd>
                 </div>
               ))}
             </dl>
@@ -158,7 +158,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
             <p className="text-label text-muted">Stack</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {project.stack.map((t) => (
-                <li key={t} className="text-label rounded-xs border border-line px-3 py-1.5">
+                <li key={t} className="chip">
                   {t}
                 </li>
               ))}
@@ -199,11 +199,11 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         <nav aria-label="Next project" className="border-t border-line">
           <Link
             href={`/work/${next.slug}`}
-            className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-20"
+            className="group/next shell grid-12 items-center gap-y-8 py-16 md:py-24"
           >
             <div className="col-span-4 md:col-span-5 lg:col-span-7">
               <p className="text-label text-muted">Next project</p>
-              <p className="text-h1 mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
+              <p className="text-section mt-4 transition-colors duration-150 group-hover/next:text-accent-ink group-focus-visible/next:text-accent-ink [overflow-wrap:normal]">
                 <ViewTransition name={`title-${next.slug}`} share="morph" default="none">
                   <span className="inline-block">{next.name}</span>
                 </ViewTransition>

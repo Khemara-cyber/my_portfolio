@@ -84,7 +84,7 @@ export function Nav() {
         >
           <Logo />
 
-          <div className="hidden items-center gap-10 md:flex">
+          <div className="hidden items-center gap-12 md:flex">
             <ul className="flex items-center gap-8">
               {site.nav.map((item, i) => (
                 <li key={item.href}>
@@ -97,7 +97,7 @@ export function Nav() {
                   >
                     <span
                       aria-hidden
-                      className="text-label text-[0.625rem] text-muted transition-colors duration-200 group-hover/nav:text-accent-ink"
+                      className="text-label text-micro text-muted transition-colors duration-200 group-hover/nav:text-accent-ink"
                     >
                       {pad(i + 1)}
                     </span>
@@ -115,7 +115,7 @@ export function Nav() {
                 aria-keyshortcuts="Meta+K Control+K"
                 className="text-label flex min-h-11 items-center px-1 text-muted transition-colors duration-150 hover:text-fg"
               >
-                <kbd className="rounded-xs border border-line px-1.5 py-0.5 font-mono text-[0.6875rem] tracking-normal">
+                <kbd className="rounded-xs border border-line px-2 py-1 font-mono text-micro tracking-normal">
                   {shortcut}
                 </kbd>
               </button>
@@ -123,7 +123,7 @@ export function Nav() {
               {cvReady && (
                 <a
                   {...cvLinkProps}
-                  className="inline-flex min-h-11 items-center gap-2 border border-muted px-4 text-[0.875rem] text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
+                  className="inline-flex min-h-11 items-center gap-2 border border-muted px-4 text-sm text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
                 >
                   Résumé <span aria-hidden>↓</span>
                   <span className="sr-only">(PDF, opens in a new tab)</span>
@@ -139,7 +139,7 @@ export function Nav() {
               aria-label="Open command menu"
               className="flex size-11 items-center justify-center text-muted transition-colors duration-150 hover:text-fg"
             >
-              <Command aria-hidden strokeWidth={1.25} className="size-[18px]" />
+              <Command aria-hidden strokeWidth={1.5} className="size-[18px]" />
             </button>
             <ThemeToggle />
             <button
@@ -154,7 +154,7 @@ export function Nav() {
               className="flex min-h-11 min-w-11 items-center justify-end gap-2 text-label"
             >
               Menu
-              <span aria-hidden className="flex w-5 flex-col gap-1.5">
+              <span aria-hidden className="flex w-5 flex-col gap-2">
                 <span className="h-px w-full bg-current" />
                 <span className="h-px w-3/5 self-end bg-current" />
               </span>

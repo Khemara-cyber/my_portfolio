@@ -30,7 +30,7 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="relative flex flex-col lg:h-svh lg:max-h-[1000px] lg:min-h-[640px]">
-      <div className="shell flex flex-1 flex-col pt-[calc(var(--nav-h)+16px)] pb-12 lg:pb-10">
+      <div className="shell flex flex-1 flex-col pt-[calc(var(--nav-h)+16px)] pb-12 lg:pb-12">
         {/* Margin notes */}
         <div className="text-label intro-fade flex flex-wrap items-start justify-between gap-x-6 gap-y-2 text-muted" style={d(480)}>
           <p>
@@ -44,7 +44,7 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="grid flex-1 items-center gap-x-12 gap-y-16 pt-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-4 xl:gap-x-20">
+        <div className="grid flex-1 items-center gap-x-12 gap-y-16 pt-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-4 xl:gap-x-24">
           <HeroName>
             <p className="intro-mask">
               <span className="text-label intro-line block text-muted" style={d(240)}>
@@ -54,7 +54,7 @@ export function Hero() {
             <h1
               id="hero-title"
               aria-label={site.name.full}
-              className="text-display-xl mt-6 text-[clamp(3.25rem,13vw,5rem)] leading-[0.92] lg:text-[min(7.4vw,7.25rem)]"
+              className="text-section mt-6 text-[clamp(3.25rem,13vw,5rem)] leading-[0.92] lg:text-[min(7.4vw,7.25rem)]"
             >
               <span aria-hidden className="intro-mask">
                 <span className="intro-line block" style={d(300)}>
@@ -70,7 +70,7 @@ export function Hero() {
               </HeroTighten>
             </h1>
 
-            <div className="mt-8 lg:mt-10 lg:pl-[12%]">
+            <div className="mt-8 lg:mt-12 lg:pl-[12%]">
               <p className="intro-mask">
                 <span className="intro-line block max-w-[28ch] text-[clamp(1.125rem,1.6vw,1.4rem)] leading-[1.3] tracking-[-0.01em]" style={d(420)}>
                   {tagline.map((w, i) => (
@@ -85,7 +85,7 @@ export function Hero() {
                 <span className="link-draw">See the work, live</span>
                 <ArrowDown
                   aria-hidden
-                  strokeWidth={1.25}
+                  strokeWidth={1.5}
                   className="size-3.5 text-accent-ink transition-transform duration-150 ease-out group-hover/live:translate-y-0.5"
                 />
               </a>
@@ -93,7 +93,7 @@ export function Hero() {
           </HeroName>
 
           {/* The window */}
-          <HeroWindowScale className="mx-auto w-full max-w-[300px] pt-10 sm:max-w-[340px] lg:mx-0 lg:w-auto lg:max-w-none lg:pt-12">
+          <HeroWindowScale className="mx-auto w-full max-w-[300px] pt-12 sm:max-w-[340px] lg:mx-0 lg:w-auto lg:max-w-none lg:pt-12">
             <figure className="relative aspect-[4/5] w-full lg:h-[min(calc(100svh-var(--nav-h)-150px),640px)] lg:w-auto">
               <div
                 className="hero-window absolute inset-0 bg-surface"
@@ -118,7 +118,7 @@ export function Hero() {
                 fill="none"
                 className="hero-frame pointer-events-none absolute -inset-2.5 size-[calc(100%+20px)] overflow-visible text-accent"
               >
-                <path d={ARCH_PATH} stroke="currentColor" strokeWidth={1.25} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path d={ARCH_PATH} stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
               </svg>
 
               {/* Finial */}
@@ -134,7 +134,7 @@ export function Hero() {
                   d={FINIAL}
                   pathLength={1}
                   stroke="currentColor"
-                  strokeWidth={1.25}
+                  strokeWidth={1.5}
                   strokeLinejoin="round"
                   strokeLinecap="round"
                   className="knot-draw"

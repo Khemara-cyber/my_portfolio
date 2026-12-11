@@ -24,12 +24,12 @@ export function ThemeToggle({ className }: { className?: string }) {
     >
       <span className="relative size-[18px]">
         <Sun
-          strokeWidth={1.25}
+          strokeWidth={1.5}
           className="absolute inset-0 size-[18px] transition-[transform,scale,rotate,opacity] duration-200 ease-out data-[hidden=true]:scale-50 data-[hidden=true]:rotate-90 data-[hidden=true]:opacity-0"
           data-hidden={theme === "light"}
         />
         <Moon
-          strokeWidth={1.25}
+          strokeWidth={1.5}
           className="absolute inset-0 size-[18px] transition-[transform,scale,rotate,opacity] duration-200 ease-out data-[hidden=true]:scale-50 data-[hidden=true]:-rotate-90 data-[hidden=true]:opacity-0"
           data-hidden={theme === "dark"}
         />

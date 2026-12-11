@@ -9,7 +9,7 @@ export function ArrowLink({ href, children, className }: { href: string; childre
       <span className="link-draw">{children}</span>
       <ArrowUpRight
         aria-hidden
-        strokeWidth={1.25}
+        strokeWidth={1.5}
         className="size-4 text-accent-ink transition-transform duration-150 ease-out group-hover/al:translate-x-0.5 group-hover/al:-translate-y-0.5"
       />
     </Link>

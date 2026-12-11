@@ -19,7 +19,7 @@ export function LiveWork() {
       <div className="grid-12 gap-y-6">
         <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">Live work</p>
         <div className="col-span-4 md:col-span-8 lg:col-span-10">
-          <h2 id="work-title" className="text-h1 max-w-[20ch]">
+          <h2 id="work-title" className="text-section max-w-[20ch]">
             Three products, <em>running</em> right here.
           </h2>
           <p className="mt-6 max-w-[52ch] text-muted">

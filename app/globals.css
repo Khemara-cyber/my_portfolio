@@ -44,15 +44,13 @@
   --z-nav: 50;
   /* skip link, toasts */
   --z-overlay: 100;
-  --z-preloader: 110;
 
-  --nav-h: 64px;
+  --nav-h: 72px;
 
-  /* Page side margin: 20px phones, ~32px tablets, 48–64px desktop */
-  --page-x: clamp(20px, 4.2vw, 64px);
-  /* Section rhythm. Dense sections use --section-y-tight. */
-  --section-y: clamp(80px, 8vw, 112px);
-  --section-y-tight: clamp(64px, 6vw, 88px);
+  /* Page side padding: 24px phones, 32px tablets, 48px desktop */
+  --page-x: 24px;
+  /* Section padding: 64px phones, 96px tablets, 128px desktop */
+  --section-y: 64px;
 
   /* Durations */
   --dur-micro: 150ms;
@@ -61,7 +59,14 @@
 
 @media (min-width: 768px) {
   :root {
-    --nav-h: 80px;
+    --page-x: 32px;
+    --section-y: 96px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --page-x: 48px;
+    --section-y: 128px;
   }
 }
 
@@ -91,30 +96,43 @@
    Typography scale
    ────────────────────────────────────────────────────────────── */
 
-@utility text-display-xl {
+/* Hero name */
+@utility text-hero {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
-  line-height: 0.98;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
   letter-spacing: -0.03em;
 }
 
-@utility text-h1 {
+/* Section titles */
+@utility text-section {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.125rem, 3.4vw, 3rem);
-  line-height: 1.04;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
-@utility text-h2 {
+/* Sub-headings inside a section (form title, story headings) */
+@utility text-subsection {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.875rem, 2.8vw, 2.5rem);
-  line-height: 1.08;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.1;
   letter-spacing: -0.015em;
 }
 
+/* The statement paragraph on the home page */
+@utility text-statement {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Card titles: 20px medium */
 @utility text-h3 {
   font-family: var(--font-sans);
   font-weight: 500;
@@ -123,27 +141,73 @@
   letter-spacing: -0.01em;
 }
 
-/* Project names in lists and cards: 26px */
-@utility text-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.625rem;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+/* Hero sentence, contact details: 20px */
+@utility text-lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
+/* Body: 16px phones, 17px from 768px */
 @utility text-body {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
+
+  @media (min-width: 768px) {
+    font-size: 1.0625rem;
+  }
 }
 
+/* Secondary UI text (15px) and fine print (13px) */
+@utility text-ui {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@utility text-meta {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Small mono label: 12px, uppercase, 0.1em tracking */
 @utility text-label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
+}
+
+/* Tiny mono text inside frames and key hints (11px) */
+@utility text-micro {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Components
+   ────────────────────────────────────────────────────────────── */
+
+/* Card: surface, 1px line, 2px radius, 24px padding, no shadow */
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 24px;
+}
+
+/* Tag / chip: 12px mono, 1px line, 4px 10px, 2px radius */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 4px 10px;
+  color: var(--muted);
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -183,13 +247,10 @@
   padding-block: var(--section-y);
 }
 
-@utility section-y-tight {
-  padding-block: var(--section-y-tight);
-}
 
 /* Top padding for a page's first block, under the fixed nav */
 @utility page-top {
-  padding-top: calc(var(--nav-h) + clamp(32px, 6vh, 72px));
+  padding-top: calc(var(--nav-h) + 48px);
 }
 
 /* Text link: plain underline, colour change on hover/focus (150ms) */
@@ -259,7 +320,7 @@
 
   body {
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
     overflow-x: clip;
     overflow-wrap: break-word;
@@ -296,6 +357,12 @@
 
   button {
     cursor: pointer;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
   }
 
 }

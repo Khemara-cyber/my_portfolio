@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 // Boxed fields, same 2px corner and border as the topic chips. Focus: the
 // border turns accent and doubles (inset shadow, so nothing shifts).
 const fieldCls =
-  "mt-2 block w-full min-h-12 rounded-xs border border-muted bg-transparent px-3.5 py-3 text-fg placeholder:text-muted transition-[border-color,box-shadow] duration-150 hover:border-fg focus:border-accent-ink focus:shadow-[inset_0_0_0_1px_var(--accent-ink)] focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-accent-ink";
+  "mt-2 block w-full min-h-12 rounded-xs border border-muted bg-transparent px-4 py-3 text-fg placeholder:text-muted transition-[border-color,box-shadow] duration-150 hover:border-fg focus:border-accent-ink focus:shadow-[inset_0_0_0_1px_var(--accent-ink)] focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-accent-ink";
 
 function Field({
   id,
@@ -37,14 +37,14 @@ function Field({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-[0.9375rem] font-medium">
+        <label htmlFor={id} className="text-ui font-medium">
           {label}
         </label>
         {hint}
       </div>
       {children}
       {/* Reserved line height: errors appearing never shift the layout */}
-      <p id={`${id}-error`} className="mt-1.5 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
+      <p id={`${id}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
         {error?.message}
       </p>
     </div>
@@ -169,7 +169,7 @@ export function ContactForm({
 
       {/* Reason: chips (radio group) */}
       <fieldset aria-describedby={`${ids.reason}-error`}>
-        <legend className="text-[0.9375rem] font-medium">What&rsquo;s this about?</legend>
+        <legend className="text-ui font-medium">What&rsquo;s this about?</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {CONTACT_REASONS.map((r) => (
             <label key={r} className="relative">
@@ -181,7 +181,7 @@ export function ContactForm({
               />
               <span
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-xs border border-muted px-4 text-[0.9375rem] transition-colors duration-150",
+                  "inline-flex min-h-11 items-center rounded-xs border border-muted px-4 text-ui transition-colors duration-150",
                   "peer-hover:border-fg peer-checked:border-fg peer-checked:bg-fg peer-checked:text-bg",
                   "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink",
                   errors.reason && "border-accent-ink",
@@ -192,7 +192,7 @@ export function ContactForm({
             </label>
           ))}
         </div>
-        <p id={`${ids.reason}-error`} className="mt-1.5 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
+        <p id={`${ids.reason}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
           {errors.reason?.message}
         </p>
       </fieldset>
@@ -235,11 +235,11 @@ export function ContactForm({
         >
           {isSubmitting ? "Sending…" : "Send message"}
           {isSubmitting ? (
-            <LoaderCircle aria-hidden strokeWidth={1.25} className="size-4 animate-spin motion-reduce:animate-none" />
+            <LoaderCircle aria-hidden strokeWidth={1.5} className="size-4 animate-spin motion-reduce:animate-none" />
           ) : (
             <ArrowUpRight
               aria-hidden
-              strokeWidth={1.25}
+              strokeWidth={1.5}
               className="size-4"
             />
           )}
@@ -262,7 +262,7 @@ export function ContactForm({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
-            className="border border-line bg-surface p-6 focus:outline-none"
+            className="card focus:outline-none"
           >
             <p className="text-h3">
               {result.status === "rate_limited"

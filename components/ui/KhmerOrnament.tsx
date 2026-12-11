@@ -114,7 +114,7 @@ export function KhmerKnot({
       height={h}
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.25}
+      strokeWidth={1.5}
       strokeLinejoin="round"
       strokeLinecap="round"
       className={cn("shrink-0 overflow-visible", className)}

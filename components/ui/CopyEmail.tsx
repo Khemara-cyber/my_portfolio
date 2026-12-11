@@ -46,12 +46,12 @@ export function CopyEmail({
         <span
           aria-hidden={compact || undefined}
           className={cn(
-            "inline-flex shrink-0 items-center gap-1.5 text-muted transition-colors duration-150 group-hover/copy:text-accent-ink group-focus-visible/copy:text-accent-ink",
-            compact ? "text-[0.8125rem] underline decoration-line underline-offset-4" : "text-label",
+            "inline-flex shrink-0 items-center gap-2 text-muted transition-colors duration-150 group-hover/copy:text-accent-ink group-focus-visible/copy:text-accent-ink",
+            compact ? "text-meta underline decoration-line underline-offset-4" : "text-label",
           )}
         >
           {!compact &&
-            (copied ? <Check aria-hidden strokeWidth={1.25} className="size-3.5" /> : <Copy aria-hidden strokeWidth={1.25} className="size-3.5" />)}
+            (copied ? <Check aria-hidden strokeWidth={1.5} className="size-3.5" /> : <Copy aria-hidden strokeWidth={1.5} className="size-3.5" />)}
           {copied ? "Copied" : "Copy"}
         </span>
       </button>

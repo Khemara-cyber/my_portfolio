@@ -28,31 +28,31 @@ export default function ContactPage() {
 
   return (
     <div className="shell page-top pb-(--section-y)">
-      <div className="grid-12 gap-y-14">
+      <div className="grid-12 gap-y-16">
         <section aria-labelledby="contact-title" className={showForm ? "col-span-4 md:col-span-8 lg:col-span-5" : "col-span-4 md:col-span-6"}>
-          <h1 id="contact-title" className="text-h1">
+          <h1 id="contact-title" className="text-section">
             Contact
           </h1>
-          <p className="mt-5 max-w-[40ch] text-[1.0625rem] leading-[1.6] text-muted">
+          <p className="mt-6 max-w-[40ch] text-body text-muted">
             {showForm
               ? "Questions about my work, a role or a project. Email is quickest; the form works too."
               : "Questions about my work, a role or a project: reach me through the links below."}
           </p>
 
           <div>
-          <dl className="mt-10 flex flex-col divide-y divide-line border-y border-line">
+          <dl className="mt-12 flex flex-col divide-y divide-line border-y border-line">
             {publicEmail && (
               <div className="py-4">
                 <dt className="text-label text-muted">Email</dt>
-                <dd className="mt-1.5">
-                  <CopyEmail email={publicEmail} className="text-[1.25rem] leading-tight" />
+                <dd className="mt-2">
+                  <CopyEmail email={publicEmail} className="text-lead leading-tight" />
                 </dd>
               </div>
             )}
             <div className="py-4">
               <dt className="text-label text-muted">Phone</dt>
-              <dd className="mt-1.5">
-                <a href={site.phone.href} className="u-link inline-flex min-h-11 items-center text-[1.25rem] leading-tight">
+              <dd className="mt-2">
+                <a href={site.phone.href} className="u-link inline-flex min-h-11 items-center text-lead leading-tight">
                   {site.phone.display}
                 </a>
               </dd>
@@ -60,13 +60,13 @@ export default function ContactPage() {
             {status && (
               <div className="py-4">
                 <dt className="text-label text-muted">Available for</dt>
-                <dd className="mt-1.5">{status}</dd>
+                <dd className="mt-2">{status}</dd>
               </div>
             )}
             {(activeSocials.length > 0 || cvReady) && (
               <div className="py-4">
                 <dt className="text-label text-muted">Elsewhere</dt>
-                <dd className="mt-0.5 flex flex-wrap items-center gap-x-6">
+                <dd className="mt-1 flex flex-wrap items-center gap-x-6">
                   <SocialIcons size="sm" />
                   {cvReady && (
                     <a {...cvLinkProps} className="u-link inline-flex min-h-11 items-center">
@@ -78,9 +78,9 @@ export default function ContactPage() {
             )}
             <div className="py-4">
               <dt className="text-label text-muted">Local time, {site.location.city}</dt>
-              <dd className="mt-1.5">
+              <dd className="mt-2">
                 <LocalTime />
-                {replyTime && <span className="block text-[0.9375rem] text-muted">{replyTime}</span>}
+                {replyTime && <span className="block text-ui text-muted">{replyTime}</span>}
               </dd>
             </div>
           </dl>
@@ -89,7 +89,7 @@ export default function ContactPage() {
 
         {showForm && (
           <section aria-labelledby="form-title" className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
-            <h2 id="form-title" className="text-h2">
+            <h2 id="form-title" className="text-subsection">
               Send a message
             </h2>
             <div>

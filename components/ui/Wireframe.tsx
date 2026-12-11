@@ -13,7 +13,7 @@ export function Wireframe({ kind, label, className }: { kind: WireframeKind; lab
       {kind === "dashboard" && <Dashboard />}
       {kind === "exam" && <Exam />}
       {kind === "store" && <Store />}
-      <span className="text-label absolute bottom-[3%] left-[3%] bg-surface px-1 text-[0.625rem] text-muted">
+      <span className="text-label absolute bottom-[3%] left-[3%] bg-surface px-1 text-micro text-muted">
         Layout sketch · {label}
       </span>
     </div>

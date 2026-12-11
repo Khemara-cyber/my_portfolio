@@ -224,7 +224,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
               </ViewTransition>
               <div className="mt-6 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2">
                 <span className="text-label text-muted">{pad(i + 1)}</span>
-                <h2 className="text-title">
+                <h2 className="text-h3">
                   <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
                     <span className="link-draw inline-block">{project.name}</span>
                   </ViewTransition>
@@ -242,7 +242,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
       </ul>
 
       {/* Controls */}
-      <div className="shell mt-10 flex items-center gap-6">
+      <div className="shell mt-12 flex items-center gap-6">
         {/* Not a live region: it would chatter on every swipe. Slides carry
             their own "n of 3" labels for screen readers. */}
         <p aria-hidden className="text-label w-16 shrink-0 tabular-nums">
@@ -264,7 +264,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
               onClick={() => setPaused((p) => !p)}
               className="flex size-12 items-center justify-center rounded-xs border border-muted transition-colors duration-150 hover:border-fg focus-visible:border-fg"
             >
-              {paused ? <Play aria-hidden strokeWidth={1.25} className="size-4" /> : <Pause aria-hidden strokeWidth={1.25} className="size-4" />}
+              {paused ? <Play aria-hidden strokeWidth={1.5} className="size-4" /> : <Pause aria-hidden strokeWidth={1.5} className="size-4" />}
             </button>
           )}
           {(
@@ -284,7 +284,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
                 "hover:border-fg focus-visible:border-fg disabled:opacity-40 disabled:hover:border-muted",
               )}
             >
-              <Icon aria-hidden strokeWidth={1.25} className="size-4" />
+              <Icon aria-hidden strokeWidth={1.5} className="size-4" />
             </button>
           ))}
         </div>

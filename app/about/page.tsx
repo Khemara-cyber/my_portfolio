@@ -35,7 +35,7 @@ export default function AboutPage() {
       {/* Intro: portrait + bio */}
       <section aria-labelledby="about-title" className="shell page-top">
         <p className="text-label text-muted">(02) — About</p>
-        <h1 id="about-title" className="text-h1 mt-5">
+        <h1 id="about-title" className="text-section mt-6">
           Hello, I&rsquo;m <em className="text-accent-ink">{site.name.short}</em>.
         </h1>
 
@@ -70,25 +70,25 @@ export default function AboutPage() {
             <dl className="mt-12 border-t border-line">
               {facts.map((f) => (
                 <div key={f.term} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-line py-4 md:grid-cols-[10rem_1fr]">
-                  <dt className="text-label pt-0.5 text-muted">{f.term}</dt>
+                  <dt className="text-label pt-1 text-muted">{f.term}</dt>
                   <dd>{f.value}</dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
               {cvReady && (
                 <ButtonLink
                   href={cvLinkProps.href}
                   download={cvLinkProps.download}
                   newTab
                   srHint="(PDF, opens in a new tab)"
-                  icon={<ArrowDown strokeWidth={1.25} />}
+                  icon={<ArrowDown strokeWidth={1.5} />}
                 >
                   Download résumé
                 </ButtonLink>
               )}
-              <ButtonLink href="/contact" variant={cvReady ? "outline" : "primary"} icon={<ArrowUpRight strokeWidth={1.25} />}>
+              <ButtonLink href="/contact" variant={cvReady ? "outline" : "primary"} icon={<ArrowUpRight strokeWidth={1.5} />}>
                 Get in touch
               </ButtonLink>
             </div>
@@ -97,12 +97,12 @@ export default function AboutPage() {
       </section>
 
       {/* How I work */}
-      <section aria-labelledby="principles-title" className="shell section-y-tight">
+      <section aria-labelledby="principles-title" className="shell section-y">
         <div className="grid-12 gap-y-6 border-t border-line pt-12 md:pt-16">
           <h2 id="principles-title" className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
             How I work
           </h2>
-          <ol className="col-span-4 grid gap-10 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
+          <ol className="col-span-4 grid gap-12 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
             {principles.map((p) => (
               <li key={p.title}>
                 <div>
@@ -121,11 +121,11 @@ export default function AboutPage() {
           <h2 id="toolkit-title" className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
             (01) — Toolkit
           </h2>
-          <div className="col-span-4 grid gap-10 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
+          <div className="col-span-4 grid gap-12 md:col-span-6 md:grid-cols-3 lg:col-span-8 lg:col-start-5">
             {capabilities.map((c) => (
               <div key={c.title}>
                 <h3 className="text-h3">{c.title}</h3>
-                <ul className="mt-4 flex flex-col gap-1.5 text-muted">
+                <ul className="mt-4 flex flex-col gap-2 text-muted">
                   {c.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -143,7 +143,7 @@ export default function AboutPage() {
         <div className="grid-12 mt-16 gap-y-6 border-t border-line pt-12 md:mt-24 md:pt-16">
           <h2 className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">(02) — Education</h2>
           <div className="col-span-4 md:col-span-6 lg:col-span-8 lg:col-start-5">
-            <p className="text-title">{education.degree}</p>
+            <p className="text-h3">{education.degree}</p>
             <p className="mt-2 text-muted">{education.school}</p>
             {years.length > 0 && <p className="text-label mt-4 text-muted">{years.join(" — ")}</p>}
           </div>

@@ -44,7 +44,7 @@ type Command = {
 };
 
 const icon = "size-4 shrink-0 text-muted";
-const arrow = <ArrowRight className={icon} strokeWidth={1.25} />;
+const arrow = <ArrowRight className={icon} strokeWidth={1.5} />;
 const github = activeSocials.find((s) => s.label === "GitHub");
 
 /** Everything the menu can do. Static data: pages, projects, actions. */
@@ -80,7 +80,7 @@ const COMMANDS: Command[] = [
           label: "Copy email",
           hint: publicEmail,
           keywords: "mail contact",
-          icon: <Copy className={icon} strokeWidth={1.25} />,
+          icon: <Copy className={icon} strokeWidth={1.5} />,
           action: { type: "copy-email", email: publicEmail },
         } satisfies Command,
       ]
@@ -93,7 +93,7 @@ const COMMANDS: Command[] = [
           label: "Download résumé",
           hint: "PDF",
           keywords: "cv resume",
-          icon: <ArrowDown className={icon} strokeWidth={1.25} />,
+          icon: <ArrowDown className={icon} strokeWidth={1.5} />,
           action: { type: "cv" },
         } satisfies Command,
       ]
@@ -104,7 +104,7 @@ const COMMANDS: Command[] = [
     label: "Toggle theme",
     hint: "Light / dark",
     keywords: "dark light mode",
-    icon: <Moon className={icon} strokeWidth={1.25} />,
+    icon: <Moon className={icon} strokeWidth={1.5} />,
     action: { type: "theme" },
   },
   ...(github
@@ -115,7 +115,7 @@ const COMMANDS: Command[] = [
           label: "Open GitHub",
           hint: "New tab",
           keywords: "code source",
-          icon: <ArrowUpRight className={icon} strokeWidth={1.25} />,
+          icon: <ArrowUpRight className={icon} strokeWidth={1.5} />,
           action: { type: "open", href: github.href },
         } satisfies Command,
       ]
@@ -297,7 +297,7 @@ export function CommandMenu({
               role="dialog"
               aria-modal="true"
               aria-label="Command menu"
-              className="relative w-full max-w-[560px] overflow-hidden border border-line bg-surface shadow-[0_24px_64px_-24px_rgb(0_0_0/0.5)]"
+              className="relative w-full max-w-[560px] overflow-hidden rounded-xs border border-line bg-surface"
               initial={{ scale: 0.97, y: -6 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.98, y: -4 }}
@@ -307,7 +307,7 @@ export function CommandMenu({
               <div className="flex items-center gap-3 border-b border-line px-4">
                 <Search
                   aria-hidden
-                  strokeWidth={1.25}
+                  strokeWidth={1.5}
                   className="size-4 shrink-0 text-muted"
                 />
                 <input
@@ -329,9 +329,9 @@ export function CommandMenu({
                   aria-autocomplete="list"
                   aria-label="Search pages, projects and actions"
                   placeholder="Type a command or search…"
-                  className="h-14 min-w-0 flex-1 bg-transparent text-[1rem] text-fg placeholder:text-muted focus:outline-none"
+                  className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
                 />
-                <kbd className="text-label rounded-xs border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">
+                <kbd className="text-label rounded-xs border border-line px-2 py-1 text-micro text-muted">
                   Esc
                 </kbd>
               </div>
@@ -356,7 +356,7 @@ export function CommandMenu({
                       {header && (
                         <p
                           aria-hidden
-                          className="text-label px-4 pt-3 pb-1.5 text-[0.625rem] text-muted"
+                          className="text-label px-4 pt-3 pb-2 text-micro text-muted"
                         >
                           {header}
                         </p>
@@ -376,14 +376,14 @@ export function CommandMenu({
                         {c.icon}
                         <span className="flex-1 truncate">{c.label}</span>
                         {c.hint && (
-                          <span className="truncate text-[0.8125rem] text-muted">
+                          <span className="truncate text-meta text-muted">
                             {c.hint}
                           </span>
                         )}
                         {i === current && (
                           <CornerDownLeft
                             aria-hidden
-                            strokeWidth={1.25}
+                            strokeWidth={1.5}
                             className="size-3.5 text-muted"
                           />
                         )}
@@ -393,7 +393,7 @@ export function CommandMenu({
                 })}
               </ul>
 
-              <div className="flex items-center justify-between border-t border-line px-4 py-2.5 font-mono text-[0.6875rem] text-muted">
+              <div className="flex items-center justify-between border-t border-line px-4 py-3 font-mono text-micro text-muted">
                 <span>↑↓ to move · Enter to run</span>
                 <span
                   role="status"

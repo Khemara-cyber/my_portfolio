@@ -16,7 +16,7 @@ export function Experience() {
     <section aria-labelledby="experience-title" data-spine-section className="shell section-y">
       <div className="grid-12 gap-y-6">
         <p className="text-label col-span-4 text-muted md:col-span-8 lg:col-span-2">Experience</p>
-        <h2 id="experience-title" className="text-h1 col-span-4 md:col-span-8 lg:col-span-9">
+        <h2 id="experience-title" className="text-section col-span-4 md:col-span-8 lg:col-span-9">
           Education &amp; <em>experience</em>
         </h2>
       </div>
@@ -24,7 +24,7 @@ export function Experience() {
       <div className="mt-12 md:mt-16">
         <ol className="flex flex-col">
           {timeline.map((entry, i) => (
-            <li key={`${entry.title}-${i}`} className="grid-12 gap-y-3 border-t border-line py-8 md:py-10">
+            <li key={`${entry.title}-${i}`} className="grid-12 gap-y-3 border-t border-line py-8 md:py-12">
               <div className="col-span-4 md:col-span-8 lg:col-span-3">
                 {filled(entry.period) && (
                   <p className="text-label text-muted">
@@ -41,7 +41,7 @@ export function Experience() {
                       <span className="link-draw">{entry.title}</span>
                       <ArrowUpRight
                         aria-hidden
-                        strokeWidth={1.25}
+                        strokeWidth={1.5}
                         className="size-4 translate-y-0.5 text-accent-ink transition-transform duration-150 ease-out group-hover/t:translate-x-0.5 group-hover/t:-translate-y-0"
                       />
                     </Link>

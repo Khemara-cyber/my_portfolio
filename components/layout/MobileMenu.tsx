@@ -86,7 +86,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                 className="flex min-h-11 min-w-11 items-center justify-end gap-2 text-label"
               >
                 Close
-                <X strokeWidth={1.25} className="size-5" aria-hidden />
+                <X strokeWidth={1.5} className="size-5" aria-hidden />
               </button>
             </div>
 
@@ -121,7 +121,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                         }
                         className="group/m flex items-baseline justify-between gap-4 py-4"
                       >
-                        <span className="text-h1 transition-colors duration-200 group-aria-[current=page]/m:text-accent-ink">
+                        <span className="text-section transition-colors duration-200 group-aria-[current=page]/m:text-accent-ink">
                           {item.label}
                         </span>
                         <span aria-hidden className="text-label text-muted">
@@ -154,7 +154,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                   >
                     {s.label}
                     <ArrowUpRight
-                      strokeWidth={1.25}
+                      strokeWidth={1.5}
                       className="size-3.5"
                       aria-hidden
                     />
@@ -168,7 +168,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
               {cvReady && (
                 <a
                   {...cvLinkProps}
-                  className="flex min-h-12 w-full items-center justify-center gap-2 border border-muted text-[0.9375rem] text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 border border-muted text-ui text-fg transition-colors duration-150 hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink focus-visible:text-accent-ink"
                 >
                   Résumé <span aria-hidden>↓</span>
                   <span className="sr-only">(PDF, opens in a new tab)</span>
