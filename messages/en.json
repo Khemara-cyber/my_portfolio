@@ -12,11 +12,11 @@
     "about": "About",
     "contact": "Contact",
     "homeSuffix": ", home",
-    "codeOnGithub": "Code on GitHub",
+    "codeOnGithub": "See the code on GitHub",
     "emailCopied": "Email copied",
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyEmail": "Copy email address",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "copyEmail": "Copy email",
     "sketch": "Layout sketch"
   },
   "lang": {
@@ -38,7 +38,7 @@
     "commands": "Commands"
   },
   "footer": {
-    "tagline": "Full-stack engineer in Phnom Penh, Cambodia.",
+    "tagline": "Building useful software from Phnom Penh, Cambodia.",
     "pages": "Pages",
     "contact": "Contact",
     "follow": "Follow",
@@ -57,7 +57,7 @@
     "copyEmail": "Copy email",
     "downloadResume": "Download résumé",
     "pdf": "PDF",
-    "toggleTheme": "Toggle theme",
+    "toggleTheme": "Switch theme",
     "themeHint": "Light / dark",
     "openGithub": "Open GitHub",
     "switchLanguage": "ប្តូរទៅភាសាខ្មែរ",
@@ -68,8 +68,8 @@
     "close": "Esc to close"
   },
   "hero": {
-    "role": "Full-stack Engineer",
-    "sentence": "I build complete web products, from the database to the interface.",
+    "role": "Full-Stack Engineer",
+    "sentence": "I build the parts people see and the systems that keep them running.",
     "seeWork": "See my work"
   },
   "statement": {
@@ -77,32 +77,35 @@
     "more": "More about me"
   },
   "featured": {
-    "label": "Featured"
+    "label": "Featured",
+    "title": "Built end to end"
   },
   "work": {
     "label": "Work",
-    "title": "Selected work",
+    "title": "More things I’ve built",
     "seeAll": "See all projects"
   },
   "skills": {
     "label": "Skills",
-    "title": "From the interface down to the database"
+    "title": "What I build with"
   },
   "numbers": {
     "title": "In numbers"
   },
   "education": {
     "label": "Education",
-    "title": "Studies and projects"
+    "title": "My path so far"
   },
   "contactCta": {
     "label": "Contact",
-    "titleStart": "Let’s build",
-    "titleEmphasis": "something"
+    "headline": "Let’s talk.",
+    "title": "Have a role or an idea? Let’s talk.",
+    "text": "I’m open to new opportunities and always happy to talk about building something useful."
   },
   "workPage": {
-    "intro": "{count} full projects: a job platform, an online exam system and a marketplace for Cambodian artisans.",
-    "all": "All projects"
+    "intro": "{count} projects, each built around a real problem: hiring, running exams and finding Cambodian crafts online.",
+    "all": "All projects",
+    "title": "Things I’ve built"
   },
   "carousel": {
     "region": "Project showcase",
@@ -115,8 +118,8 @@
   },
   "caseStudy": {
     "backHome": "Back to home",
-    "allWork": "All work",
-    "counter": "Case study {n} of {total}",
+    "allWork": "All projects",
+    "counter": "Project {n} of {total}",
     "role": "Role",
     "team": "Team",
     "year": "Year",
@@ -129,8 +132,8 @@
     "result": "Result",
     "learned": "What I learned",
     "screenshots": "Screenshots",
-    "liveSite": "Live site",
-    "source": "Source code",
+    "liveSite": "Visit live site",
+    "source": "View source code",
     "nextProject": "Next project"
   },
   "lightbox": {
@@ -150,8 +153,8 @@
     "openTo": "Open to",
     "downloadResume": "Download résumé",
     "getInTouch": "Get in touch",
-    "howLabel": "How I work",
-    "howTitle": "Four habits"
+    "howLabel": "In practice",
+    "howTitle": "How I work"
   },
   "github": {
     "label": "GitHub",
@@ -162,8 +165,8 @@
   },
   "contact": {
     "title": "Get in touch",
-    "introForm": "Questions about my work, a role or a project. Email is quickest; the form works too.",
-    "intro": "Questions about my work, a role or a project: reach me through the links below.",
+    "introForm": "Have a role, a project or a question about my work? Email is the fastest way to reach me, or use the form.",
+    "intro": "Have a role, a project or a question about my work? Reach me through the links below.",
     "email": "Email",
     "phone": "Phone",
     "availableFor": "Available for",
@@ -174,19 +177,19 @@
   "form": {
     "name": "Your name",
     "email": "Email",
-    "topic": "What’s this about?",
+    "topic": "Topic",
     "message": "Message",
-    "placeholder": "A few lines about the role, project or idea.",
+    "placeholder": "Tell me about the role, project or idea.",
     "send": "Send message",
     "sending": "Sending…",
     "sendingLive": "Sending your message…",
-    "note": "Goes straight to my inbox.",
+    "note": "Your message goes straight to my inbox.",
     "sentLabel": "Message sent",
-    "sentTitle": "Thanks, I’ll get back to you soon.",
-    "sendAnother": "Send another message",
-    "errorTitle": "Sorry, your message couldn’t be sent.",
-    "errorBody": "Your message is still here. Try again, or email me directly at",
-    "limitTitle": "That’s a lot of messages in a short time.",
+    "sentTitle": "Thank you! Your message has been sent. I’ll get back to you soon.",
+    "sendAnother": "Send another",
+    "errorTitle": "Your message couldn’t be sent.",
+    "errorBody": "Please try again or email me directly at",
+    "limitTitle": "Too many messages in a short time.",
     "limitBody": "Please wait a few minutes, or email me directly at",
     "subject": "{reason} — from {name}",
     "hello": "Hello",
@@ -197,30 +200,30 @@
       "hi": "Just saying hi"
     },
     "errors": {
-      "nameShort": "Please enter your name.",
-      "nameLong": "That name is a bit long — 80 characters max.",
-      "email": "Please enter a valid email address, like name@example.com.",
-      "reason": "Please choose what this is about.",
-      "messageShort": "A little more detail, please — at least 20 characters.",
-      "messageLong": "Please keep it under 2000 characters."
+      "nameShort": "Required field",
+      "nameLong": "Please keep your name under 80 characters.",
+      "email": "Invalid email",
+      "reason": "Required field",
+      "messageShort": "Please write at least 20 characters.",
+      "messageLong": "Please keep your message under 2000 characters."
     },
     "required": "All fields are required.",
     "openInApp": "Open this message in your email app"
   },
   "notFound": {
     "title": "Page not found",
-    "body": "The link may be old, or the page has moved.",
+    "body": "This page wandered off. Let’s get you back home.",
     "back": "Back to home"
   },
   "meta": {
-    "siteTitle": "Srun Chankhemara — Full-stack Engineer",
+    "siteTitle": "Srun Chankhemara — Full-Stack Engineer",
     "siteName": "Khemara — Portfolio",
-    "description": "Khemara is a full-stack engineer and Software Engineering student at Kirirom Institute of Technology, building web products with Next.js, TypeScript and PostgreSQL.",
+    "description": "Khemara is a Full-Stack engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
     "workTitle": "Work",
-    "workDescription": "Case studies: NexHire, ESAME and KhmerCraft — full-stack web projects by Khemara.",
+    "workDescription": "NexHire, ESAME and KhmerCraft: the problem behind each project, what I built and what I learned.",
     "aboutTitle": "About",
     "contactTitle": "Contact",
-    "contactDescription": "Get in touch with Khemara about a role, a project or a collaboration.",
+    "contactDescription": "Contact Khemara about a role, a project or a collaboration.",
     "notFoundTitle": "Page not found"
   }
 }

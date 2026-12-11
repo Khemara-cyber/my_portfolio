@@ -250,7 +250,7 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
                     {[filled(project.year), teamLabel(project)].filter(Boolean).join(" · ")}
                   </p>
                 )}
-                <p className="col-start-2 max-w-[52ch] text-muted">{project.summary}</p>
+                <p className="col-start-2 line-clamp-3 max-w-[52ch] text-muted">{project.summary}</p>
               </div>
             </Link>
           </li>

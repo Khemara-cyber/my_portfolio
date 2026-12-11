@@ -9,7 +9,7 @@ import { cvLink, cvReady, publicEmail } from "@/data/site";
 import type { Locale } from "@/i18n/routing";
 
 /**
- * 05 — Contact. Zoom-out scene: "Let's build something" shrinks from 3× to
+ * 05 — Contact. Zoom-out scene: "Let's talk." shrinks from 3× to
  * its place while the section is pinned; email, résumé and icons fade up
  * in the last 30% of the scroll.
  */
@@ -23,8 +23,12 @@ export function ContactCta() {
           <SectionLabel index="05">{t("contactCta.label")}</SectionLabel>
         </div>
         <h2 id="contact-cta-title" data-zo-title className="text-hero mt-6 max-w-[12ch] will-change-transform">
-          {t("contactCta.titleStart")} <em className="text-accent-ink">{t("contactCta.titleEmphasis")}</em>
+          {t("contactCta.headline")}
         </h2>
+        <div data-zo-rest className="mt-10 max-w-[44ch]">
+          <p className="text-subsection">{t("contactCta.title")}</p>
+          <p className="text-body mt-4 text-muted">{t("contactCta.text")}</p>
+        </div>
         {publicEmail && (
           <div data-zo-rest className="mt-12">
             <CopyEmail email={publicEmail} className="text-lead" />

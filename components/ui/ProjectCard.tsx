@@ -64,7 +64,7 @@ export function ProjectCard({
               </MorphFrom>
             </H>
           </Morph>
-          <p className="mt-2 max-w-[48ch] text-ui text-muted">{project.summary}</p>
+          <p className="mt-2 line-clamp-3 max-w-[48ch] text-ui text-muted">{project.summary}</p>
           <ul lang="en" className="mt-4 flex flex-wrap gap-2" aria-label={t("tech")}>
             {project.stack.slice(0, 3).map((s) => (
               <li key={s} className="chip">

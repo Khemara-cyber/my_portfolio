@@ -219,7 +219,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
                     <span className="inline-block">{next.name}</span>
                   </Morph>
                 </p>
-                <p className="mt-4 max-w-[44ch] text-muted">{next.summary}</p>
+                <p className="mt-4 line-clamp-3 max-w-[44ch] text-muted">{next.summary}</p>
               </div>
               <div className="col-span-4 md:col-span-3 lg:col-span-5">
                 <Morph slug={next.slug} part="frame">

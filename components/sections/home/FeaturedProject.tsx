@@ -21,6 +21,7 @@ export function FeaturedProject() {
     <ZoomInScene labelledBy="featured-title" className="relative">
       <div className="shell section-y pb-12 md:pb-16">
         <SectionLabel index="01">{t("featured.label")}</SectionLabel>
+        <p className="text-subsection mt-6 text-muted">{t("featured.title")}</p>
         <div className="mt-6 grid-12 items-end gap-y-6">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
             <Morph slug={project.slug} part="title">

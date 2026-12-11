@@ -25,7 +25,7 @@ export default async function WorkPage() {
     <MotionProvider>
       <header className="shell page-top pb-12 md:pb-16">
         <SectionLabel index="02">{t("work.label")}</SectionLabel>
-        <h1 className="text-section mt-6">{t("work.title")}</h1>
+        <h1 className="text-section mt-6">{t("workPage.title")}</h1>
         <p className="text-body mt-6 max-w-[52ch] text-muted">{t("workPage.intro", { count: projects.length })}</p>
       </header>
 

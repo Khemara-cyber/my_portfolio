@@ -15,17 +15,17 @@ type CapabilityData = {
 const capabilityData: CapabilityData[] = [
   {
     title: same("Frontend"),
-    description: { en: "Interfaces in React and Next.js, typed with TypeScript.", km: "Interface ដោយ React និង Next.js ជាមួយ TypeScript។" },
+    description: { en: "Interfaces that feel fast and obvious to use.", km: "ចំណុចប្រទាក់ដែលលឿន និងងាយយល់ពេលប្រើ។" },
     items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS", "Angular"],
   },
   {
     title: same("Backend"),
-    description: { en: "APIs, auth and data models with Drizzle and PostgreSQL.", km: "API ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ និងម៉ូដែលទិន្នន័យ ជាមួយ Drizzle និង PostgreSQL។" },
+    description: { en: "APIs and databases that stay organized as the product grows.", km: "API និងមូលដ្ឋានទិន្នន័យដែលនៅតែមានរបៀបរៀបរយ ទោះផលិតផលរីកធំឡើង។" },
     items: ["Route Handlers & Server Actions", "Drizzle ORM", "PostgreSQL (Neon)", "NextAuth v5 / OAuth", "REST APIs"],
   },
   {
     title: { en: "Tools", km: "ឧបករណ៍" },
-    description: { en: "Git workflows, deploys on Vercel, media through Cloudinary.", km: "Git workflow ការ deploy លើ Vercel និងមេឌៀតាម Cloudinary។" },
+    description: { en: "The workflow that gets code from my laptop to real users.", km: "លំហូរការងារដែលនាំកូដពីកុំព្យូទ័ររបស់ខ្ញុំ ទៅដល់អ្នកប្រើប្រាស់ពិតប្រាកដ។" },
     items: ["Git & GitHub", "Vercel", "Cloudinary"],
     also: { label: { en: "Also worked with", km: "ធ្លាប់ប្រើផងដែរ" }, items: ["Flutter", "Dart"] },
   },
@@ -68,9 +68,9 @@ type StatData = {
 
 /** Real, confirmed numbers only. [TODO: add more once you can verify them] */
 const statData: StatData[] = [
-  { value: 3, label: { en: "Full projects", km: "គម្រោងពេញលេញ" } },
-  { value: 90, prefix: "~", label: { en: "API files", km: "ឯកសារ API" } },
-  { value: 4, label: { en: "Team of 4 on ESAME", km: "ក្រុម 4 នាក់ក្នុង ESAME" } },
+  { value: 3, label: { en: "Full projects built", km: "គម្រោងពេញលេញ" } },
+  { value: 90, prefix: "~", label: { en: "API files on ESAME", km: "ឯកសារ API ក្នុង ESAME" } },
+  { value: 4, label: { en: "Team members on ESAME", km: "សមាជិកក្រុម ESAME" } },
 ];
 
 export const getStats = (locale: Locale) => localize(statData, locale);

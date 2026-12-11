@@ -55,13 +55,13 @@ export const site: SiteConfig = {
     full: "Srun Chankhemara",
     short: "Khemara",
   },
-  role: "Full-stack Engineer",
+  role: "Full-Stack Engineer",
   statement: {
-    en: "I build *the whole product*: the interface people use, the APIs behind it and the database underneath. On team projects I take the *backend work*, so the team can *ship*.",
-    km: "ខ្ញុំបង្កើត *ផលិតផលទាំងមូល*៖ interface ដែលមនុស្សប្រើ API នៅពីក្រោយ និង database នៅខាងក្រោមបំផុត។ ក្នុងគម្រោងក្រុម ខ្ញុំទទួលយក *ការងារ backend* ដើម្បីឲ្យក្រុមអាច *ចេញផលិតផលបាន*។",
+    en: "Code that works is the *starting line*, not the finish. I care about what comes after: software that is *clear to read*, *fast to use* and still *easy to change* six months later.",
+    km: "កូដដែលដំណើរការបាន គឺគ្រាន់តែជា*ចំណុចចាប់ផ្តើម*ប៉ុណ្ណោះ មិនមែនជាទីបញ្ចប់ទេ។ ខ្ញុំយកចិត្តទុកដាក់លើអ្វីដែលកើតឡើងបន្ទាប់៖ កម្មវិធីដែល*ងាយអាន* ប្រើប្រាស់បាន*លឿន* និងនៅតែ*ងាយស្រួលកែប្រែ* ទោះបីប្រាំមួយខែក្រោយក៏ដោយ។",
   },
   description:
-    "Khemara is a full-stack engineer and Software Engineering student at Kirirom Institute of Technology, building web products with Next.js, TypeScript and PostgreSQL.",
+    "Khemara is a Full-Stack engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
   location: {
     city: { en: "Phnom Penh", km: "ភ្នំពេញ" },
     countryCode: "KH",

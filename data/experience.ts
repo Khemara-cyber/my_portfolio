@@ -25,8 +25,8 @@ export const education = {
 };
 
 const educationL = {
-  school: { en: education.school, km: "វិទ្យាស្ថានបច្ចេកវិទ្យាគីរីរម្យ (KIT)" },
-  degree: { en: education.degree, km: "បរិញ្ញាបត្រវិស្វកម្មសូហ្វវែរ" },
+  school: { en: education.school, km: "វិទ្យាស្ថានបច្ចេកវិទ្យាគិរីរម្យ (KIT)" },
+  degree: { en: education.degree, km: "បរិញ្ញាបត្រវិស្វកម្មកម្មវិធី" },
   currentYear: same(education.currentYear),
 };
 
@@ -34,18 +34,18 @@ const timelineData: TimelineData[] = [
   {
     kind: "education",
     period: `${education.started} — ${education.expectedGraduation}`,
-    title: { en: "Software Engineering", km: "វិស្វកម្មសូហ្វវែរ" },
+    title: { en: "Software Engineering", km: "វិស្វកម្មកម្មវិធី" },
     org: educationL.school,
     description: same("[TODO: one line about your studies or focus at KIT]"),
   },
   {
     kind: "project",
     period: "2026",
-    title: { en: "Backend developer, ESAME", km: "អ្នកអភិវឌ្ឍ backend, ESAME" },
+    title: { en: "Backend developer, ESAME", km: "អ្នកអភិវឌ្ឍ Backend, ESAME" },
     org: { en: "KIT team project · team of 4", km: "គម្រោងក្រុមនៅ KIT · ក្រុម 4 នាក់" },
     description: {
-      en: "Built about 90 API files for the admin, organization, teacher and student modules and handled the team's Git workflow.",
-      km: "បានបង្កើតឯកសារ API ប្រហែល 90 សម្រាប់ម៉ូឌុល admin ស្ថាប័ន គ្រូ និងសិស្ស ហើយគ្រប់គ្រង Git workflow របស់ក្រុម។",
+      en: "Owned the backend: about 90 API files for the admin, organization, teacher and student modules. Ran the team’s Git workflow so four people could merge without blocking each other.",
+      km: "ទទួលខុសត្រូវផ្នែក Backend៖ ឯកសារ API ប្រហែល 90 សម្រាប់ម៉ូឌុលអ្នកគ្រប់គ្រង ស្ថាប័ន គ្រូ និងសិស្ស។ គ្រប់គ្រងលំហូរការងារ Git របស់ក្រុម ដើម្បីឱ្យសមាជិកទាំងបួននាក់អាច Merge កូដដោយមិនរាំងស្ទះគ្នា។",
     },
     href: "/work/esame",
   },
@@ -55,8 +55,8 @@ const timelineData: TimelineData[] = [
     title: same("NexHire"),
     org: same("[TODO: solo or team]"),
     description: {
-      en: "Full-stack job platform with role-based dashboards, messaging, OAuth and an admin panel.",
-      km: "វេទិកាស្វែងរកការងារ full-stack ជាមួយផ្ទាំងគ្រប់គ្រងតាមតួនាទី ការផ្ញើសារ OAuth និងផ្ទាំង admin។",
+      en: "A Full-Stack job platform: separate dashboards for employers and job seekers, real-time messaging, Google sign-in and an admin panel.",
+      km: "វេទិកាការងារ Full-Stack៖ ផ្ទាំងគ្រប់គ្រងដាច់ដោយឡែកសម្រាប់និយោជក និងអ្នកស្វែងរកការងារ ការផ្ញើសារភ្លាមៗ ការចូលប្រើដោយគណនី Google និងផ្ទាំងអ្នកគ្រប់គ្រង។",
     },
     href: "/work/nexhire",
   },
@@ -66,8 +66,8 @@ const timelineData: TimelineData[] = [
     title: same("KhmerCraft"),
     org: same("[TODO: solo or team]"),
     description: {
-      en: "Artisan marketplace in Angular 18 with a reusable product, store and category system.",
-      km: "ទីផ្សារសិប្បករដែលបង្កើតដោយ Angular 18 ជាមួយប្រព័ន្ធផលិតផល ហាង និងប្រភេទ ដែលអាចប្រើឡើងវិញបាន។",
+      en: "A marketplace for Cambodian artisans in Angular 18, with products, stores and categories built from shared components.",
+      km: "ទីផ្សារសម្រាប់សិប្បករខ្មែរ ដែលបង្កើតដោយ Angular 18 ដោយផលិតផល ហាង និងប្រភេទ ត្រូវបានបង្កើតពី Component រួមគ្នា។",
     },
     href: "/work/khmercraft",
   },

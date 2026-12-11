@@ -21,44 +21,39 @@ const data = {
   /** Paragraphs of the bio. The first is your confirmed role; the rest are TODO. */
   bio: [
     {
-      en: "I’m Khemara, a full-stack engineer and Software Engineering student at Kirirom Institute of Technology in Cambodia. I build web products end to end with Next.js, TypeScript and PostgreSQL — from the interface down to the database.",
-      km: "ខ្ញុំឈ្មោះ Khemara ជាវិស្វករ full-stack និងជានិស្សិតផ្នែកវិស្វកម្មសូហ្វវែរ នៅវិទ្យាស្ថានបច្ចេកវិទ្យាគីរីរម្យ ប្រទេសកម្ពុជា។ ខ្ញុំបង្កើតផលិតផលវេបពីដើមដល់ចប់ ដោយប្រើ Next.js, TypeScript និង PostgreSQL — ចាប់ពី interface រហូតដល់ database។",
+      en: "I’m Khemara, a Software Engineering student at Kirirom Institute of Technology in Cambodia. I enjoy problems that cross the whole stack: shaping the data, writing the API and making the final screen feel simple. I’ve built real projects on my own and as the backend developer in a team of four.",
+      km: "ខ្ញុំឈ្មោះ Khemara ជានិស្សិតផ្នែកវិស្វកម្មកម្មវិធី នៅវិទ្យាស្ថានបច្ចេកវិទ្យាគិរីរម្យ ប្រទេសកម្ពុជា។ ខ្ញុំចូលចិត្តបញ្ហាដែលពាក់ព័ន្ធគ្រប់ផ្នែកនៃកម្មវិធី៖ ការរៀបចំទិន្នន័យ ការសរសេរ API និងការធ្វើឱ្យអេក្រង់ចុងក្រោយងាយស្រួលប្រើ។ ខ្ញុំបានបង្កើតគម្រោងពិតប្រាកដទាំងដោយខ្លួនឯង និងជាអ្នកអភិវឌ្ឍ Backend ក្នុងក្រុមបួននាក់។",
     },
-    {
-      en: "On ESAME, a four-person team project, I owned the backend: about 90 API files across the admin, organization, teacher and student modules, plus the team’s Git workflow and merges.",
-      km: "ក្នុងគម្រោង ESAME ដែលជាគម្រោងក្រុមបួននាក់ ខ្ញុំទទួលខុសត្រូវផ្នែក backend៖ ឯកសារ API ប្រហែល 90 ក្នុងម៉ូឌុល admin ស្ថាប័ន គ្រូ និងសិស្ស ព្រមទាំង Git workflow និងការ merge របស់ក្រុម។",
-    },
-    same("[TODO: a paragraph in your own words — what you enjoy building, what you want to learn next, or what kind of team you want to join.]"),
   ] as L[],
 
-  /** "How I work": four points, drafted only from facts already on the site. */
+  /** "How I work": a short lead (title) and one line behind it. */
   principles: [
     {
-      title: { en: "The whole stack", km: "គ្រប់ផ្នែកនៃប្រព័ន្ធ" },
+      title: { en: "I think in whole products.", km: "ខ្ញុំគិតពីផលិតផលទាំងមូល។" },
       text: {
-        en: "Interface, API and database in one TypeScript codebase, with Next.js and PostgreSQL.",
-        km: "Interface, API និង database ក្នុង codebase TypeScript តែមួយ ជាមួយ Next.js និង PostgreSQL។",
+        en: "I design the database, the API and the screen together, so the pieces fit.",
+        km: "ខ្ញុំរចនាមូលដ្ឋានទិន្នន័យ API និងអេក្រង់ជាមួយគ្នា ដើម្បីឱ្យគ្រប់ផ្នែកស៊ីគ្នា។",
       },
     },
     {
-      title: { en: "APIs shaped by roles", km: "API រៀបចំតាមតួនាទី" },
+      title: { en: "I’m someone a team can rely on.", km: "ខ្ញុំជាមនុស្សដែលក្រុមអាចទុកចិត្តបាន។" },
       text: {
-        en: "On ESAME the backend is split into admin, organization, teacher and student modules, each with its own API surface.",
-        km: "ក្នុង ESAME ផ្នែក backend ត្រូវបានបែងចែកជាម៉ូឌុល admin ស្ថាប័ន គ្រូ និងសិស្ស ដោយម៉ូឌុលនីមួយៗមាន API ផ្ទាល់ខ្លួន។",
+        en: "On ESAME I owned the backend for four developers and sorted out our merges so we could keep shipping.",
+        km: "ក្នុងគម្រោង ESAME ខ្ញុំទទួលខុសត្រូវផ្នែក Backend សម្រាប់អ្នកអភិវឌ្ឍបួននាក់ និងដោះស្រាយការ Merge កូដ ដើម្បីឱ្យក្រុមអាចបន្តការងារបាន។",
       },
     },
     {
-      title: { en: "A tidy shared history", km: "ប្រវត្តិ Git រួមដែលមានសណ្តាប់ធ្នាប់" },
+      title: { en: "I learn by building.", km: "ខ្ញុំរៀនតាមរយៈការបង្កើត។" },
       text: {
-        en: "I ran the Git workflow and merges for ESAME's team of four.",
-        km: "ខ្ញុំគ្រប់គ្រង Git workflow និងការ merge សម្រាប់ក្រុមបួននាក់របស់ ESAME។",
+        en: "Next.js, Angular and Flutter all started as something I didn’t know, and became a finished project.",
+        km: "Next.js, Angular និង Flutter សុទ្ធតែចាប់ផ្តើមពីអ្វីដែលខ្ញុំមិនធ្លាប់ស្គាល់ ហើយក្លាយជាគម្រោងដែលបានបញ្ចប់។",
       },
     },
     {
-      title: { en: "Typed from the database up", km: "កំណត់ប្រភេទទិន្នន័យចាប់ពី database" },
+      title: { en: "I sweat the small things.", km: "ខ្ញុំយកចិត្តទុកដាក់លើរឿងតូចៗ។" },
       text: {
-        en: "Drizzle ORM schemas and TypeScript keep the database, the API and the interface in step.",
-        km: "Schema របស់ Drizzle ORM និង TypeScript ធ្វើឲ្យ database, API និង interface ស៊ីគ្នាជានិច្ច។",
+        en: "Clear error messages, fast pages and layouts that hold up on every screen.",
+        km: "សារកំហុសច្បាស់លាស់ ទំព័រលឿន និងប្លង់ដែលនៅតែល្អលើគ្រប់អេក្រង់។",
       },
     },
   ],
