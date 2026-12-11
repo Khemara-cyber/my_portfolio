@@ -102,7 +102,7 @@ export function Nav() {
             </ul>
 
             <div className="flex items-center gap-2">
-              <LanguageSwitcher className="mr-2" />
+              <LanguageSwitcher place="nav" className="mr-2" />
               <button
                 type="button"
                 onClick={openCommands}

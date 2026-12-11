@@ -2,6 +2,9 @@
 
 import { ViewTransition, useSyncExternalStore, type ReactNode } from "react";
 
+/** The same preview on both sides of a language switch: no morph, it just swaps. */
+const share = { "lang-switch": "none", default: "morph" };
+
 /**
  * Shared-element morphs between project previews and the case study.
  *
@@ -49,7 +52,7 @@ export function Morph({
   return (
     <ViewTransition
       name={morphName(part, slug, source)}
-      share="morph"
+      share={share}
       default="none"
     >
       {children}
@@ -75,7 +78,7 @@ export function MorphTarget({
   return (
     <ViewTransition
       name={morphName(part, slug, source)}
-      share="morph"
+      share={share}
       default="none"
     >
       {children}

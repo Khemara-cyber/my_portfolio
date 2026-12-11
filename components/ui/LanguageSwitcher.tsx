@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -10,19 +10,38 @@ import { cn } from "@/lib/utils";
 
 /** One half of the pill (and the thumb's travel), in px */
 const HALF = 40;
-const SPRING = { type: "spring", stiffness: 400, damping: 32, mass: 0.8 } as const;
-/** Let the thumb get going before the page re-renders in the new language */
-const SWITCH_DELAY = 150;
+/** Duration-based spring: settles in a predictable 300ms */
+const SLIDE = { type: "spring", duration: 0.3, bounce: 0.15 } as const;
+/** Passed to the navigation so the page crossfade and morphs sit this one out */
+export const LANG_SWITCH = "lang-switch";
+/** Which toggle was used, so focus can return to it after the page re-renders */
+const FOCUS_KEY = "lang-focus";
+
+/** One switch at a time, across every toggle on the page (nav, menu, footer). */
+let switching = false;
 
 /**
- * One pill toggle, "EN | KH". A purple thumb slides behind the active
- * language on a spring and stretches in the direction of travel like a drop
- * of liquid (scaleX 1 → 1.35 → 1, anchored on the side it leaves). Only
- * transform is animated. The language switches 150ms after the click, in a
- * transition, so the slide never stalls. Reduced motion: instant, no stretch.
+ * One pill toggle, "EN | KH", with a purple thumb behind the active language.
+ *
+ * Changing language changes the route (/en ↔ /km), which re-mounts the whole
+ * layout, this toggle included. So: the thumb slides first (300ms spring,
+ * transform only, with a slight stretch toward where it's going), and only
+ * when it has finished does the language change. The new page then draws the
+ * thumb straight in its final place, with no animation. Clicks during a
+ * switch are ignored, the scroll position is kept, and focus returns to the
+ * toggle. Reduced motion: no slide, the language changes at once.
  * role="switch": checked = Khmer. The choice is saved in NEXT_LOCALE.
  */
-export function LanguageSwitcher({ onSwitch, className }: { onSwitch?: () => void; className?: string }) {
+export function LanguageSwitcher({
+  place,
+  onSwitch,
+  className,
+}: {
+  /** Where this toggle is; used to give it focus back after the switch */
+  place: "nav" | "menu" | "footer";
+  onSwitch?: () => void;
+  className?: string;
+}) {
   const t = useTranslations("lang");
   const current = useLocale() as Locale;
   const pathname = usePathname();
@@ -30,47 +49,64 @@ export function LanguageSwitcher({ onSwitch, className }: { onSwitch?: () => voi
   const [, startTransition] = useTransition();
   const reduced = useReducedMotion();
   const [scope, animate] = useAnimate<HTMLSpanElement>();
-  // Optimistic: the thumb and labels move on click, before the page changes
+  const button = useRef<HTMLButtonElement>(null);
+  // Moves on click, ahead of the page; the page's locale takes over after
   const [km, setKm] = useState(current === "km");
-  // Follow a language change made elsewhere (Back button, another toggle)
   const [seen, setSeen] = useState(current);
   if (seen !== current) {
     setSeen(current);
     setKm(current === "km");
   }
-  const pending = useRef(false);
 
-  const toggle = () => {
-    if (pending.current) return;
-    pending.current = true;
+  // A new locale means the switch is done: accept clicks again, and give
+  // focus back to the toggle that was used (it was re-mounted).
+  useEffect(() => {
+    switching = false;
+    if (sessionStorage.getItem(FOCUS_KEY) !== place) return;
+    sessionStorage.removeItem(FOCUS_KEY);
+    if (button.current?.checkVisibility()) button.current.focus({ preventScroll: true });
+  }, [current, place]);
+
+  const toggle = async () => {
+    if (switching) return;
+    switching = true;
+    // If the navigation never lands (offline), don't stay locked
+    window.setTimeout(() => (switching = false), 4000);
+
     const next = !km;
     const locale: Locale = next ? "km" : "en";
     setKm(next);
 
-    const thumb = scope.current;
-    if (reduced) {
-      animate(thumb, { x: next ? HALF : 0, scaleX: 1 }, { duration: 0 });
-    } else {
-      // Anchor on the side it moves away from, so it stretches forward
-      animate(thumb, { originX: next ? 0 : 1 }, { duration: 0 });
-      animate(thumb, { x: next ? HALF : 0 }, SPRING);
-      animate(thumb, { scaleX: 1.35 }, { duration: 0.12, ease: "easeOut" }).then(() => animate(thumb, { scaleX: 1 }, SPRING));
+    if (!reduced) {
+      const thumb = scope.current;
+      await Promise.all([
+        animate(thumb, { x: next ? HALF : 0 }, SLIDE),
+        // Stretch from the side it leaves, back to normal by the end
+        animate(
+          thumb,
+          { scaleX: [1, 1.2, 1], originX: next ? 0 : 1 },
+          { scaleX: { duration: 0.3, times: [0, 0.4, 1], ease: "easeInOut" }, originX: { duration: 0 } },
+        ),
+      ]);
     }
 
-    window.setTimeout(() => {
-      rememberLocale(locale);
-      onSwitch?.();
-      startTransition(() => {
-        router.replace(`${pathname}${window.location.hash}`, { locale, scroll: false });
+    rememberLocale(locale);
+    sessionStorage.setItem(FOCUS_KEY, place);
+    onSwitch?.();
+    startTransition(() => {
+      router.replace(`${pathname}${window.location.search}${window.location.hash}`, {
+        locale,
+        scroll: false,
+        transitionTypes: [LANG_SWITCH],
       });
-      pending.current = false;
-    }, SWITCH_DELAY);
+    });
   };
 
   const label = "relative z-10 flex w-10 items-center justify-center text-micro tracking-[0.08em] transition-colors duration-200";
 
   return (
     <button
+      ref={button}
       type="button"
       role="switch"
       aria-checked={km}
@@ -89,7 +125,7 @@ export function LanguageSwitcher({ onSwitch, className }: { onSwitch?: () => voi
         ref={scope}
         aria-hidden
         initial={false}
-        style={{ x: km ? HALF : 0 }}
+        style={{ x: current === "km" ? HALF : 0 }}
         className="absolute inset-y-[3px] left-[3px] w-10 rounded-full bg-accent will-change-transform"
       />
       <span aria-hidden lang="en" className={cn(label, km ? "text-muted" : "text-on-accent")}>
