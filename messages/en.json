@@ -31,6 +31,7 @@
   },
   "nav": {
     "primary": "Primary",
+    "search": "Search",
     "openCommands": "Open command menu",
     "menu": "Menu",
     "close": "Close",

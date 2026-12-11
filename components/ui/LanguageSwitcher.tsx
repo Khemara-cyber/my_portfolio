@@ -3,34 +3,27 @@
 import { useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import { rememberLocale } from "@/lib/locale-client";
 import { cn } from "@/lib/utils";
 
 /**
- * Switches between English and Khmer on the same page and at the same scroll
- * position. The choice is saved in the NEXT_LOCALE cookie, which wins over
- * the browser language on later visits.
- *
- * `inline`: "EN | ខ្មែរ" (nav, footer). `buttons`: two full buttons (mobile menu).
+ * One pill toggle, "EN | KH": a purple thumb slides behind the active
+ * language (250ms). Clicking anywhere (or Space / Enter) switches to the
+ * other language on the same page and scroll position. The choice is saved
+ * in the NEXT_LOCALE cookie, which wins over the browser language later.
+ * role="switch": checked = Khmer.
  */
-export function LanguageSwitcher({
-  variant = "inline",
-  onSwitch,
-  className,
-}: {
-  variant?: "inline" | "buttons";
-  onSwitch?: () => void;
-  className?: string;
-}) {
+export function LanguageSwitcher({ onSwitch, className }: { onSwitch?: () => void; className?: string }) {
   const t = useTranslations("lang");
   const current = useLocale() as Locale;
   const pathname = usePathname();
   const router = useRouter();
   const [, startTransition] = useTransition();
+  const km = current === "km";
 
-  const switchTo = (locale: Locale) => {
-    if (locale === current) return;
+  const toggle = () => {
+    const locale: Locale = km ? "en" : "km";
     rememberLocale(locale);
     onSwitch?.();
     startTransition(() => {
@@ -38,40 +31,37 @@ export function LanguageSwitcher({
     });
   };
 
-  const labels: Record<Locale, string> = { en: variant === "inline" ? t("enShort") : t("en"), km: t("km") };
+  const half = "relative z-10 flex w-10 items-center justify-center transition-colors duration-250";
 
   return (
-    <div role="group" aria-label={t("label")} className={cn("flex items-center", variant === "buttons" ? "gap-2" : "gap-1", className)}>
-      {routing.locales.map((locale, i) => {
-        const active = locale === current;
-        return (
-          <span key={locale} className="contents">
-            {variant === "inline" && i > 0 && (
-              <span aria-hidden className="text-muted/60">
-                |
-              </span>
-            )}
-            <button
-              type="button"
-              lang={locale}
-              aria-pressed={active}
-              onClick={() => switchTo(locale)}
-              className={cn(
-                "transition-colors duration-150",
-                variant === "inline"
-                  ? "flex min-h-11 min-w-11 items-center justify-center px-1 text-meta"
-                  : "h-12 flex-1 rounded-full border px-6 text-ui",
-                active
-                  ? "font-semibold text-fg"
-                  : "text-muted hover:text-fg",
-                variant === "buttons" && (active ? "border-accent-ink text-accent-ink" : "border-line hover:border-line-strong"),
-              )}
-            >
-              {labels[locale]}
-            </button>
-          </span>
-        );
-      })}
-    </div>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={km}
+      aria-label={t("label")}
+      title={km ? t("en") : t("km")}
+      onClick={toggle}
+      className={cn(
+        // 36px pill; the ::before stretches the hit area to 44px
+        "relative inline-flex h-9 shrink-0 items-stretch rounded-full border border-line bg-surface p-[3px] select-none",
+        "before:absolute before:-inset-y-1 before:inset-x-0 before:content-['']",
+        "transition-colors duration-200 hover:border-line-strong",
+        className,
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-y-[3px] left-[3px] w-10 rounded-full bg-accent transition-transform duration-250 ease-out motion-reduce:transition-none",
+          km && "translate-x-10",
+        )}
+      />
+      <span aria-hidden lang="en" className={cn(half, "text-micro tracking-[0.08em]", km ? "text-muted" : "text-on-accent")}>
+        EN
+      </span>
+      <span aria-hidden lang="en" className={cn(half, "text-micro tracking-[0.08em]", km ? "text-on-accent" : "text-muted")}>
+        KH
+      </span>
+    </button>
   );
 }

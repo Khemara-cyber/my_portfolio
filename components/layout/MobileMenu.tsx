@@ -162,7 +162,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
                 </button>
                 <ThemeToggle />
               </div>
-              <LanguageSwitcher variant="buttons" />
+              <LanguageSwitcher className="self-start" />
               {cvReady && (
                 <a
                   {...cv}

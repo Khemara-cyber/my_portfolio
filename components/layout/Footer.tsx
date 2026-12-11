@@ -93,7 +93,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-meta text-muted md:mt-16">
           <p>{t.rich("footer.rights", { year: () => <CurrentYear /> })}</p>
-          <LanguageSwitcher className="-my-3" />
+          <LanguageSwitcher />
         </div>
       </div>
     </footer>

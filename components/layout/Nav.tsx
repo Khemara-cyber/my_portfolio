@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Download } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import dynamic from "next/dynamic";
 import { openCommands } from "@/lib/commands";
@@ -106,11 +106,18 @@ export function Nav() {
               <button
                 type="button"
                 onClick={openCommands}
-                aria-label={t("nav.openCommands")}
+                aria-label={t("nav.search")}
                 aria-keyshortcuts="Meta+K Control+K"
-                className="icon-btn"
+                className="group/search icon-btn relative"
               >
-                <kbd className="text-micro tracking-normal">{shortcut === "⌘K" ? "⌘K" : "^K"}</kbd>
+                <Search aria-hidden strokeWidth={1.5} className="size-[18px]" />
+                {/* Tooltip: hover or keyboard focus, 150ms */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-full border border-line bg-surface px-3 py-1.5 text-micro whitespace-nowrap text-fg opacity-0 transition-opacity duration-150 group-hover/search:opacity-100 group-focus-visible/search:opacity-100"
+                >
+                  {t("nav.search")} <kbd lang="en" className="ml-1 text-muted">{shortcut}</kbd>
+                </span>
               </button>
               <ThemeToggle />
               {cvReady && (
