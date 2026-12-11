@@ -25,7 +25,7 @@ export function EducationTimeline({ className }: { className?: string }) {
   return (
     <ol className={className}>
       {timeline.map((entry, i) => (
-        <li key={`${entry.title}-${i}`} className="grid-12 gap-y-2 border-t border-line py-8 last:border-b">
+        <li key={`${entry.title}-${i}`} data-reveal className="grid-12 gap-y-2 border-t border-line py-8 last:border-b">
           <p className="text-label col-span-4 text-muted md:col-span-2 lg:col-span-3">
             {filled(entry.period) ? <time>{entry.period}</time> : null}
           </p>

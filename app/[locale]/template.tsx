@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { Reveals } from "@/components/motion/Reveals";
 
 /**
  * Remounts on every route change. Wrapped in a ViewTransition, the old page
@@ -10,7 +11,9 @@ import { ViewTransition } from "react";
 export default function Template({ children }: LayoutProps<"/[locale]">) {
   return (
     <ViewTransition enter="page-fade" exit="page-fade" default="none">
-      <div>{children}</div>
+      <div>
+        <Reveals>{children}</Reveals>
+      </div>
     </ViewTransition>
   );
 }

@@ -32,6 +32,13 @@ export function RouteScroll() {
     lenis.current?.resize();
   }, [lenis, locale]);
 
+  // Text length changes with the language: re-measure pins and triggers.
+  useEffect(() => {
+    if (first.current) return;
+    const id = requestAnimationFrame(() => import("@/lib/gsap").then(({ ScrollTrigger }) => ScrollTrigger.refresh()));
+    return () => cancelAnimationFrame(id);
+  }, [locale]);
+
   useEffect(() => {
     const onPop = () => (fromHistory.current = true);
     window.addEventListener("popstate", onPop);

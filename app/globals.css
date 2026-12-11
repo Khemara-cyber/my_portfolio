@@ -418,16 +418,17 @@ html.lenis body {
     opacity: 0;
   }
 }
+/* 200ms crossfade (pages and language switches) */
 ::view-transition-old(.page-fade) {
-  animation: vt-out 150ms ease-in both;
+  animation: vt-out 200ms ease-out both;
 }
 ::view-transition-new(.page-fade) {
-  animation: vt-in 200ms ease-out 50ms both;
+  animation: vt-in 200ms ease-out both;
 }
 ::view-transition-group(.morph) {
-  /* Close to a spring with stiffness 300, damping 30 */
-  animation-duration: 480ms;
-  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+  /* Card → case study hero: 400ms, expo out */
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 2;
 }
 ::view-transition-old(.morph),

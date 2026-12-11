@@ -90,7 +90,7 @@ export function Skills() {
       <div className="shell mt-16 md:mt-24">
         <div className="grid gap-12 md:grid-cols-3 md:gap-8">
           {capabilities.map((cap) => (
-            <div key={cap.title} className="border-t border-line pt-6">
+            <div key={cap.title} data-reveal className="border-t border-line pt-6">
               <h3 className="text-h3">{cap.title}</h3>
               <p className="mt-2 text-ui text-muted">{cap.description}</p>
               <ul lang="en" className="mt-6 flex flex-col gap-2">

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowDown, Download } from "lucide-react";
+import { HeroParallax } from "@/components/motion/HeroParallax";
 import { ButtonLink } from "@/components/ui/Button";
 import { portrait } from "@/data/about";
 import { useLocale, useTranslations } from "next-intl";
@@ -15,6 +16,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
  *   0–700ms     photo opens from the bottom (clip-path) and settles (scale)
  *   150–830ms   the name rises line by line (80ms apart)
  *   450–970ms   label, sentence and buttons fade up (60ms apart)
+ *   scroll      the image layer drifts down 10% as the hero leaves (GSAP)
  * Fits the first screen at 1280×720 and 1440×900.
  */
 export function Hero() {
@@ -56,22 +58,25 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="order-first col-span-4 md:col-span-6 lg:order-none lg:col-span-5 lg:justify-self-end">
+        <HeroParallax className="order-first col-span-4 md:col-span-6 lg:order-none lg:col-span-5 lg:justify-self-end">
           <figure
             data-hero-photo
             className="hero-photo relative aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-xs bg-surface lg:h-[min(550px,calc(100svh-var(--nav-h)-96px))] lg:w-auto"
           >
-            <Image
-              src={portrait.src}
-              alt={portrait.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 440px, (min-width: 768px) 60vw, 92vw"
-              className="hero-photo-img object-cover object-top"
-            />
+            {/* Taller than the frame by 12% at the top, so the drift never shows an edge */}
+            <div data-parallax className="absolute inset-x-0 -top-[12%] bottom-0 will-change-transform">
+              <Image
+                src={portrait.src}
+                alt={portrait.alt}
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 440px, (min-width: 768px) 60vw, 92vw"
+                className="hero-photo-img object-cover object-top"
+              />
+            </div>
           </figure>
-        </div>
+        </HeroParallax>
       </div>
     </section>
   );

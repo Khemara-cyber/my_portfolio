@@ -17,6 +17,7 @@ export function Numbers() {
         {stats.map((stat, i) => (
           <div
             key={stat.label}
+            data-reveal
             className={cn("flex flex-col-reverse justify-end gap-4 border-line py-6 sm:py-0", i > 0 && "border-t sm:border-t-0 sm:border-l sm:pl-8")}
           >
             <dt className="text-label text-muted">{stat.label}</dt>

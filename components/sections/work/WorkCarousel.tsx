@@ -15,15 +15,15 @@ import { cn, pad } from "@/lib/utils";
 /** Same side margin as `.shell`, so slide 1 lines up with the page grid. */
 const EDGE = "max(var(--page-x), calc((100% - 1200px) / 2))";
 
-/** Autoplay: one slide every 4.5s, each change takes 400ms. */
-const SLIDE_MS = 4500;
+/** Autoplay: one slide every 5s, each change takes 400ms. */
+const SLIDE_MS = 5000;
 const CHANGE_S = 0.4;
 
 /**
  * Showcase carousel. Native horizontal scroll with snap points, so touch,
  * trackpad, keyboard (Tab moves through the cards) and screen readers all
- * work without JS. JS adds: prev/next, a counter, a progress line,
- * mouse drag (a drag never opens a card) and autoplay.
+ * work without JS. JS adds: prev/next, dots, ← / → keys, a counter, a
+ * progress line, mouse drag (a drag never opens a card) and autoplay.
  *
  * Autoplay pauses while the pointer is over it, while anything inside has
  * keyboard focus, during a drag, when it's off screen or the tab is hidden,
@@ -175,6 +175,16 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
       className="relative"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={() => setHeld(false)}
+      onKeyDown={(e) => {
+        if (e.target instanceof HTMLInputElement) return;
+        if (e.key === "ArrowRight" && index < projects.length - 1) {
+          e.preventDefault();
+          go(index + 1);
+        } else if (e.key === "ArrowLeft" && index > 0) {
+          e.preventDefault();
+          go(index - 1);
+        }
+      }}
       onFocus={() => setHeld(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
@@ -259,6 +269,28 @@ export function WorkCarousel({ projects }: { projects: Project[] }) {
             style={{ transform: `scaleX(${Math.max(progress, 1 / projects.length)})` }}
           />
         </div>
+        {projects.length > 1 && (
+          <div className="-mx-3 flex">
+            {projects.map((p, i) => (
+              <button
+                key={p.slug}
+                type="button"
+                aria-label={t("carousel.goTo", { n: i + 1 })}
+                aria-current={i === index ? "true" : undefined}
+                onClick={() => go(i)}
+                className="group/dot flex size-11 items-center justify-center"
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "size-2 rounded-full border transition-colors duration-150",
+                    i === index ? "border-fg bg-fg" : "border-muted group-hover/dot:border-fg",
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+        )}
         <div className="flex gap-2">
           {!reduced && projects.length > 1 && (
             <button
