@@ -22,6 +22,8 @@ export function RouteScroll() {
   const locale = useLocale();
   const first = useRef(true);
   const fromHistory = useRef(false);
+  /** Last pathname handled: the effect below also re-runs when Lenis is re-created (a language switch re-mounts it), which is not a new page. */
+  const lastPath = useRef(pathname);
 
   useEffect(() => {
     const saved = sessionStorage.getItem(LANG_SCROLL_KEY);
@@ -51,6 +53,8 @@ export function RouteScroll() {
       first.current = false;
       return;
     }
+    if (pathname === lastPath.current) return;
+    lastPath.current = pathname;
     if (fromHistory.current) {
       fromHistory.current = false;
       // Lenis keeps its own target: sync it to wherever the browser restored.

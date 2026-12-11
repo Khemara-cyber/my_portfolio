@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { motion, useAnimate, useReducedMotion } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -48,7 +48,11 @@ export function LanguageSwitcher({
   const router = useRouter();
   const [, startTransition] = useTransition();
   const reduced = useReducedMotion();
-  const [scope, animate] = useAnimate<HTMLSpanElement>();
+  // The thumb's position and stretch. Set here only, so it is right whether
+  // the toggle is re-mounted by the switch (nav, footer) or stays (menu).
+  const x = useMotionValue(current === "km" ? HALF : 0);
+  const scaleX = useMotionValue(1);
+  const originX = useMotionValue(0);
   const button = useRef<HTMLButtonElement>(null);
   // Moves on click, ahead of the page; the page's locale takes over after
   const [km, setKm] = useState(current === "km");
@@ -62,10 +66,12 @@ export function LanguageSwitcher({
   // focus back to the toggle that was used (it was re-mounted).
   useEffect(() => {
     switching = false;
+    x.jump(current === "km" ? HALF : 0);
+    scaleX.jump(1);
     if (sessionStorage.getItem(FOCUS_KEY) !== place) return;
     sessionStorage.removeItem(FOCUS_KEY);
     if (button.current?.checkVisibility()) button.current.focus({ preventScroll: true });
-  }, [current, place]);
+  }, [current, place, x, scaleX]);
 
   const toggle = async () => {
     if (switching) return;
@@ -77,16 +83,14 @@ export function LanguageSwitcher({
     const locale: Locale = next ? "km" : "en";
     setKm(next);
 
-    if (!reduced) {
-      const thumb = scope.current;
+    if (reduced) {
+      x.jump(next ? HALF : 0);
+    } else {
+      // Stretch from the side it leaves, back to normal width by the end
+      originX.jump(next ? 0 : 1);
       await Promise.all([
-        animate(thumb, { x: next ? HALF : 0 }, SLIDE),
-        // Stretch from the side it leaves, back to normal by the end
-        animate(
-          thumb,
-          { scaleX: [1, 1.2, 1], originX: next ? 0 : 1 },
-          { scaleX: { duration: 0.3, times: [0, 0.4, 1], ease: "easeInOut" }, originX: { duration: 0 } },
-        ),
+        animate(x, next ? HALF : 0, SLIDE),
+        animate(scaleX, [1, 1.2, 1], { duration: 0.3, times: [0, 0.4, 1], ease: "easeInOut" }),
       ]);
     }
 
@@ -122,10 +126,9 @@ export function LanguageSwitcher({
       )}
     >
       <motion.span
-        ref={scope}
         aria-hidden
         initial={false}
-        style={{ x: current === "km" ? HALF : 0 }}
+        style={{ x, scaleX, originX }}
         className="absolute inset-y-[3px] left-[3px] w-10 rounded-full bg-accent will-change-transform"
       />
       <span aria-hidden lang="en" className={cn(label, km ? "text-muted" : "text-on-accent")}>
