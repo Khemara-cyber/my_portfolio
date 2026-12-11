@@ -16,7 +16,8 @@
     "emailCopied": "Email copied",
     "copy": "Copy",
     "copied": "Copied",
-    "copyEmail": "Copy email address"
+    "copyEmail": "Copy email address",
+    "sketch": "Layout sketch"
   },
   "lang": {
     "label": "Change language / ប្តូរភាសា",
@@ -154,10 +155,10 @@
   },
   "github": {
     "label": "GitHub",
-    "total": "{count} contributions in the last year",
-    "day": "{count} on {date}",
     "less": "Less",
-    "more": "More"
+    "more": "More",
+    "contributions": "{count} contributions in the last year",
+    "imgLabel": "{count} GitHub contributions in the last year"
   },
   "contact": {
     "title": "Get in touch",
@@ -202,7 +203,9 @@
       "reason": "Please choose what this is about.",
       "messageShort": "A little more detail, please — at least 20 characters.",
       "messageLong": "Please keep it under 2000 characters."
-    }
+    },
+    "required": "All fields are required.",
+    "openInApp": "Open this message in your email app"
   },
   "notFound": {
     "title": "Page not found",

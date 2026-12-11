@@ -7,14 +7,17 @@ import { cn } from "@/lib/utils";
  * passes for a real screenshot. Fluid (percent-based) so it fills any box —
  * a 16:10 card or a full-screen zoom frame — without distortion.
  */
+import { useTranslations } from "next-intl";
+
 export function Wireframe({ kind, label, className }: { kind: WireframeKind; label: string; className?: string }) {
+  const t = useTranslations("common");
   return (
     <div aria-hidden className={cn("absolute inset-0 overflow-hidden bg-surface", className)}>
       {kind === "dashboard" && <Dashboard />}
       {kind === "exam" && <Exam />}
       {kind === "store" && <Store />}
       <span className="text-label absolute bottom-[3%] left-[3%] bg-surface px-1 text-micro text-muted">
-        Layout sketch · {label}
+        {t("sketch")} · {label}
       </span>
     </div>
   );

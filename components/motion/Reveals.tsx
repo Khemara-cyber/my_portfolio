@@ -47,6 +47,7 @@ export function Reveals({ children }: { children: ReactNode }) {
       );
     });
 
+    if (blocks.length === 0) return;
     gsap.set(blocks, reduced ? { opacity: 0 } : { opacity: 0, y: 16 });
     ScrollTrigger.batch(blocks, {
       start: "top 85%",

@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
     BUILD_YEAR: String(new Date().getFullYear()),
   },
   cacheComponents: true,
+  // CSS arrives with the HTML (no render-blocking request): most visitors are new.
+  experimental: { inlineCss: true },
   partialPrefetching: true,
   turbopack: {
     rules: {

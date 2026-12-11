@@ -5,9 +5,11 @@ import { useForm, useWatch, type FieldError } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { sendContact } from "@/lib/contact";
 import {
   CONTACT_REASONS,
+  REASON_KEYS,
   MESSAGE_MAX,
   contactSchema,
   type ContactInput,
@@ -34,6 +36,7 @@ function Field({
   error?: FieldError;
   children: ReactNode;
 }) {
+  const t = useTranslations("form");
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
@@ -45,7 +48,7 @@ function Field({
       {children}
       {/* Reserved line height: errors appearing never shift the layout */}
       <p id={`${id}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
-        {error?.message}
+        {error?.message && t(`errors.${error.message}` as "errors.email")}
       </p>
     </div>
   );
@@ -66,6 +69,7 @@ export function ContactForm({
   email: string;
   className?: string;
 }) {
+  const t = useTranslations("form");
   const uid = useId();
   const ids = { name: `${uid}-name`, email: `${uid}-email`, reason: `${uid}-reason`, message: `${uid}-message` };
   const [result, setResult] = useState<ContactResult | null>(null);
@@ -110,7 +114,7 @@ export function ContactForm({
   // Built at click time so it always carries the current message.
   function mailto() {
     const v = getValues();
-    const subject = `${v.reason ?? "Hello"} — from ${v.name}`;
+    const subject = t("subject", { reason: v.reason ? t(`reasons.${REASON_KEYS[v.reason]}`) : t("hello"), name: v.name });
     const body = `${v.message}\n\n— ${v.name} (${v.email})`;
     return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
@@ -118,8 +122,8 @@ export function ContactForm({
   if (result?.status === "sent") {
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className={cn("border-t border-line pt-8 focus:outline-none", className)}>
-        <p className="text-label text-muted">Message sent</p>
-        <p className="text-h3 mt-3">Thanks, I&rsquo;ll reply within 1-2 days.</p>
+        <p className="text-label text-muted">{t("sentLabel")}</p>
+        <p className="text-h3 mt-3">{t("sentTitle")}</p>
         <button
           type="button"
           onClick={() => {
@@ -128,7 +132,7 @@ export function ContactForm({
           }}
           className="u-link mt-6 inline-flex min-h-11 items-center"
         >
-          Send another message
+          {t("sendAnother")}
         </button>
       </div>
     );
@@ -137,11 +141,11 @@ export function ContactForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate aria-describedby={`${uid}-note`} className={cn("flex flex-col gap-4", className)}>
       <p id={`${uid}-note`} className="text-sm text-muted">
-        All fields are required.
+        {t("required")}
       </p>
 
       <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        <Field id={ids.name} label="Your name" error={errors.name}>
+        <Field id={ids.name} label={t("name")} error={errors.name}>
           <input
             id={ids.name}
             type="text"
@@ -152,7 +156,7 @@ export function ContactForm({
             {...register("name")}
           />
         </Field>
-        <Field id={ids.email} label="Email" error={errors.email}>
+        <Field id={ids.email} label={t("email")} error={errors.email}>
           <input
             id={ids.email}
             type="email"
@@ -169,7 +173,7 @@ export function ContactForm({
 
       {/* Reason: chips (radio group) */}
       <fieldset aria-describedby={`${ids.reason}-error`}>
-        <legend className="text-ui font-medium">What&rsquo;s this about?</legend>
+        <legend className="text-ui font-medium">{t("topic")}</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {CONTACT_REASONS.map((r) => (
             <label key={r} className="relative">
@@ -187,19 +191,19 @@ export function ContactForm({
                   errors.reason && "border-accent-ink",
                 )}
               >
-                {r}
+                {t(`reasons.${REASON_KEYS[r]}`)}
               </span>
             </label>
           ))}
         </div>
         <p id={`${ids.reason}-error`} className="mt-2 min-h-[1.25rem] text-sm leading-5 text-accent-ink">
-          {errors.reason?.message}
+          {errors.reason?.message && t(`errors.${errors.reason.message}` as "errors.reason")}
         </p>
       </fieldset>
 
       <Field
         id={ids.message}
-        label="Message"
+        label={t("message")}
         error={errors.message}
         hint={
           <span
@@ -215,7 +219,7 @@ export function ContactForm({
           rows={5}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={`${ids.message}-error`}
-          placeholder="A few lines about the role, project or idea."
+          placeholder={t("placeholder")}
           className={cn(fieldCls, "resize-y leading-relaxed")}
           {...register("message")}
         />
@@ -233,7 +237,7 @@ export function ContactForm({
           disabled={isSubmitting}
           className="inline-flex min-h-12 items-center gap-3 rounded-xs bg-accent px-6 text-label text-on-accent transition-colors duration-150 hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg disabled:opacity-70"
         >
-          {isSubmitting ? "Sending…" : "Send message"}
+          {isSubmitting ? t("sending") : t("send")}
           {isSubmitting ? (
             <LoaderCircle aria-hidden strokeWidth={1.5} className="size-4 animate-spin motion-reduce:animate-none" />
           ) : (
@@ -244,10 +248,10 @@ export function ContactForm({
             />
           )}
         </button>
-        <p className="max-w-[38ch] text-sm text-muted">Goes straight to my inbox.</p>
+        <p className="max-w-[38ch] text-sm text-muted">{t("note")}</p>
         {/* Announces the wait to screen readers; the button text shows it visually */}
         <p role="status" className="sr-only">
-          {isSubmitting ? "Sending your message…" : ""}
+          {isSubmitting ? t("sendingLive") : ""}
         </p>
       </div>
 
@@ -265,15 +269,11 @@ export function ContactForm({
             className="card focus:outline-none"
           >
             <p className="text-h3">
-              {result.status === "rate_limited"
-                ? "That’s a lot of messages in a short time."
-                : "Sorry, your message couldn’t be sent."}
+              {result.status === "rate_limited" ? t("limitTitle") : t("errorTitle")}
             </p>
             <p className="mt-2 text-muted">
-              {result.status === "rate_limited"
-                ? "Please wait a few minutes, or email me directly at "
-                : "Your message is still here. Try again, or email me directly at "}
-              <a href={`mailto:${email}`} className="u-link text-fg">
+              {result.status === "rate_limited" ? t("limitBody") : t("errorBody")}{" "}
+              <a href={`mailto:${email}`} lang="en" className="u-link text-fg">
                 {email}
               </a>
               .
@@ -285,7 +285,7 @@ export function ContactForm({
               }}
               className="u-link mt-4 inline-flex min-h-11 items-center gap-2"
             >
-              Open this message in your email app
+              {t("openInApp")}
               <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-3.5 text-accent-ink" />
             </a>
           </motion.div>

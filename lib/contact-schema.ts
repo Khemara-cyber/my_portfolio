@@ -5,19 +5,27 @@ import { z } from "zod";
  * server function (re-validates; never trust the client).
  */
 export const CONTACT_REASONS = ["Job opportunity", "Freelance project", "Collaboration", "Just saying hi"] as const;
+/** Label key for each reason in messages/*.json (form.reasons.*); the email keeps the English value. */
+export const REASON_KEYS = { "Job opportunity": "job", "Freelance project": "freelance", Collaboration: "collab", "Just saying hi": "hi" } as const;
+
+/**
+ * Error messages are keys (form.errors.* in messages/*.json), so the form
+ * shows them in the visitor's language, whether they come from the client
+ * or from the server's re-check.
+ */
 
 export const MESSAGE_MIN = 20;
 export const MESSAGE_MAX = 2000;
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name.").max(80, "That name is a bit long — 80 characters max."),
-  email: z.email("Please enter a valid email address, like name@example.com."),
-  reason: z.enum(CONTACT_REASONS, "Please choose what this is about."),
+  name: z.string().trim().min(2, "nameShort").max(80, "nameLong"),
+  email: z.email("email"),
+  reason: z.enum(CONTACT_REASONS, "reason"),
   message: z
     .string()
     .trim()
-    .min(MESSAGE_MIN, `A little more detail, please — at least ${MESSAGE_MIN} characters.`)
-    .max(MESSAGE_MAX, `Please keep it under ${MESSAGE_MAX} characters.`),
+    .min(MESSAGE_MIN, "messageShort")
+    .max(MESSAGE_MAX, "messageLong"),
   /** Honeypot: hidden from people, filled in by naive bots. */
   company: z.string().max(0).optional(),
 });
