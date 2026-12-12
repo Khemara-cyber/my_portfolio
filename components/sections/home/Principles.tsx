@@ -31,12 +31,12 @@ export function Principles() {
           {principles.map((p, i) => (
             <li key={p.title} className={cn(i % 2 === 1 && "sm:translate-y-14")}>
               <Tilt>
-                <article className={cn("card card-hover flex h-full min-h-[260px] flex-col", i === 0 && "on-sand border-transparent bg-sand text-on-sand")}>
-                  <span lang="en" className={cn("font-display text-6xl font-semibold tracking-[-0.06em]", i === 0 ? "text-on-sand/25" : "text-accent-ink/80")}>
+                <article className={cn("card card-hover flex h-full min-h-[260px] flex-col", i === 0 && "on-sand border-transparent bg-[linear-gradient(160deg,var(--block),var(--block-2))] text-on-block")}>
+                  <span lang="en" className={cn("font-display text-6xl font-semibold tracking-[-0.06em]", i === 0 ? "text-on-block/25" : "text-accent-ink/80")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-h3 mt-auto pt-10">{p.title}</h3>
-                  <p className={cn("text-ui mt-3", i === 0 ? "text-on-sand/75" : "text-muted")}>{p.text}</p>
+                  <p className={cn("text-ui mt-3", i === 0 ? "text-on-block/75" : "text-muted")}>{p.text}</p>
                 </article>
               </Tilt>
             </li>

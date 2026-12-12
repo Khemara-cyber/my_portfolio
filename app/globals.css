@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens: navy · sand · gold, 60-30-10
+   Design tokens, 60-30-10. Dark: black · dark red · red accent, cream type. Light: off-white · near-black type · dark red
    60% --bg      deep navy (the page, panels, depth)
    30% --sand    warm sand (all text, solid sand cards, light mode page)
    10% --accent  champagne gold (primary actions, highlights, focus, progress)
@@ -11,56 +11,75 @@
 
 :root,
 [data-theme="dark"] {
-  /* 60: near-black navy, layered in three steps of depth */
-  --bg: #080b13;
-  --bg-deep: #05070c;
-  --surface: #0e131f;
-  --surface-deep: #141b2b;
-  /* 30: sand, slightly softened for long reading on black */
-  --sand: #e8dcc8;
-  --sand-2: #d4c6ad;
-  --text: #ece4d6;
-  --muted: #8e95a6;
-  --line: rgb(232 220 200 / 0.08);
-  --line-strong: rgb(232 220 200 / 0.18);
-  /* 10: champagne gold, used sparingly */
-  --accent: #d4b483;
-  --accent-text: #dcc196; /* on #080b13: 11.3:1 */
-  --on-accent: #080b13;
-  --on-sand: #0b0f19;
-  --danger: #ff8a7d;
-  /* glass and light: quieter than before */
-  --glass: rgb(14 19 31 / 0.72);
-  --glass-strong: rgb(11 15 25 / 0.9);
-  --glass-edge: rgb(232 220 200 / 0.09);
-  --glow: rgb(212 180 131 / 0.1);
-  --glow-sand: rgb(232 220 200 / 0.05);
+  /* 60: black, neutral (no tint), three steps of depth */
+  --bg: #0a0a0a;
+  --bg-deep: #050505;
+  /* 30: dark red, for cards, panels, glass bars and borders */
+  --surface: #2a0d10;
+  --surface-deep: #3a1115;
+  /* type: cream */
+  --sand: #efe3cf;
+  --sand-2: #dccbb0;
+  --text: #f2e6d6;
+  --muted: #b8a3a0; /* 7.6:1 on black, 6.9:1 on the darkest red card */
+  --line: rgb(190 50 55 / 0.22);
+  --line-strong: rgb(190 50 55 / 0.42);
+  /* 10: a brighter red, only for buttons, dots and highlights */
+  --accent: #b3161e;
+  --accent-text: #ec6560; /* 6.2:1 on black, 5.7:1 on red cards */
+  --gradient-end: #c2383c; /* red end of the name fade (large text) */
+  --on-accent: #fbeedd; /* 6:1 */
+  --on-sand: #0a0a0a;
+  --danger: #ff9580;
+  /* solid feature blocks and the disc behind my photo */
+  --block: #8a1219;
+  --block-2: #4a0a0e;
+  --on-block: #f5e9d8;
+  --disc: #7a1418;
+  --disc-2: #1a0606;
+  /* glass (dark red) and light */
+  --glass: rgb(42 13 16 / 0.72);
+  --glass-strong: rgb(30 9 11 / 0.92);
+  --glass-edge: rgb(220 80 80 / 0.14);
+  --glow: rgb(150 20 26 / 0.3);
+  --glow-sand: rgb(239 227 207 / 0.05);
+  --nav-bg: rgb(10 10 10 / 0.72);
+  --nav-edge: rgb(255 255 255 / 0.07);
   --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -24px rgb(0 0 0 / 0.85), 0 12px 24px -12px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f3ece0;
-  --bg-deep: #ebe2d2;
-  --surface: #fbf7f0;
-  --surface-deep: #e8dcc8;
-  --sand: #e8dcc8;
-  --sand-2: #dccdb3;
-  --text: #0f1626;
-  --muted: #545c6e;
-  --line: rgb(15 22 38 / 0.12);
-  --line-strong: rgb(15 22 38 / 0.26);
-  --accent: #c9a66b;
-  --accent-text: #7a5822; /* bronze on sand: 5.5:1 */
-  --on-accent: #0f1626;
-  --on-sand: #0f1626;
-  --danger: #c23a2a;
-  --glass: rgb(251 247 240 / 0.66);
-  --glass-strong: rgb(251 247 240 / 0.9);
-  --glass-edge: rgb(15 22 38 / 0.1);
-  --glow: rgb(201 166 107 / 0.22);
-  --glow-sand: rgb(15 22 38 / 0.05);
-  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 60px -28px rgb(15 22 38 / 0.35), 0 12px 24px -14px rgb(15 22 38 / 0.2);
+  /* Same family as dark, inverted: warm off-white, near-black type, dark red */
+  --bg: #f5f1ec;
+  --bg-deep: #ece6df;
+  --surface: #fffdfa;
+  --surface-deep: #ede5df;
+  --sand: #efe3cf;
+  --sand-2: #dccbb0;
+  --text: #140f0f;
+  --muted: #5e5553; /* on bg 6.4:1 */
+  --line: rgb(120 20 25 / 0.12);
+  --line-strong: rgb(120 20 25 / 0.26);
+  --accent: #9b1c22;
+  --accent-text: #8a171d; /* on bg 8.4:1 */
+  --gradient-end: #9b1c22;
+  --on-accent: #fbeedd; /* 7.1:1 */
+  --on-sand: #140f0f;
+  --danger: #b3261e;
+  --block: #8a1219;
+  --block-2: #4a0a0e;
+  --on-block: #f5e9d8;
+  --disc: #8a1219;
+  --disc-2: #3a0a0c;
+  --glass: rgb(255 253 250 / 0.7);
+  --glass-strong: rgb(255 253 250 / 0.92);
+  --glass-edge: rgb(120 20 25 / 0.1);
+  --glow: rgb(155 28 34 / 0.18);
+  --glow-sand: rgb(20 15 15 / 0.05);
+  --nav-bg: rgb(245 241 236 / 0.8);
+  --nav-edge: rgb(20 15 15 / 0.08);
+  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 60px -28px rgb(40 10 12 / 0.3), 0 12px 24px -14px rgb(40 10 12 / 0.16);
   color-scheme: light;
 }
 
@@ -116,6 +135,9 @@
   --color-accent-ink: var(--accent-text);
   --color-on-accent: var(--on-accent);
   --color-on-sand: var(--on-sand);
+  --color-block: var(--block);
+  --color-on-block: var(--on-block);
+  --color-disc: var(--disc);
   --color-danger: var(--danger);
 
   /* Kantumruy Pro only covers Khmer (unicode-range), so it fills in Khmer
@@ -226,7 +248,7 @@
 
 /* Sand→gold text gradient for one highlighted word */
 @utility text-gradient {
-  background: linear-gradient(100deg, var(--text) 10%, var(--accent-text) 90%);
+  background: linear-gradient(100deg, var(--text) 10%, var(--gradient-end) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -481,7 +503,7 @@
   }
   /* On a solid sand card the ring is navy */
   .on-sand :focus-visible {
-    outline-color: var(--on-sand);
+    outline-color: var(--on-block);
   }
 
   /* Main gets focus from the skip link / back-to-top; no ring needed */
@@ -846,7 +868,7 @@ body:lang(km),
   box-shadow: 0 0 60px -6px var(--glow), 0 30px 50px -20px rgb(0 0 0 / 0.5);
 }
 [data-theme="light"] .plane {
-  box-shadow: 0 30px 50px -24px rgb(15 22 38 / 0.3);
+  box-shadow: 0 30px 50px -24px rgb(40 10 12 / 0.3);
 }
 
 /* Wireframe globe that turns (Glance.tsx). Meridians slide across a

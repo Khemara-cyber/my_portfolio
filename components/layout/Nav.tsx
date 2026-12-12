@@ -32,9 +32,9 @@ function useShortcutLabel() {
 
 /**
  * Nav: a floating glass bar, inset from the screen edges. Logo left, page
- * links in the middle (the current one on a sliding sand pill),
- * language, search, theme and the gold Résumé button on the right. Fully
- * transparent at the very top; glass once the page scrolls. Hides on scroll
+ * links in the middle as plain text (the current one underlined in red),
+ * language, search, theme and the accent Résumé button on the right. Fully
+ * transparent at the very top; neutral frosted glass once the page scrolls. Hides on scroll
  * down, returns on scroll up or keyboard focus (250ms).
  * Below 1024px: logo + a "menu" button; everything else is in the menu.
  */
@@ -106,13 +106,13 @@ export function Nav() {
           className={cn(
             "mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-6 rounded-full border pr-2 pl-4 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 md:pl-5",
             scrolled
-              ? "border-(--glass-edge) bg-(--glass-strong) shadow-(--shadow-3d) backdrop-blur-xl"
+              ? "border-(--nav-edge) bg-(--nav-bg) shadow-[0_20px_40px_-24px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-saturate-150"
               : "border-transparent bg-transparent",
           )}
         >
           <Logo />
 
-          <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-[color-mix(in_oklab,var(--surface)_45%,transparent)] p-1 backdrop-blur-md lg:flex">
+          <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 lg:flex">
             {site.nav.map((item, i) => {
               const active = isActive(pathname, item.href);
               return (
@@ -121,11 +121,11 @@ export function Nav() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex h-10 items-center gap-2 rounded-full px-4 text-ui font-medium transition-colors duration-200",
-                      active ? "bg-sand text-on-sand" : "text-muted hover:bg-[color-mix(in_oklab,var(--text)_8%,transparent)] hover:text-fg",
+                      "relative flex h-11 items-center px-4 text-ui font-medium transition-colors duration-200",
+                      "after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out",
+                      active ? "text-fg after:scale-x-100" : "text-muted after:scale-x-0 hover:text-fg",
                     )}
                   >
-                    {active && <span aria-hidden className="size-1.5 rounded-full bg-accent" />}
                     {t(`common.${item.key}`)}
                   </Link>
                 </li>

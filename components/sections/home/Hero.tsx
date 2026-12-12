@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Download } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { SectionRail } from "@/components/layout/SectionRail";
 import { DepthScene } from "@/components/motion/DepthScene";
+import { PortraitStage } from "@/components/motion/PortraitStage";
 import { ButtonLink } from "@/components/ui/Button";
 import { portraitCutout as portrait } from "@/data/about";
 import { cvLink, cvReady, displayName, getSite } from "@/data/site";
@@ -13,21 +14,14 @@ import type { Locale } from "@/i18n/routing";
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 const z = (depth: number, extra?: CSSProperties) => ({ "--z": depth, ...extra }) as CSSProperties;
 
-/** Glass chips floating around the portrait: the core stack (real, from data/skills) */
-const CHIPS = [
-  { name: "Next.js", pos: "left-[2%] top-[18%]", depth: 1.2, f: "4.6s" },
-  { name: "TypeScript", pos: "right-[0%] top-[8%]", depth: 0.9, f: "5.4s" },
-  { name: "PostgreSQL", pos: "right-[-4%] top-[52%]", depth: 1.4, f: "4.2s" },
-  { name: "Drizzle ORM", pos: "left-[-6%] top-[58%]", depth: 1.05, f: "5s" },
-];
-
 /**
  * Home hero, an immersive 3D stage.
  * Left: status, my name (two lines, the second in a sand→gold gradient),
- * one sentence, two actions and three quick facts.
- * Right: a layered scene that drifts with the pointer (DepthScene): a sand
- * disc with a slowly turning gold ring, my photo (background removed),
- * floating glass chips with my core stack and a "currently" card. On scroll
+ * one sentence, two actions and two quick facts.
+ * Right: my photo (background removed) on a disc with a slowly turning
+ * ring; the scene drifts with the pointer (DepthScene). On hover the stage
+ * tilts toward the pointer, a light follows it across the disc, the rings
+ * open out and the photo lifts (PortraitStage). On scroll
  * the scene tips back and sinks away, as if diving into the page.
  * Below 1024px the scene sits under the text.
  */
@@ -88,11 +82,10 @@ export function Hero() {
             )}
           </div>
 
-          <dl className="intro-up mt-12 grid max-w-[520px] grid-cols-3 gap-4 border-t border-line pt-6" style={d(580)}>
+          <dl className="intro-up mt-12 grid max-w-[360px] grid-cols-2 gap-4 border-t border-line pt-6" style={d(580)}>
             {[
               [t("factProjectsLabel"), `0${projects.value}`],
               [t("factTeamLabel"), `0${team.value}`],
-              [t("factTimeLabel"), "UTC+7"],
             ].map(([label, value]) => (
               <div key={label} className="flex flex-col-reverse gap-1">
                 <dt className="text-micro text-muted">{label}</dt>
@@ -110,15 +103,20 @@ export function Hero() {
             className="intro-scene preserve-3d relative mx-auto aspect-[4/4.4] w-[86%] max-w-[560px] md:w-full"
             style={{ ...d(200), transform: "rotateX(calc(var(--sp, 0) * 14deg)) translateY(calc(var(--sp, 0) * 60px)) scale(calc(1 - var(--sp, 0) * 0.12))" }}
           >
-            {/* Disc + turning ring */}
+            <PortraitStage className="absolute inset-0">
+            {/* Disc, a light that follows the pointer, and two rings that open out on hover */}
             <div className="depth absolute inset-x-[6%] top-[6%] aspect-square" style={z(0.25)}>
-              <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--sand),var(--sand-2)_55%,color-mix(in_oklab,var(--sand-2)_55%,var(--bg))_100%)] shadow-[0_40px_120px_-30px_var(--glow)]" />
-              <div className="absolute -inset-[5%] rounded-full border border-dashed border-accent/60 motion-safe:animate-[spin-slow_40s_linear_infinite]" />
-              <div className="absolute -inset-[11%] rounded-full border border-line" />
+              <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--disc),var(--disc-2)_55%,color-mix(in_oklab,var(--disc-2)_55%,var(--bg))_100%)] shadow-[0_40px_120px_-30px_var(--glow)] transition-[scale,filter,box-shadow] duration-500 ease-out group-hover/portrait:brightness-125 group-hover/portrait:shadow-[0_40px_140px_-20px_var(--glow)] motion-safe:group-hover/portrait:scale-[1.03]" />
+              <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_var(--px,50%)_var(--py,40%),rgb(255_140_120/0.28),transparent_45%)] opacity-0 mix-blend-screen transition-opacity duration-300 group-hover/portrait:opacity-100" />
+              <div className="absolute -inset-[5%] transition-[scale,opacity] duration-700 ease-out motion-safe:group-hover/portrait:scale-[1.05]">
+                <div className="size-full rounded-full border border-dashed border-accent/60 motion-safe:animate-[spin-slow_40s_linear_infinite]" />
+              </div>
+              <div className="absolute -inset-[11%] rounded-full border border-line transition-[scale,border-color] duration-700 ease-out group-hover/portrait:border-accent/40 motion-safe:group-hover/portrait:scale-[1.07]" />
             </div>
 
-            {/* Me */}
+            {/* Me: lifts toward you on hover */}
             <div className="depth absolute inset-0" style={z(0.5)}>
+              <div className="absolute inset-0 origin-bottom transition-[translate,scale,filter] duration-500 ease-out group-hover/portrait:drop-shadow-[0_24px_40px_var(--glow)] motion-safe:group-hover/portrait:-translate-y-2 motion-safe:group-hover/portrait:scale-[1.035]">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
@@ -128,34 +126,10 @@ export function Hero() {
                 sizes="(min-width: 1024px) 560px, 90vw"
                 className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_62%,transparent_96%)]"
               />
-            </div>
-
-            {/* Floating stack chips */}
-            {CHIPS.map((c, i) => (
-              <div key={c.name} aria-hidden className={`depth absolute ${c.pos}`} style={z(c.depth)}>
-                <span
-                  lang="en"
-                  className="intro-up glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-micro text-fg md:px-3.5 md:py-2 md:text-xs"
-                  style={d(700 + i * 90)}
-                >
-                  <span className="float inline-flex items-center gap-2" style={{ "--f": c.f } as CSSProperties}>
-                    <span className="size-1.5 rounded-full bg-accent" />
-                    {c.name}
-                  </span>
-                </span>
-              </div>
-            ))}
-
-            {/* Currently card */}
-            <div className="depth absolute right-[-2%] bottom-[6%] md:right-[-4%]" style={z(1.3)}>
-              <div className="intro-up glass max-w-[200px] rounded-2xl p-3.5 md:max-w-[230px] md:p-4" style={d(1000)}>
-                <p className="text-micro flex items-center gap-2 text-accent-ink">
-                  <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-                  {t("currently")}
-                </p>
-                <p className="mt-1.5 text-meta leading-snug font-medium text-fg md:text-ui">{t("currentlyText")}</p>
               </div>
             </div>
+            </PortraitStage>
+
           </div>
         </div>
 

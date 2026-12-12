@@ -7,7 +7,7 @@ export type Theme = "dark" | "light";
 
 export const THEME_STORAGE_KEY = "theme";
 
-export const THEME_COLORS = { dark: "#080b13", light: "#f3ece0" } as const;
+export const THEME_COLORS = { dark: "#0a0a0a", light: "#f5f1ec" } as const;
 
 /** Runs in <head> before paint so the saved theme never flashes. */
 export const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}")==="light"?"light":"dark";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"${THEME_COLORS.light}":"${THEME_COLORS.dark}")}catch(e){}})()`;

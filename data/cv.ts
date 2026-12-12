@@ -34,7 +34,7 @@ export type CvEntry = {
 
 export const cv = {
   name: site.name.full,
-  title: "Full-stack Engineer",
+  title: "Software Engineer",
   location: "Phnom Penh, Cambodia",
   phone: site.phone,
   email: site.email,

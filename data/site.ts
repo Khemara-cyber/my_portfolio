@@ -58,9 +58,9 @@ export const site: SiteConfig = {
     full: "ស្រ៊ុន ច័ន្ទខេមរា",
     short: "ខេមរា",
   },
-  role: "Full-Stack Engineer",
+  role: "Software Engineer",
   description:
-    "Khemara is a Full-Stack engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
+    "Khemara is a software engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
   location: {
     city: { en: "Phnom Penh", km: "ភ្នំពេញ" },
     countryCode: "KH",

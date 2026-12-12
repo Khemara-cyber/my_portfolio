@@ -69,16 +69,13 @@
     "close": "Esc to close"
   },
   "hero": {
-    "role": "Full-Stack Engineer",
+    "role": "Software Engineer",
     "sentence": "I design the database, write the API and shape the screen, so the whole product works as one.",
     "scrollHint": "Scroll to dive in",
     "seeWork": "Explore my work",
     "status": "Building full-stack products with Next.js",
     "factProjectsLabel": "Full projects built",
-    "factTeamLabel": "Devs on my last team",
-    "factTimeLabel": "Phnom Penh time",
-    "currently": "Right now",
-    "currentlyText": "Software Engineering student at Kirirom Institute of Technology"
+    "factTeamLabel": "Devs on my last team"
   },
   "work": {
     "label": "Work",
@@ -202,9 +199,9 @@
     "back": "Back to home"
   },
   "meta": {
-    "siteTitle": "Srun Chankhemara — Full-Stack Engineer",
+    "siteTitle": "Srun Chankhemara — Software Engineer",
     "siteName": "Khemara — Portfolio",
-    "description": "Khemara is a Full-Stack engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
+    "description": "Khemara is a software engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
     "workTitle": "Work",
     "workDescription": "NexHire, ESAME and KhmerCraft: the problem behind each project, what I built and what I learned.",
     "aboutTitle": "About",
@@ -216,12 +213,11 @@
     "label": "At a glance",
     "title": "A quick look at who’s behind the code.",
     "whoTitle": "Hi, I’m Khemara.",
-    "whoMeta": "Full-Stack Engineer · KIT",
+    "whoMeta": "Software Engineer · KIT",
     "whoText": "I’m a Software Engineering student who likes owning a product from the first table in the database to the last pixel on the screen.",
     "whoText2": "I’ve built three full projects, one of them as the backend developer in a team of four.",
     "whoLink": "More about me",
     "whereLabel": "Based in",
-    "whereTime": "local time",
     "numberLabel": "On ESAME",
     "studyLabel": "Studying",
     "toolsLabel": "Every day"

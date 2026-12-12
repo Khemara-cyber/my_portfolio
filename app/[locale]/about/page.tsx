@@ -66,7 +66,7 @@ export default async function AboutPage() {
           <div className="col-span-4 md:col-span-3 lg:col-span-4">
             <Tilt className="relative w-full max-w-[400px]" max={10} lift={30}>
             <div aria-hidden className="absolute -inset-3 rounded-[30px] border border-dashed border-accent/50 [transform:translateZ(-30px)]" />
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-(--radius-card) border border-line bg-sand shadow-(--shadow-3d)">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-(--radius-card) border border-line bg-[radial-gradient(circle_at_50%_35%,var(--disc),var(--disc-2))] shadow-(--shadow-3d)">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}

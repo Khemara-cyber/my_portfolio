@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { CountUp } from "@/components/motion/CountUp";
 import { Tilt } from "@/components/motion/Tilt";
-import { LocalTime } from "@/components/ui/LocalTime";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Link } from "@/i18n/navigation";
 import { portrait } from "@/data/about";
@@ -40,7 +39,7 @@ export function Glance() {
         <Tilt className="md:col-span-6 lg:col-span-5 lg:row-span-2" max={5}>
           <article className={`${card} flex flex-col`}>
             <div className="flex items-center gap-4">
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-sand ring-1 ring-line-strong">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-disc ring-1 ring-line-strong">
                 <Image src={portrait.src} alt="" fill sizes="64px" loading="eager" className="object-cover object-top" />
               </div>
               <div>
@@ -57,7 +56,7 @@ export function Glance() {
           </article>
         </Tilt>
 
-        {/* Where: globe + live time */}
+        {/* Where: city + globe */}
         <Tilt className="md:col-span-3 lg:col-span-4">
           <article className={`${card} relative min-h-[240px]`}>
             <p className="text-label text-muted">{t("whereLabel")}</p>
@@ -65,10 +64,6 @@ export function Glance() {
               {site.location.city},
               <br />
               {site.location.country}
-            </p>
-            <p className="mt-6 flex items-baseline gap-2">
-              <LocalTime className="font-display text-4xl font-semibold tracking-[-0.04em] tabular-nums" />
-              <span className="text-micro text-muted">{t("whereTime")}</span>
             </p>
             <div aria-hidden className="globe absolute -right-10 -bottom-12 size-48 md:size-44 lg:size-52" />
           </article>
@@ -88,7 +83,7 @@ export function Glance() {
 
         {/* Study */}
         <Tilt className="md:col-span-3 lg:col-span-3">
-          <article className={`${card} on-sand flex min-h-[220px] flex-col justify-between border-transparent bg-sand text-on-sand`}>
+          <article className={`${card} on-sand flex min-h-[220px] flex-col justify-between border-transparent bg-[linear-gradient(160deg,var(--block),var(--block-2))] text-on-block`}>
             <p className="text-label opacity-70">{t("studyLabel")}</p>
             <div>
               <p className="text-h3">{edu.degree}</p>
