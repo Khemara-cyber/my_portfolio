@@ -212,11 +212,6 @@ export function getProject(slug: string, locale: Locale) {
   return getProjects(locale).find((p) => p.slug === slug);
 }
 
-export function getFeaturedProject(locale: Locale) {
-  const all = getProjects(locale);
-  return all.find((p) => p.featured) ?? all[0];
-}
-
 export function getNextProject(slug: string, locale: Locale) {
   const all = getProjects(locale);
   const i = all.findIndex((p) => p.slug === slug);

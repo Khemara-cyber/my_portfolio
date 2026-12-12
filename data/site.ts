@@ -25,9 +25,6 @@ export type SiteConfig = {
   nameKm: { full: string; short: string };
   /** English role, for metadata and JSON-LD (the UI uses messages) */
   role: string;
-  /** Scroll-highlight paragraph on the home page. *asterisks* = accent words.
-   *  Khmer: separate phrases with spaces, they light up phrase by phrase. */
-  statement: L;
   description: string;
   location: {
     city: L;
@@ -62,10 +59,6 @@ export const site: SiteConfig = {
     short: "ខេមរា",
   },
   role: "Full-Stack Engineer",
-  statement: {
-    en: "Code that works is the *starting line*, not the finish. I care about what comes after: software that is *clear to read*, *fast to use* and still *easy to change* six months later.",
-    km: "កូដដែលដំណើរការបាន គឺគ្រាន់តែជា*ចំណុចចាប់ផ្តើម*ប៉ុណ្ណោះ មិនមែនជាទីបញ្ចប់ទេ។ ខ្ញុំយកចិត្តទុកដាក់លើអ្វីដែលកើតឡើងបន្ទាប់៖ កម្មវិធីដែល*ងាយអាន* ប្រើប្រាស់បាន*លឿន* និងនៅតែ*ងាយស្រួលកែប្រែ* ទោះបីប្រាំមួយខែក្រោយក៏ដោយ។",
-  },
   description:
     "Khemara is a Full-Stack engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
   location: {

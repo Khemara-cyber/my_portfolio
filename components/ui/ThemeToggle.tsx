@@ -26,7 +26,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     >
       <span className="relative size-4">
         <Sun
-          strokeWidth={1.5}
+          strokeWidth={1.75}
           className="absolute inset-0 size-4 transition-[transform,scale,rotate,opacity] duration-200 ease-out data-[hidden=true]:scale-50 data-[hidden=true]:rotate-90 data-[hidden=true]:opacity-0"
           data-hidden={theme === "light"}
         />

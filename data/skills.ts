@@ -31,33 +31,8 @@ const capabilityData: CapabilityData[] = [
   },
 ];
 
-export type Capability = ReturnType<typeof getCapabilities>[number];
-export const getCapabilities = (locale: Locale) => localize(capabilityData, locale);
 /** English, for JSON-LD */
 export const capabilities = localize(capabilityData, "en");
-
-/** Marquee rows (logo + name), moving in opposite directions. */
-export type TechChip = { name: string; icon?: string };
-export const techMarquee: [TechChip[], TechChip[]] = [
-  [
-    { name: "Next.js", icon: "nextjs" },
-    { name: "React", icon: "react" },
-    { name: "TypeScript", icon: "typescript" },
-    { name: "Tailwind CSS", icon: "tailwind" },
-    { name: "Angular", icon: "angular" },
-    { name: "Flutter", icon: "flutter" },
-  ],
-  [
-    { name: "PostgreSQL", icon: "postgresql" },
-    { name: "Neon", icon: "neon" },
-    { name: "Drizzle ORM", icon: "drizzle" },
-    { name: "NextAuth" },
-    { name: "Cloudinary", icon: "cloudinary" },
-    { name: "Vercel", icon: "vercel" },
-    { name: "Git", icon: "git" },
-    { name: "Dart", icon: "dart" },
-  ],
-];
 
 type StatData = {
   value: number;
@@ -74,3 +49,50 @@ const statData: StatData[] = [
 ];
 
 export const getStats = (locale: Locale) => localize(statData, locale);
+
+/** The four layers of a product, as drawn in the home "stack" section. */
+type LayerData = { key: "interface" | "server" | "data" | "ship"; title: L; text: L; items: string[] };
+
+const layerData: LayerData[] = [
+  {
+    key: "interface",
+    title: { en: "Interface", km: "ចំណុចប្រទាក់" },
+    text: {
+      en: "Screens that feel quick and obvious: server-rendered pages, typed components and layouts that hold up on any screen.",
+      km: "អេក្រង់ដែលលឿន និងងាយយល់៖ ទំព័រដែលបង្កើតនៅលើម៉ាស៊ីនមេ Component ដែលមានប្រភេទច្បាស់ និងប្លង់ដែលល្អលើគ្រប់អេក្រង់។",
+    },
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Angular"],
+  },
+  {
+    key: "server",
+    title: { en: "Server", km: "ម៉ាស៊ីនមេ" },
+    text: {
+      en: "Route handlers, server actions and REST APIs, with sign-in through NextAuth and Google.",
+      km: "Route Handlers, Server Actions និង REST API ជាមួយការចូលប្រើតាម NextAuth និង Google។",
+    },
+    items: ["Route Handlers", "Server Actions", "REST APIs", "NextAuth v5"],
+  },
+  {
+    key: "data",
+    title: { en: "Data", km: "ទិន្នន័យ" },
+    text: {
+      en: "I design the schema first, in PostgreSQL with Drizzle ORM, and keep images and files on Cloudinary.",
+      km: "ខ្ញុំរចនា Schema មុនគេ ក្នុង PostgreSQL ជាមួយ Drizzle ORM ហើយរក្សារូបភាព និងឯកសារនៅលើ Cloudinary។",
+    },
+    items: ["PostgreSQL (Neon)", "Drizzle ORM", "Cloudinary"],
+  },
+  {
+    key: "ship",
+    title: { en: "Ship", km: "ដាក់ឱ្យប្រើ" },
+    text: {
+      en: "A Git workflow a whole team can merge on without blocking each other, and deploys on Vercel.",
+      km: "លំហូរការងារ Git ដែលក្រុមទាំងមូលអាច Merge កូដដោយមិនរាំងស្ទះគ្នា និងការដាក់ឱ្យប្រើលើ Vercel។",
+    },
+    items: ["Git & GitHub", "Vercel"],
+  },
+];
+
+export type StackLayer = ReturnType<typeof getLayers>[number];
+export const getLayers = (locale: Locale) => localize(layerData, locale);
+/** Other tools I've used, shown under the layers */
+export const alsoUsed = ["Flutter", "Dart"];

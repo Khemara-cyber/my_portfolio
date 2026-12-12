@@ -1,177 +1,192 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens: dark purple, 60-30-10
-   60% --bg (page) · 30% --surface family (containers) · 10% --accent
-   (attention). Neutrals for text. Components use the Tailwind names
-   mapped in @theme inline below, never raw hex.
+   Design tokens: navy · sand · coral, 60-30-10
+   60% --bg      deep navy (the page, panels, depth)
+   30% --sand    warm sand (all text, solid sand cards, light mode page)
+   10% --accent  coral (primary actions, highlights, focus, progress)
+   Panels are glass: translucent navy with a sand hairline and blur.
+   Components use the Tailwind names mapped in @theme inline below.
    ────────────────────────────────────────────────────────────── */
 
 :root,
 [data-theme="dark"] {
-  /* 60: dominant */
-  --bg: #0a020d;
-  /* 30: secondary */
-  --surface: #1c1026;
-  --surface-deep: #361856; /* featured panel + contact glow area only */
-  --line: #2a1a3a;
-  --line-strong: #6e5f80;
-  /* 10: accent */
-  --accent: #66318b; /* fills: buttons, chips, progress, glow */
-  --accent-text: #b48ce6; /* small purple text and lines (7.6:1) */
-  /* neutrals */
-  --text: #f1f1f1;
-  --muted: #a9a1b3;
-  --on-accent: #f1f1f1;
-  --danger: #ef4444;
-  --glow: color-mix(in oklab, var(--accent) 25%, transparent);
-  --hover-glow: 0 0 0 1px color-mix(in oklab, var(--accent-text) 40%, transparent), 0 12px 40px -12px color-mix(in oklab, var(--accent) 45%, transparent);
+  /* 60 */
+  --bg: #0f1626;
+  --bg-deep: #0a0f1b;
+  --surface: #151e33;
+  --surface-deep: #1b2642;
+  /* 30 */
+  --sand: #e8dcc8;
+  --sand-2: #d9cbb2;
+  --text: #ede3d1;
+  --muted: #a3a9b8;
+  --line: rgb(232 220 200 / 0.12);
+  --line-strong: rgb(232 220 200 / 0.26);
+  /* 10 */
+  --accent: #ff6b5b;
+  --accent-text: #ff8a7d; /* on navy: 6.9:1 */
+  --on-accent: #0f1626; /* navy on coral: 6.6:1 */
+  --on-sand: #0f1626;
+  --danger: #ff8a7d;
+  /* glass and light */
+  --glass: rgb(21 30 51 / 0.62);
+  --glass-strong: rgb(21 30 51 / 0.86);
+  --glass-edge: rgb(232 220 200 / 0.16);
+  --glow: rgb(255 107 91 / 0.22);
+  --glow-sand: rgb(232 220 200 / 0.1);
+  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 30px 60px -24px rgb(0 0 0 / 0.65), 0 12px 24px -12px rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f7f5fa;
-  --surface: #ffffff;
-  --surface-deep: #efe6f7;
-  --line: #e4dcee;
-  --line-strong: #8b7f99;
-  --accent: #66318b;
-  --accent-text: #66318b;
-  --text: #120a18;
-  --muted: #5e5468;
-  --on-accent: #f1f1f1;
-  --danger: #dc2626;
-  --glow: color-mix(in oklab, var(--accent) 15%, transparent);
-  --hover-glow: 0 0 0 1px color-mix(in oklab, var(--accent-text) 40%, transparent), 0 12px 32px -14px color-mix(in oklab, var(--accent) 35%, transparent);
+  --bg: #f3ece0;
+  --bg-deep: #ebe2d2;
+  --surface: #fbf7f0;
+  --surface-deep: #e8dcc8;
+  --sand: #e8dcc8;
+  --sand-2: #dccdb3;
+  --text: #0f1626;
+  --muted: #545c6e;
+  --line: rgb(15 22 38 / 0.12);
+  --line-strong: rgb(15 22 38 / 0.26);
+  --accent: #ff6b5b;
+  --accent-text: #c23a2a; /* on sand: 5.2:1 */
+  --on-accent: #0f1626;
+  --on-sand: #0f1626;
+  --danger: #c23a2a;
+  --glass: rgb(251 247 240 / 0.66);
+  --glass-strong: rgb(251 247 240 / 0.9);
+  --glass-edge: rgb(15 22 38 / 0.1);
+  --glow: rgb(255 107 91 / 0.2);
+  --glow-sand: rgb(15 22 38 / 0.05);
+  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 60px -28px rgb(15 22 38 / 0.35), 0 12px 24px -14px rgb(15 22 38 / 0.2);
   color-scheme: light;
 }
 
 :root {
-  /* grid column gap — also used to place things on grid lines */
+  /* grid column gap */
   --gutter: 16px;
   /* z-index scale — the only values used in the codebase */
   --z-base: 0;
   --z-content: 10;
   --z-nav: 50;
-  /* skip link, toasts */
   --z-overlay: 100;
 
-  --nav-h: 76px;
+  --nav-h: 84px;
 
-  /* Page side padding: 24px phones, 32px tablets, 48px desktop */
-  --page-x: 24px;
-  /* Section padding: 64px phones, 96px tablets, 128px desktop */
-  --section-y: 64px;
+  /* Page side padding: 20px phones, 32px tablets, 48px desktop */
+  --page-x: 20px;
+  /* Section padding: 88px phones, 120px tablets, 152px desktop */
+  --section-y: 88px;
 
-  /* Durations */
   --dur-micro: 150ms;
-  --dur-ui: 200ms;
+  --dur-ui: 250ms;
+  --radius-card: 22px;
+  --radius-sm: 12px;
 }
 
 @media (min-width: 768px) {
   :root {
     --page-x: 32px;
-    --section-y: 96px;
+    --section-y: 120px;
+    --gutter: 24px;
   }
 }
 @media (min-width: 1280px) {
   :root {
     --page-x: 48px;
-    --section-y: 128px;
+    --section-y: 152px;
   }
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
   --color-surface: var(--surface);
+  --color-surface-deep: var(--surface-deep);
+  --color-sand: var(--sand);
+  --color-sand-2: var(--sand-2);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-fg: var(--text);
   --color-muted: var(--muted);
-  --color-surface-deep: var(--surface-deep);
-  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  /* "accent-ink" = the light accent tint for text, lines, dots and focus */
+  /* "accent-ink" = the accent for text, lines, dots and focus */
   --color-accent-ink: var(--accent-text);
   --color-on-accent: var(--on-accent);
+  --color-on-sand: var(--on-sand);
   --color-danger: var(--danger);
 
   /* Kantumruy Pro only covers Khmer (unicode-range), so it fills in Khmer
      glyphs in every stack while Latin text keeps its own font. */
-  --font-display: var(--font-grotesk), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
-  /* Code-like text inside the live demos only */
+  --font-display: var(--font-bricolage), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-tight), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), var(--font-kantumruy, "Kantumruy Pro"), ui-monospace, "SFMono-Regular", monospace;
 }
 
 @theme {
-  /* One easing set. Replaces Tailwind's defaults on purpose. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --radius-xs: 6px;
-  --radius-card: 16px;
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Typography scale
+   Typography: Bricolage Grotesque (display), Inter Tight (text),
+   Geist Mono (labels)
    ────────────────────────────────────────────────────────────── */
 
-/* Hero name: Space Grotesk 700, uppercase */
 @utility text-hero {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(3.5rem, 10vw, 9rem);
-  line-height: 0.88;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  overflow-wrap: normal;
 }
 
-/* Section titles */
 @utility text-section {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.04;
+  font-weight: 650;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+@utility text-subsection {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
-/* Sub-headings inside a section (form title, story headings) */
-@utility text-subsection {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-}
-
-/* The statement paragraph on the home page */
 @utility text-statement {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-weight: 550;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
-/* Card titles: 20px medium */
 @utility text-h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.375rem;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
-/* Hero sentence, contact details: 20px */
 @utility text-lead {
   font-size: 1.125rem;
-  line-height: 1.6;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
 
   @media (min-width: 768px) {
     font-size: 1.25rem;
   }
 }
 
-/* Body: 16px phones, 17px from 768px */
 @utility text-body {
   font-size: 1rem;
   line-height: 1.65;
@@ -181,7 +196,6 @@
   }
 }
 
-/* Secondary UI text (15px) and fine print (13px) */
 @utility text-ui {
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -191,131 +205,160 @@
   line-height: 1.5;
 }
 
-/* Label / nav / button text: Space Grotesk 500, 12px, uppercase, 0.14em */
+/* Mono labels: 12px, uppercase, 0.12em */
 @utility text-label {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
-/* Tiny text inside frames and key hints (11px) */
 @utility text-micro {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.6875rem;
   line-height: 1.4;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+}
+
+/* Sand→coral text gradient for one highlighted word */
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--text) 10%, var(--accent-text) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ──────────────────────────────────────────────────────────────
    Components
    ────────────────────────────────────────────────────────────── */
 
-/* Card: surface, 1px border, 16px radius. Hover (card-hover): purple edge, soft glow, 2px lift */
-@utility card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 24px;
-}
-
-@utility card-hover {
-  transition:
-    transform 200ms var(--ease-out),
-    box-shadow 200ms var(--ease-out),
-    border-color 200ms var(--ease-out);
-
-  &:hover,
-  &:has(a:focus-visible) {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--accent-text) 40%, transparent);
-    box-shadow: var(--hover-glow);
-  }
-}
-
-/* Pill buttons: primary (accent fill) and secondary (outline) */
+/* Pill button, 50px. Colours come from the variant classes. */
 @utility btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 48px;
+  min-height: 50px;
   padding-inline: 1.5rem;
   border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   transition:
+    transform 250ms var(--ease-out),
+    box-shadow 250ms var(--ease-out),
     background-color 200ms var(--ease-out),
     border-color 200ms var(--ease-out),
     color 200ms var(--ease-out);
+
+  &:active {
+    transform: translateY(1px) scale(0.98);
+  }
 }
 
-/* Round 44px icon button (socials, theme, ⌘K) */
+/* Glass panel: translucent, blurred, sand hairline, 3D shadow */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-3d);
+}
+
+/* Round 44px glass button (theme, search, socials) */
 @utility icon-btn {
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: 999px;
+  color: var(--text);
   border: 1px solid var(--line);
-  color: var(--muted);
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
   transition:
-    color 200ms var(--ease-out),
+    transform 250ms var(--ease-out),
+    background-color 200ms var(--ease-out),
     border-color 200ms var(--ease-out),
-    background-color 200ms var(--ease-out);
+    color 200ms var(--ease-out);
 
-  &:hover,
-  &:focus-visible {
-    color: var(--text);
-    border-color: color-mix(in oklab, var(--accent-text) 50%, transparent);
-    background: var(--surface);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+  }
+  &:active {
+    transform: scale(0.95);
   }
 }
 
-/* Soft radial accent glow (the only gradient). Put on an aria-hidden box. */
-@utility glow {
-  pointer-events: none;
-  background: radial-gradient(closest-side, var(--glow), var(--glow) 35%, transparent);
-  filter: blur(48px);
+/* Panel on the page */
+@utility card {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  box-shadow: var(--shadow-3d);
 }
 
-/* Tag / chip: 12px, pill, 1px border */
+@utility card-hover {
+  transition:
+    transform 300ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+
+  &:hover,
+  &:has(a:focus-visible) {
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+}
+
+/* Soft coral light (aria-hidden box) */
+@utility glow {
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--glow), color-mix(in oklab, var(--glow) 40%, transparent) 45%, transparent);
+  filter: blur(40px);
+}
+
+/* Chip: tech names */
 @utility chip {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.4;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   padding: 5px 12px;
-  color: var(--muted);
-  background: color-mix(in oklab, var(--surface) 60%, transparent);
+  color: var(--text);
+  background: color-mix(in oklab, var(--surface) 40%, transparent);
+}
+
+/* 3D: give a parent perspective, children can then rotate in space */
+@utility stage-3d {
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+@utility preserve-3d {
+  transform-style: preserve-3d;
 }
 
 /* ──────────────────────────────────────────────────────────────
    Layout primitives
    ────────────────────────────────────────────────────────────── */
 
-/* Page container: max 1200 content width + fluid side margins (20 → 32 → 48–64px) */
-@media (min-width: 768px) {
-  :root {
-    --gutter: 24px;
-  }
-}
-
 @utility shell {
   width: 100%;
-  max-width: calc(1200px + 2 * var(--page-x));
+  max-width: calc(1280px + 2 * var(--page-x));
   margin-inline: auto;
   padding-inline: var(--page-x);
 }
@@ -339,30 +382,25 @@
   padding-block: var(--section-y);
 }
 
-
-/* Top padding for a page's first block, under the fixed nav */
 @utility page-top {
-  padding-top: calc(var(--nav-h) + 48px);
+  padding-top: calc(var(--nav-h) + 64px);
 }
 
-/* Text link: plain underline, colour change on hover/focus (150ms) */
 @utility u-link {
   text-decoration-line: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
-  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   transition:
     color var(--dur-micro) var(--ease-out),
     text-decoration-color var(--dur-micro) var(--ease-out);
 
   &:hover,
   &:focus-visible {
-    color: var(--accent-text);
     text-decoration-color: currentColor;
   }
 }
 
-/* Underline that draws in from the left, retracts to the right */
 @utility link-draw {
   position: relative;
 
@@ -372,7 +410,7 @@
     left: 0;
     right: 0;
     bottom: -2px;
-    height: 1px;
+    height: 1.5px;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: right center;
@@ -380,19 +418,9 @@
   }
 
   &:hover::after,
-  &:focus-visible::after,
-  &[aria-current="page"]::after {
+  &:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left center;
-  }
-
-  /* Current page: accent text and a 2px accent underline (no box) */
-  &[aria-current="page"] {
-    color: var(--accent-text);
-  }
-  &[aria-current="page"]::after {
-    background: var(--accent-text);
-    height: 1px;
   }
 }
 
@@ -439,10 +467,21 @@
     color: var(--on-accent);
   }
 
+  /* Native form controls follow the theme */
+  input,
+  textarea,
+  select {
+    accent-color: var(--accent);
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent-text);
     outline-offset: 3px;
     border-radius: 4px;
+  }
+  /* On a solid sand card the ring is navy */
+  .on-sand :focus-visible {
+    outline-color: var(--on-sand);
   }
 
   /* Main gets focus from the skip link / back-to-top; no ring needed */
@@ -546,21 +585,17 @@ html.lenis body {
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Hero intro (pure CSS, plays once on load, done by 1.2s)
-   photo: clip-path inset(100% 0 0 0) → inset(0) + scale 1.08 → 1, 700ms
-   name: lines rise from a mask, 600ms, 80ms apart from 150ms
-   label, sentence, buttons: opacity + 12px rise, 400ms, 60ms apart from 450ms
-   Reduced motion: a plain 200ms fade.
+   Intro (pure CSS, plays once on load) and 3D scene pieces
+   - text: opacity + 16px rise + blur, 600ms, staggered by --d
+   - hero scene: rises in from depth (rotateX 18° → 0, scale .9 → 1)
+   - floating chips bob forever on their own timing (--f)
+   Reduced motion: a plain 200ms fade, nothing floats.
    ────────────────────────────────────────────────────────────── */
-@keyframes intro-rise {
-  from {
-    transform: translateY(100%);
-  }
-}
 @keyframes intro-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
+    filter: blur(6px);
   }
 }
 @keyframes intro-fade {
@@ -568,70 +603,114 @@ html.lenis body {
     opacity: 0;
   }
 }
-@keyframes photo-open {
+@keyframes intro-scene {
   from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
+    transform: translateY(40px) rotateX(18deg) scale(0.92);
   }
 }
-/* Scales from the top edge, so the top of the photo (hair) is never
-   cropped more than at rest. */
-@keyframes photo-settle {
+@keyframes float-y {
   from {
-    transform: scale(1.04);
+    translate: 0 -7px;
+  }
+  to {
+    translate: 0 7px;
+  }
+}
+@keyframes spin-slow {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes grid-move {
+  to {
+    background-position: 0 64px;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
   }
 }
 
-/* Mask that clips rising lines; extra block padding keeps ascenders,
-   descenders and Khmer vowel marks from being cut. */
-.intro-mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.06em 0.14em;
-  margin-block: -0.06em -0.14em;
-  padding-inline-end: 0.08em;
-}
-.intro-line {
-  animation: intro-rise 600ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
 .intro-up {
-  animation: intro-up 400ms var(--ease-out) both;
+  animation: intro-up 600ms var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
 .intro-fade {
-  animation: intro-fade 400ms ease-out both;
+  animation: intro-fade 600ms ease-out both;
   animation-delay: var(--d, 0ms);
 }
+.intro-scene {
+  animation: intro-scene 1100ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+  transform-origin: 50% 100%;
+}
+.float {
+  animation: float-y var(--f, 4s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--f, 4s) * -0.37);
+}
+.pulse-dot {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+/* Depth layers: a [data-depth-scene] parent sets --mx/--my (-1…1) from
+   the pointer; each .depth child moves by its --z (0 = still, 1 = most) */
+.depth {
+  translate: calc(var(--mx, 0) * var(--z, 0.5) * 28px) calc(var(--my, 0) * var(--z, 0.5) * 22px);
+  will-change: translate;
+}
+
+/* Perspective floor grid under the hero */
+.floor-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: 50% 0;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+  animation: grid-move 6s linear infinite;
+}
+
 /* Hover light behind the portrait: positioned and faded by PortraitHover */
 .hero-spot {
   opacity: var(--spot-o, 0);
   background: radial-gradient(
-    560px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in oklab, var(--accent-text) 24%, transparent),
-    color-mix(in oklab, var(--accent) 12%, transparent) 35%,
+    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in oklab, var(--accent) 18%, transparent),
+    color-mix(in oklab, var(--accent) 6%, transparent) 35%,
     transparent 70%
   );
 }
-.hero-photo {
-  animation: photo-open 700ms var(--ease-out) both;
-}
-.hero-photo-img {
-  transform-origin: 50% 0;
-  animation: photo-settle 700ms var(--ease-out) both;
+
+/* Glare that follows the pointer on <Tilt> cards */
+.tilt-glare {
+  background: radial-gradient(
+    600px circle at var(--gx, 50%) var(--gy, 0%),
+    rgb(255 255 255 / 0.1),
+    transparent 45%
+  );
+  opacity: var(--go, 0);
+  transition: opacity 300ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-line,
-  .hero-photo,
-  .hero-photo-img {
+  .intro-scene,
+  .float,
+  .floor-grid,
+  .pulse-dot {
     animation: none;
   }
   .intro-up,
   .intro-fade {
     animation: intro-fade 200ms ease-out both;
+  }
+  .depth {
+    translate: none;
   }
 }
 
@@ -701,10 +780,10 @@ body:lang(km),
   line-height: 1.4;
 }
 .text-hero:lang(km) {
-  font-size: calc(clamp(3.5rem, 10vw, 9rem) * 0.7);
+  font-size: calc(clamp(3rem, 8vw, 8rem) * 0.62);
 }
 .text-section:lang(km) {
-  font-size: calc(clamp(2rem, 4vw, 3.25rem) * 0.85);
+  font-size: calc(clamp(2.25rem, 5vw, 4.25rem) * 0.78);
 }
 :is(.text-label, .text-micro, .btn, .text-hero):lang(km) {
   letter-spacing: 0;
@@ -714,4 +793,105 @@ body:lang(km),
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   line-height: 1.5;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Home: the stack, exploded (Stack.tsx)
+   Plates rise apart with --open (0 → 1, scrubbed); hovering a layer on
+   the right lights its plate coral.
+   ────────────────────────────────────────────────────────────── */
+.plane {
+  transform: translateZ(calc(var(--i) * (16px + var(--open, 1) * 64px)));
+  background: linear-gradient(140deg, color-mix(in oklab, var(--surface-deep) 92%, transparent), color-mix(in oklab, var(--surface) 70%, transparent));
+  border-color: var(--line-strong);
+  box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.5);
+}
+.plane[data-plane="interface"] {
+  background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 34%, var(--surface-deep)), color-mix(in oklab, var(--accent) 12%, var(--surface)));
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.layers:has([data-layer="interface"]:hover) .plane[data-plane="interface"],
+.layers:has([data-layer="server"]:hover) .plane[data-plane="server"],
+.layers:has([data-layer="data"]:hover) .plane[data-plane="data"],
+.layers:has([data-layer="ship"]:hover) .plane[data-plane="ship"] {
+  background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 55%, var(--surface-deep)), color-mix(in oklab, var(--accent) 25%, var(--surface)));
+  border-color: var(--accent);
+  box-shadow: 0 0 60px -6px var(--glow), 0 30px 50px -20px rgb(0 0 0 / 0.5);
+}
+[data-theme="light"] .plane {
+  box-shadow: 0 30px 50px -24px rgb(15 22 38 / 0.3);
+}
+
+/* Wireframe globe that turns (Glance.tsx). Meridians slide across a
+   shaded sphere; a coral pin marks Phnom Penh. */
+@keyframes globe-turn {
+  to {
+    background-position: 120px 0, 0 0, 0 0;
+  }
+}
+.globe {
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 19px, var(--line-strong) 19px 20px),
+    repeating-linear-gradient(0deg, transparent 0 19px, var(--line) 19px 20px),
+    radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--accent) 16%, var(--surface-deep)), var(--bg) 75%);
+  box-shadow: inset -18px -18px 40px rgb(0 0 0 / 0.45), 0 0 60px -10px var(--glow);
+  mask-image: radial-gradient(circle, black 66%, transparent 71%);
+  animation: globe-turn 14s linear infinite;
+}
+.globe::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  left: 36%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe,
+  .globe::after {
+    animation: none;
+  }
+}
+
+/* Extruded 3D text (404): stacked shadows build depth toward coral,
+   and it bobs slowly. */
+@keyframes extrude-bob {
+  from {
+    transform: translateY(-6px) rotateX(8deg);
+  }
+  to {
+    transform: translateY(6px) rotateX(-4deg);
+  }
+}
+.extrude {
+  text-shadow:
+    1px 1px 0 color-mix(in oklab, var(--accent) 80%, var(--sand)),
+    2px 2px 0 color-mix(in oklab, var(--accent) 85%, var(--bg)),
+    3px 3px 0 color-mix(in oklab, var(--accent) 78%, var(--bg)),
+    4px 4px 0 color-mix(in oklab, var(--accent) 70%, var(--bg)),
+    5px 5px 0 color-mix(in oklab, var(--accent) 62%, var(--bg)),
+    6px 6px 0 color-mix(in oklab, var(--accent) 54%, var(--bg)),
+    7px 7px 0 color-mix(in oklab, var(--accent) 46%, var(--bg)),
+    8px 8px 0 color-mix(in oklab, var(--accent) 38%, var(--bg)),
+    10px 14px 30px rgb(0 0 0 / 0.45);
+  animation: extrude-bob 3.5s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .extrude {
+    animation: none;
+  }
+}
+
+/* Work panels dim as the next one covers them (StackScene sets --dim 0 → 1) */
+[data-panel-inner] {
+  --dim-k: 0.45;
+  filter: brightness(calc(1 - var(--dim, 0) * var(--dim-k)));
+}
+[data-theme="light"] [data-panel-inner] {
+  --dim-k: 0.1;
 }

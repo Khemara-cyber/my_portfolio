@@ -17,7 +17,7 @@ const SETTLE = 250;
 /** Passed to the navigation so the page crossfade and morphs sit this one out */
 export const LANG_SWITCH = "lang-switch";
 /** Which toggle was used, so focus can return to it after the page re-renders */
-const FOCUS_KEY = "lang-focus";
+export const FOCUS_KEY = "lang-focus";
 
 /*
  * Shared by every toggle and kept outside React, because a switch re-mounts
@@ -135,7 +135,7 @@ export function LanguageSwitcher({
     }, reduced ? 0 : SETTLE);
   };
 
-  const label = "relative z-10 flex w-10 items-center justify-center text-micro tracking-[0.08em] transition-colors duration-200";
+  const label = "relative z-10 flex w-10 items-center justify-center text-micro font-semibold tracking-[0.08em] transition-colors duration-200";
 
   return (
     <button
@@ -150,7 +150,7 @@ export function LanguageSwitcher({
       onFocus={prefetch}
       className={cn(
         // 36px pill; the ::before stretches the hit area to 44px
-        "relative inline-flex h-9 shrink-0 touch-manipulation items-stretch rounded-full border border-line bg-surface p-[3px] select-none",
+        "relative inline-flex h-10 shrink-0 touch-manipulation items-stretch rounded-full border border-line bg-[color-mix(in_oklab,var(--surface)_55%,transparent)] p-[3px] select-none",
         "before:absolute before:-inset-y-1 before:inset-x-0 before:content-['']",
         "transition-colors duration-200 hover:border-line-strong",
         className,

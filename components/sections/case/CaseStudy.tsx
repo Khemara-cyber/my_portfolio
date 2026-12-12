@@ -129,13 +129,14 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
       <JsonLd data={projectJsonLd(project)} />
       <article>
         {/* Header */}
-        <header className="shell pt-[calc(var(--nav-h)+clamp(48px,8vh,96px))]">
+        <header className="shell relative pt-[calc(var(--nav-h)+clamp(48px,8vh,96px))]">
+          <div aria-hidden className="glow absolute top-0 right-0 aspect-square w-[min(720px,110vw)] opacity-80" />
           <BackLink slug={project.slug} />
 
           <p className="text-label mt-12 text-accent-ink">
             {t("caseStudy.counter", { n: pad(number), total: pad(projects.length) })}
           </p>
-          <h1 lang="en" className="text-section mt-6 [overflow-wrap:normal]">
+          <h1 lang="en" className="text-hero relative mt-6 [overflow-wrap:normal] lg:text-[min(8vw,7.5rem)]">
             <MorphTarget slug={project.slug} part="title">
               <span className="inline-block">{project.name}</span>
             </MorphTarget>

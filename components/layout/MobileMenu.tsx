@@ -77,39 +77,42 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={t("nav.menu")}
-            className="fixed inset-0 z-(--z-nav) flex flex-col bg-bg md:hidden"
+            className="fixed inset-0 z-(--z-nav) flex flex-col overflow-hidden bg-bg lg:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.35, ease: EASE_IN_OUT }}
           >
-            <div className="shell flex h-(--nav-h) items-center justify-between">
+            <div aria-hidden className="glow absolute -top-1/4 -right-1/3 aspect-square w-[130vw]" />
+            <div className="relative flex h-16 items-center justify-between px-7 pt-3 md:px-9 md:pt-4">
               <span className="text-label text-muted">{t("nav.menu")}</span>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex min-h-11 min-w-11 items-center justify-end gap-2 text-label"
+                className="btn min-h-11 gap-2 border border-line-strong px-5 text-fg"
               >
                 {t("nav.close")}
-                <X strokeWidth={1.5} className="size-5" aria-hidden />
+                <X strokeWidth={1.75} className="size-4.5" aria-hidden />
               </button>
             </div>
 
             <nav
               aria-label={t("nav.mobile")}
-              className="shell flex flex-1 flex-col justify-center"
+              className="shell relative flex flex-1 flex-col justify-center"
             >
-              <ul className="flex flex-col">
+              <ul className="flex flex-col [perspective:900px]">
                 {[{ key: "home", href: "/" } as const, ...site.nav].map((item, i) => (
                   <li
                     key={item.href}
-                    className="overflow-hidden border-b border-line first:border-t"
+                    className="border-b border-line first:border-t"
                   >
                     <motion.div
-                      initial={{ y: "110%" }}
-                      animate={{ y: "0%" }}
+                      style={{ transformOrigin: "50% 100%" }}
+                      initial={{ rotateX: -80, opacity: 0, y: 20 }}
+                      animate={{ rotateX: 0, opacity: 1, y: 0 }}
                       exit={{
-                        y: "110%",
+                        rotateX: -60,
+                        opacity: 0,
                         transition: { duration: 0.2, ease: EASE_IN_OUT },
                       }}
                       transition={{
@@ -140,7 +143,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
             </nav>
 
             <motion.div
-              className="shell flex flex-col gap-6 pb-8"
+              className="shell relative flex flex-col gap-6 pb-8"
               initial={{ opacity: 0 }}
               animate={{
                 opacity: 1,
@@ -166,7 +169,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
               {cvReady && (
                 <a
                   {...cv}
-                  className="btn w-full bg-accent text-on-accent hover:bg-[color-mix(in_oklab,var(--accent)_82%,white)]"
+                  className="btn w-full bg-accent text-on-accent shadow-[0_10px_30px_-10px_var(--accent)]"
                 >
                   {t("common.resume")} <Download aria-hidden strokeWidth={1.5} className="size-4" />
                   <span className="sr-only">{t("common.resumeHint")}</span>

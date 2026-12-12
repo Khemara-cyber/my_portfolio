@@ -1,3 +1,4 @@
+import { Tilt } from "@/components/motion/Tilt";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -50,11 +51,12 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section aria-labelledby="about-title" className="shell page-top">
+      <section aria-labelledby="about-title" className="shell page-top relative">
+        <div aria-hidden className="glow absolute top-0 right-0 aspect-square w-[min(720px,110vw)] opacity-80" />
         <SectionLabel>{t("about.label")}</SectionLabel>
-        <h1 id="about-title" className="text-section mt-6">
+        <h1 id="about-title" className="text-hero relative mt-6 lg:text-[min(7vw,6.5rem)]">
           {t("about.titleStart")}{" "}
-          <em lang={locale} className="text-accent-ink not-italic">
+          <em lang={locale} className="text-gradient not-italic">
             {displayName(locale as Locale).short}
           </em>
           {locale === "km" ? "។" : "."}
@@ -62,7 +64,9 @@ export default async function AboutPage() {
 
         <div className="grid-12 mt-12 gap-y-12 md:mt-16">
           <div className="col-span-4 md:col-span-3 lg:col-span-4">
-            <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-(--radius-card) border border-line bg-surface">
+            <Tilt className="relative w-full max-w-[400px]" max={10} lift={30}>
+            <div aria-hidden className="absolute -inset-3 rounded-[30px] border border-dashed border-accent/50 [transform:translateZ(-30px)]" />
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-(--radius-card) border border-line bg-sand shadow-(--shadow-3d)">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
@@ -73,6 +77,11 @@ export default async function AboutPage() {
                 className="object-cover object-top"
               />
             </div>
+            <div className="glass absolute -bottom-5 -left-3 rounded-full px-4 py-2 text-micro text-fg [transform:translateZ(50px)] md:-left-6">
+              <span aria-hidden className="pulse-dot mr-2 inline-block size-1.5 rounded-full bg-accent align-middle" />
+              {t("hero.role")}
+            </div>
+            </Tilt>
           </div>
 
           <div className="col-span-4 md:col-span-5 lg:col-span-7 lg:col-start-6">
@@ -113,10 +122,17 @@ export default async function AboutPage() {
           {t("about.howTitle")}
         </h2>
         <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {about.principles.map((p) => (
-            <li key={p.title} className="card card-hover">
-              <h3 className="text-h3">{p.title}</h3>
-              <p className="mt-2 text-ui text-muted">{p.text}</p>
+          {about.principles.map((p, i) => (
+            <li key={p.title}>
+              <Tilt>
+                <div className="card card-hover flex h-full flex-col">
+                  <span lang="en" className="text-label text-accent-ink">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-h3 mt-8">{p.title}</h3>
+                  <p className="mt-3 text-ui text-muted">{p.text}</p>
+                </div>
+              </Tilt>
             </li>
           ))}
         </ul>

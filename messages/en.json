@@ -71,38 +71,32 @@
   },
   "hero": {
     "role": "Full-Stack Engineer",
-    "sentence": "I build the parts people see and the systems that keep them running.",
-    "seeWork": "See my work"
-  },
-  "statement": {
-    "label": "About",
-    "more": "More about me"
-  },
-  "featured": {
-    "label": "Featured",
-    "title": "Built end to end"
+    "sentence": "I design the database, write the API and shape the screen, so the whole product works as one.",
+    "scrollHint": "Scroll to dive in",
+    "seeWork": "Explore my work",
+    "status": "Building full-stack products with Next.js",
+    "factProjectsLabel": "Full projects built",
+    "factTeamLabel": "Devs on my last team",
+    "factTimeLabel": "Phnom Penh time",
+    "currently": "Right now",
+    "currentlyText": "Software Engineering student at Kirirom Institute of Technology"
   },
   "work": {
     "label": "Work",
-    "title": "More things I’ve built",
-    "seeAll": "See all projects"
-  },
-  "skills": {
-    "label": "Skills",
-    "title": "What I build with"
-  },
-  "numbers": {
-    "title": "In numbers"
+    "title": "Three products, built end to end.",
+    "seeAll": "All projects",
+    "intro": "Hiring, running exams and selling Cambodian crafts online. Each one is live below: scroll through, then open the full case study."
   },
   "education": {
-    "label": "Education",
-    "title": "My path so far"
+    "label": "Path",
+    "title": "The path so far",
+    "intro": "Where I study and what I’ve built along the way."
   },
   "contactCta": {
     "label": "Contact",
-    "headline": "Let’s talk.",
-    "title": "Have a role or an idea? Let’s talk.",
-    "text": "I’m open to new opportunities and always happy to talk about building something useful."
+    "headline": "Let’s build something real.",
+    "text": "Have a role, a project or a question about my work? Email is the quickest way to reach me.",
+    "write": "Send a message"
   },
   "workPage": {
     "intro": "{count} projects, each built around a real problem: hiring, running exams and finding Cambodian crafts online.",
@@ -218,5 +212,30 @@
     "contactTitle": "Contact",
     "contactDescription": "Contact Khemara about a role, a project or a collaboration.",
     "notFoundTitle": "Page not found"
+  },
+  "glance": {
+    "label": "At a glance",
+    "title": "A quick look at who’s behind the code.",
+    "whoTitle": "Hi, I’m Khemara.",
+    "whoMeta": "Full-Stack Engineer · KIT",
+    "whoText": "I’m a Software Engineering student who likes owning a product from the first table in the database to the last pixel on the screen.",
+    "whoText2": "I’ve built three full projects, one of them as the backend developer in a team of four.",
+    "whoLink": "More about me",
+    "whereLabel": "Based in",
+    "whereTime": "local time",
+    "numberLabel": "On ESAME",
+    "studyLabel": "Studying",
+    "toolsLabel": "Every day"
+  },
+  "stack": {
+    "label": "Stack",
+    "title": "Every layer of a product.",
+    "intro": "Most bugs live where two layers meet. I work across all four, so the pieces are designed to fit from the start.",
+    "also": "Also built with"
+  },
+  "approach": {
+    "label": "Approach",
+    "title": "How I work",
+    "intro": "Four habits that show up in every project, whether I’m working alone or with a team."
   }
 }

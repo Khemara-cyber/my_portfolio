@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter, Kantumruy_Pro, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Geist_Mono, Inter_Tight, Kantumruy_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -17,12 +17,12 @@ import { alternates } from "@/lib/seo";
 import { THEME_COLORS, themeScript } from "@/lib/theme";
 import "../globals.css";
 
-// Display, labels, nav and buttons (variable: one file for every weight)
-const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
-// Body
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-// Code-like text inside the live demos only, so it isn't preloaded
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
+// Headings (variable, with a width axis for the condensed hero name)
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["wdth"] });
+// Body, nav and buttons
+const tight = Inter_Tight({ variable: "--font-tight", subsets: ["latin"] });
+// Labels, chips and code-like text in the live demos
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 // Khmer script only (unicode-range), so English pages never download it.
 const kantumruy = Kantumruy_Pro({ variable: "--font-kantumruy", subsets: ["khmer"], preload: false });
 
@@ -66,7 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       lang={locale}
       data-theme="dark"
       suppressHydrationWarning
-      className={`${grotesk.variable} ${inter.variable} ${geistMono.variable} ${kantumruy.variable}`}
+      className={`${bricolage.variable} ${tight.variable} ${geistMono.variable} ${kantumruy.variable}`}
     >
       <head>
         <meta name="theme-color" content={THEME_COLORS.dark} suppressHydrationWarning />
@@ -77,7 +77,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           <SmoothScroll>
             <RouteScroll />
             <ScrollProgress />
-          <SkipLink />
+            <SkipLink />
             <Nav />
             <main id="content" tabIndex={-1}>
               {children}

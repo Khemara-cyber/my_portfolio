@@ -62,7 +62,7 @@ export function CopyEmail({
         {/* CSS-only toast (opacity + transform, 250ms; no movement with reduced motion) */}
         <p
           className={cn(
-            "text-label flex items-center gap-3 rounded-full border border-line bg-surface px-5 py-3 text-fg transition-[opacity,translate] duration-250 ease-out motion-reduce:translate-y-0",
+            "text-label flex items-center gap-3 rounded-full border border-line bg-(--glass-strong) px-5 py-3 text-fg shadow-(--shadow-3d) backdrop-blur-xl transition-[opacity,translate] duration-250 ease-out motion-reduce:translate-y-0",
             copied ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
           )}
         >

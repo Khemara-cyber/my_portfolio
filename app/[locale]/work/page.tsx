@@ -23,8 +23,9 @@ export default async function WorkPage() {
   return (
     <MotionProvider>
       <header className="shell page-top relative pb-12 md:pb-16">
+        <div aria-hidden className="glow absolute -top-10 right-0 aspect-square w-[min(640px,100vw)] opacity-80" />
         <SectionLabel>{t("work.label")}</SectionLabel>
-        <h1 className="text-section mt-6">{t("workPage.title")}</h1>
+        <h1 className="text-hero relative mt-6 lg:text-[min(7vw,6.5rem)]">{t("workPage.title")}</h1>
         <p className="text-body mt-6 max-w-[52ch] text-muted">{t("workPage.intro", { count: projects.length })}</p>
       </header>
 
