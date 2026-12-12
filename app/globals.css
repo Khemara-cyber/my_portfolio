@@ -944,3 +944,40 @@ body:lang(km),
 [data-theme="light"] [data-panel-inner] {
   --dim-k: 0.1;
 }
+
+/* Hero badge light (LanyardCard sets --mx/--my: where the light is, --g: how strong).
+   Glare: a soft highlight over the whole face. Foil: the dot texture turns
+   iridescent around the light, like a hologram. The back face is mirrored. */
+.badge-glare,
+.badge-foil {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.badge-glare {
+  z-index: 15;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    rgb(255 255 255 / 0.2),
+    rgb(255 255 255 / 0.06) 28%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  opacity: var(--g, 0.35);
+}
+.badge-foil {
+  background: linear-gradient(115deg, #ffd9ec, #cfe9ff 20%, #d9ffe7 40%, #fff3c9 60%, #ffd9ec 80%, #d6d4ff);
+  background-size: 260% 260%;
+  background-position: var(--mx, 50%) var(--my, 30%);
+  mask-image:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), black, transparent 48%),
+    radial-gradient(black 1.1px, transparent 1.6px);
+  mask-size: 100% 100%, 14px 14px;
+  mask-composite: intersect;
+  opacity: calc(var(--g, 0.35) * 0.6);
+}
+.badge-back .badge-glare,
+.badge-back .badge-foil {
+  --mx: var(--mxb, 50%);
+}
