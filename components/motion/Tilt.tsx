@@ -68,7 +68,8 @@ export function Tilt({
         onPointerLeave={leave}
         onFocus={() => !reduced && on.set(0.6)}
         onBlur={leave}
-        style={reduced ? undefined : { rotateX, rotateY, z, transformStyle: "preserve-3d" }}
+        // Same style on the server and in the browser (reduced motion only stops the pointer from moving it)
+        style={{ rotateX, rotateY, z, transformStyle: "preserve-3d" }}
         className={cn("relative h-full will-change-transform", inner)}
       >
         {children}

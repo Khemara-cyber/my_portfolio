@@ -40,12 +40,11 @@
     "sections": "Sections on this page"
   },
   "footer": {
-    "tagline": "Building useful software from Phnom Penh, Cambodia.",
     "pages": "Pages",
     "contact": "Contact",
-    "follow": "Follow",
     "footerNav": "Footer",
-    "rights": "© <year></year> Srun Chankhemara. All rights reserved."
+    "rights": "© <year></year> Srun Chankhemara. All rights reserved.",
+    "lead": "Have a role, a project or just a question? Write to me."
   },
   "cmd": {
     "dialog": "Command menu",
