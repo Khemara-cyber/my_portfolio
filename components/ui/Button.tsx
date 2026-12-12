@@ -8,7 +8,7 @@ type Variant = "primary" | "outline" | "ghost";
 const base = "btn group/btn select-none disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  /** Coral: the main action on a screen */
+  /** Gold: the main action on a screen */
   primary:
     "bg-accent text-on-accent shadow-[0_10px_30px_-10px_var(--accent)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_var(--accent)]",
   /** Solid sand: a strong secondary */

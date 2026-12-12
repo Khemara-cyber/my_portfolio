@@ -23,10 +23,10 @@ const CHIPS = [
 
 /**
  * Home hero, an immersive 3D stage.
- * Left: status, my name (two lines, the second in a sand→coral gradient),
+ * Left: status, my name (two lines, the second in a sand→gold gradient),
  * one sentence, two actions and three quick facts.
  * Right: a layered scene that drifts with the pointer (DepthScene): a sand
- * disc with a slowly turning coral ring, my photo (background removed),
+ * disc with a slowly turning gold ring, my photo (background removed),
  * floating glass chips with my core stack and a "currently" card. On scroll
  * the scene tips back and sinks away, as if diving into the page.
  * Below 1024px the scene sits under the text.
@@ -45,7 +45,7 @@ export function Hero() {
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       <SectionRail />
 
-      {/* Backdrop: coral and sand light, and a perspective floor */}
+      {/* Backdrop: gold and sand light, and a perspective floor */}
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <div className="glow absolute top-[12%] right-[-8%] aspect-square w-[min(880px,120vw)] lg:right-[2%]" />
         <div className="absolute -top-[30%] -left-[20%] aspect-square w-[70vw] rounded-full bg-[radial-gradient(closest-side,var(--glow-sand),transparent)]" />

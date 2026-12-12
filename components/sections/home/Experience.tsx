@@ -27,7 +27,7 @@ export function Experience({ id = "education-title" }: { id?: string }) {
 }
 
 /**
- * Timeline: a line that fades from coral to nothing, a glowing node per
+ * Timeline: a line that fades from gold to nothing, a glowing node per
  * entry and a glass card beside it. Entries with a link open the case study.
  */
 export function EducationTimeline({ className }: { className?: string }) {

@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
-/** Shared look for generated social images (1200×630): navy, a sand pill and a coral dot. Uses the built-in font. */
+/** Shared look for generated social images (1200×630): navy, a sand pill and a gold dot. Uses the built-in font. */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const C = { bg: "#080B13", line: "#222838", text: "#EDE3D1", muted: "#A3A9B8", accent: "#FF6B5B", sand: "#E8DCC8", navy: "#0F1626" };
+const C = { bg: "#080B13", line: "#222838", text: "#EDE3D1", muted: "#A3A9B8", accent: "#D4B483", sand: "#E8DCC8", navy: "#0F1626" };
 
 export function ogImage({ kicker, title, subtitle, footer }: { kicker: string; title: string; subtitle: string; footer: string }) {
   return new ImageResponse(
@@ -16,7 +16,7 @@ export function ogImage({ kicker, title, subtitle, footer }: { kicker: string; t
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: `radial-gradient(circle at 85% 20%, rgba(255,107,91,0.18), transparent 45%), ${C.bg}`,
+          background: `radial-gradient(circle at 85% 20%, rgba(212,180,131,0.16), transparent 45%), ${C.bg}`,
           color: C.text,
           padding: "64px 72px",
           fontFamily: "Geist",

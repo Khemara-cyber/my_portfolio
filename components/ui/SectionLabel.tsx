@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Small mono label above a section title: a coral index, a short rule,
+ * Small mono label above a section title: a gold index, a short rule,
  * then the label in spaced capitals.
  */
 export function SectionLabel({ index, children, className }: { index?: string; children: string; className?: string }) {

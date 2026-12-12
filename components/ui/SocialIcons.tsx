@@ -16,7 +16,7 @@ const ICONS: Record<SocialNetwork, IconType> = {
 /**
  * Monochrome brand icons for the social links that are set in data/site.ts
  * (unset ones are left out). 44×44, muted at rest, full text colour on
- * hover or keyboard focus. `round`: round glass buttons with a coral edge on hover.
+ * hover or keyboard focus. `round`: round glass buttons with a gold edge on hover.
  */
 export function SocialIcons({ className, size = "md", round = false }: { className?: string; size?: "sm" | "md"; round?: boolean }) {
   const t = useTranslations("common");

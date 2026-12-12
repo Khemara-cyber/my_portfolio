@@ -4,7 +4,7 @@ import { displayName } from "@/data/site";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-/** The "K" mark (same drawing as app/icon.svg): sand K on navy with a coral dot, + the short name. */
+/** The "K" mark (same drawing as app/icon.svg): sand K on navy with a gold dot, + the short name. */
 export function Logo({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   const t = useTranslations("common");
   const locale = useLocale() as Locale;

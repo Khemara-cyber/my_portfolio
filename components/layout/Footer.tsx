@@ -19,7 +19,7 @@ const linkCls =
 const PAGES = [{ key: "home", href: "/" } as const, ...site.nav];
 
 /**
- * Site footer: a deep navy band with a faint coral light at the top.
+ * Site footer: a deep navy band with a faint gold light at the top.
  *   1. who I am · pages · contact · follow (12-col grid; 2×2 on phones)
  *   2. my short name as a giant wordmark, fading into the band
  *   3. copyright, local time and the language switcher

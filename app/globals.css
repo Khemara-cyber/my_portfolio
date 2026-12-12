@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens: navy · sand · coral, 60-30-10
+   Design tokens: navy · sand · gold, 60-30-10
    60% --bg      deep navy (the page, panels, depth)
    30% --sand    warm sand (all text, solid sand cards, light mode page)
-   10% --accent  coral (primary actions, highlights, focus, progress)
+   10% --accent  champagne gold (primary actions, highlights, focus, progress)
    Panels are glass: translucent navy with a sand hairline and blur.
    Components use the Tailwind names mapped in @theme inline below.
    ────────────────────────────────────────────────────────────── */
@@ -23,9 +23,9 @@
   --muted: #8e95a6;
   --line: rgb(232 220 200 / 0.08);
   --line-strong: rgb(232 220 200 / 0.18);
-  /* 10: coral, used sparingly */
-  --accent: #ff6b5b;
-  --accent-text: #ff8a7d; /* on #080b13: 7.6:1 */
+  /* 10: champagne gold, used sparingly */
+  --accent: #d4b483;
+  --accent-text: #dcc196; /* on #080b13: 11.3:1 */
   --on-accent: #080b13;
   --on-sand: #0b0f19;
   --danger: #ff8a7d;
@@ -33,7 +33,7 @@
   --glass: rgb(14 19 31 / 0.72);
   --glass-strong: rgb(11 15 25 / 0.9);
   --glass-edge: rgb(232 220 200 / 0.09);
-  --glow: rgb(255 107 91 / 0.12);
+  --glow: rgb(212 180 131 / 0.1);
   --glow-sand: rgb(232 220 200 / 0.05);
   --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -24px rgb(0 0 0 / 0.85), 0 12px 24px -12px rgb(0 0 0 / 0.6);
   color-scheme: dark;
@@ -50,15 +50,15 @@
   --muted: #545c6e;
   --line: rgb(15 22 38 / 0.12);
   --line-strong: rgb(15 22 38 / 0.26);
-  --accent: #ff6b5b;
-  --accent-text: #c23a2a; /* on sand: 5.2:1 */
+  --accent: #c9a66b;
+  --accent-text: #7a5822; /* bronze on sand: 5.5:1 */
   --on-accent: #0f1626;
   --on-sand: #0f1626;
   --danger: #c23a2a;
   --glass: rgb(251 247 240 / 0.66);
   --glass-strong: rgb(251 247 240 / 0.9);
   --glass-edge: rgb(15 22 38 / 0.1);
-  --glow: rgb(255 107 91 / 0.2);
+  --glow: rgb(201 166 107 / 0.22);
   --glow-sand: rgb(15 22 38 / 0.05);
   --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 60px -28px rgb(15 22 38 / 0.35), 0 12px 24px -14px rgb(15 22 38 / 0.2);
   color-scheme: light;
@@ -224,7 +224,7 @@
   letter-spacing: 0.04em;
 }
 
-/* Sand→coral text gradient for one highlighted word */
+/* Sand→gold text gradient for one highlighted word */
 @utility text-gradient {
   background: linear-gradient(100deg, var(--text) 10%, var(--accent-text) 90%);
   -webkit-background-clip: text;
@@ -320,7 +320,7 @@
   }
 }
 
-/* Soft coral light (aria-hidden box) */
+/* Soft gold light (aria-hidden box) */
 @utility glow {
   pointer-events: none;
   background: radial-gradient(closest-side, var(--glow), color-mix(in oklab, var(--glow) 40%, transparent) 45%, transparent);
@@ -798,7 +798,7 @@ body:lang(km),
 /* ──────────────────────────────────────────────────────────────
    Home: the stack, exploded (Stack.tsx)
    Plates rise apart with --open (0 → 1, scrubbed); hovering a layer on
-   the right lights its plate coral.
+   the right lights its plate gold.
    ────────────────────────────────────────────────────────────── */
 .plane {
   transform: translateZ(calc(var(--i) * (16px + var(--open, 1) * 64px)));
@@ -823,7 +823,7 @@ body:lang(km),
 }
 
 /* Wireframe globe that turns (Glance.tsx). Meridians slide across a
-   shaded sphere; a coral pin marks Phnom Penh. */
+   shaded sphere; a gold pin marks Phnom Penh. */
 @keyframes globe-turn {
   to {
     background-position: 120px 0, 0 0, 0 0;
@@ -858,7 +858,7 @@ body:lang(km),
   }
 }
 
-/* Extruded 3D text (404): stacked shadows build depth toward coral,
+/* Extruded 3D text (404): stacked shadows build depth toward gold,
    and it bobs slowly. */
 @keyframes extrude-bob {
   from {

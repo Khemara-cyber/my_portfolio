@@ -32,8 +32,8 @@ function useShortcutLabel() {
 
 /**
  * Nav: a floating glass bar, inset from the screen edges. Logo left, page
- * links in the middle (the current one on a sliding coral-edged pill),
- * language, search, theme and the coral Résumé button on the right. Fully
+ * links in the middle (the current one on a sliding sand pill),
+ * language, search, theme and the gold Résumé button on the right. Fully
  * transparent at the very top; glass once the page scrolls. Hides on scroll
  * down, returns on scroll up or keyboard focus (250ms).
  * Below 1024px: logo + a "menu" button; everything else is in the menu.
