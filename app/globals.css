@@ -11,31 +11,31 @@
 
 :root,
 [data-theme="dark"] {
-  /* 60 */
-  --bg: #0f1626;
-  --bg-deep: #0a0f1b;
-  --surface: #151e33;
-  --surface-deep: #1b2642;
-  /* 30 */
+  /* 60: near-black navy, layered in three steps of depth */
+  --bg: #080b13;
+  --bg-deep: #05070c;
+  --surface: #0e131f;
+  --surface-deep: #141b2b;
+  /* 30: sand, slightly softened for long reading on black */
   --sand: #e8dcc8;
-  --sand-2: #d9cbb2;
-  --text: #ede3d1;
-  --muted: #a3a9b8;
-  --line: rgb(232 220 200 / 0.12);
-  --line-strong: rgb(232 220 200 / 0.26);
-  /* 10 */
+  --sand-2: #d4c6ad;
+  --text: #ece4d6;
+  --muted: #8e95a6;
+  --line: rgb(232 220 200 / 0.08);
+  --line-strong: rgb(232 220 200 / 0.18);
+  /* 10: coral, used sparingly */
   --accent: #ff6b5b;
-  --accent-text: #ff8a7d; /* on navy: 6.9:1 */
-  --on-accent: #0f1626; /* navy on coral: 6.6:1 */
-  --on-sand: #0f1626;
+  --accent-text: #ff8a7d; /* on #080b13: 7.6:1 */
+  --on-accent: #080b13;
+  --on-sand: #0b0f19;
   --danger: #ff8a7d;
-  /* glass and light */
-  --glass: rgb(21 30 51 / 0.62);
-  --glass-strong: rgb(21 30 51 / 0.86);
-  --glass-edge: rgb(232 220 200 / 0.16);
-  --glow: rgb(255 107 91 / 0.22);
-  --glow-sand: rgb(232 220 200 / 0.1);
-  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 30px 60px -24px rgb(0 0 0 / 0.65), 0 12px 24px -12px rgb(0 0 0 / 0.45);
+  /* glass and light: quieter than before */
+  --glass: rgb(14 19 31 / 0.72);
+  --glass-strong: rgb(11 15 25 / 0.9);
+  --glass-edge: rgb(232 220 200 / 0.09);
+  --glow: rgb(255 107 91 / 0.12);
+  --glow-sand: rgb(232 220 200 / 0.05);
+  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -24px rgb(0 0 0 / 0.85), 0 12px 24px -12px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
