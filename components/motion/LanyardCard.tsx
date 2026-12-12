@@ -64,7 +64,9 @@ const restPath = (len: number) => `M0 ${-len}L0 0`;
  *   and pulls taut when you drag it away. The name runs along it.
  * - Grab the card anywhere and throw it: it keeps its momentum, swings,
  *   and twists in 3D with its speed. A light breeze keeps it moving.
- * - With a mouse it leans toward the cursor; the faces read --mx/--my/--g
+ * - With a mouse it leans a little toward the cursor and catches the light (on touch,
+ *   while dragged); the faces read --mx/--my/--g (where the light is, how strong)
+ *   and --h (0–1, hovered)
  *   (where the light is and how strong) for their glare and foil.
  * - Click, Enter or Space flips it (a transparent button over the card).
  *   The hidden face is inert and aria-hidden.
@@ -147,7 +149,7 @@ export function LanyardCard({
     let tw = 0, twV = 0; // twist around the vertical axis
     let fl = flippedRef.current ? 180 : 0, flV = 0; // flip
     let tx = 0, ty = 0; // lean toward the cursor
-    let mx = 50, my = 30, g = 0.35; // light
+    let mx = 50, my = 30, g = 0.35, h = 0; // light, and how lit up it is
     let hover: { x: number; y: number } | null = null;
     let drag: { id: number; ox: number; oy: number; tx: number; ty: number; sx: number; sy: number; live: boolean } | null = null;
     let calmUntil = 0; // no breeze right after a throw
@@ -220,8 +222,8 @@ export function LanyardCard({
       fl += flV;
       // Lean toward the cursor
       const leaning = hover && !drag?.live;
-      tx += ((leaning ? (0.5 - hover!.y) * 18 : 0) - tx) * 0.12;
-      ty += ((leaning ? (hover!.x - 0.5) * 20 : 0) - ty) * 0.12;
+      tx += ((leaning ? (0.5 - hover!.y) * 10 : 0) - tx) * 0.08;
+      ty += ((leaning ? (hover!.x - 0.5) * 12 : 0) - ty) * 0.08;
       // Light: on the cursor, otherwise moved by the swing
       const lx = leaning ? hover!.x * 100 : 50 + tw * 1.3 - ang * 1.1;
       const ly = leaning ? hover!.y * 100 : 28 + Math.abs(tw) * 0.5;
@@ -229,6 +231,7 @@ export function LanyardCard({
       mx += (lx - mx) * 0.14;
       my += (ly - my) * 0.14;
       g += (lg - g) * 0.1;
+      h += ((leaning || drag?.live ? 1 : 0) - h) * 0.1;
     };
 
     const render = () => {
@@ -241,6 +244,7 @@ export function LanyardCard({
       tiltEl.style.setProperty("--mxb", `${f1(100 - mx)}%`);
       tiltEl.style.setProperty("--my", `${f1(my)}%`);
       tiltEl.style.setProperty("--g", g.toFixed(3));
+      tiltEl.style.setProperty("--h", h.toFixed(3));
     };
 
     let raf = 0;
@@ -384,7 +388,7 @@ export function LanyardCard({
             <span className="absolute inset-x-2.5 top-1.5 h-2 rounded-full bg-[#2d2927] shadow-[inset_0_1px_2px_rgb(0_0_0/0.8)]" />
           </div>
 
-          <div ref={tilt} className="relative size-full" style={{ transformStyle: "preserve-3d" }}>
+          <div ref={tilt} data-badge className="relative size-full" style={{ transformStyle: "preserve-3d" }}>
             <div
               ref={flip}
               style={{ transformStyle: "preserve-3d", transform: reduced && flipped ? "rotateY(180deg)" : undefined }}
