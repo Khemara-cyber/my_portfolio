@@ -19,7 +19,7 @@ export const portrait: Photo = {
 
 /** The same photo with the background removed (on-device, Apple Vision): the home hero. */
 export const portraitCutout: Photo = {
-  src: "/images/khemara-cutout.png",
+  src: "/images/khemara-cutout-v2.png",
   alt: "Srun Chankhemara",
   width: 576,
   height: 576,

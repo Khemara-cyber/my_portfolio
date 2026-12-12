@@ -75,7 +75,11 @@
     "seeWork": "Explore my work",
     "status": "Building full-stack products with Next.js",
     "factProjectsLabel": "Full projects built",
-    "factTeamLabel": "Devs on my last team"
+    "factTeamLabel": "Devs on my last team",
+    "card": {
+      "toBack": "Flip the card to see the back",
+      "toFront": "Flip the card to see the front"
+    }
   },
   "work": {
     "label": "Work",
