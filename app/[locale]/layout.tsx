@@ -79,7 +79,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
             <ScrollProgress />
             <SkipLink />
             <Nav />
-            <main id="content" tabIndex={-1}>
+            <main id="content" tabIndex={-1} className="curtain">
               {children}
             </main>
             <Footer />

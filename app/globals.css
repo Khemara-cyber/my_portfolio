@@ -745,6 +745,33 @@ body:has(.cv-sheet) main {
   padding-block: 24px;
 }
 
+/* Curtain: the page is a sheet over the footer (which is sticky at the
+   bottom, behind it); rounded lower corners and a shadow make it lift
+   off as you reach the end. Off on the résumé sheet and in print. */
+.curtain {
+  position: relative;
+  z-index: 10;
+  background: var(--bg);
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.75), 0 1px 0 var(--line-strong);
+}
+@media (min-width: 768px) {
+  .curtain {
+    border-radius: 0 0 48px 48px;
+  }
+}
+body:has(.cv-sheet) .curtain {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media print {
+  .curtain {
+    box-shadow: none;
+    border-radius: 0;
+  }
+}
+
 @media print {
   @page {
     size: A4;
