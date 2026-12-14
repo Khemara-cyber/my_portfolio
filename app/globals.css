@@ -945,14 +945,15 @@ body:lang(km),
   --dim-k: 0.1;
 }
 
-/* Hero badge light, like a glossy laminated card under a lamp. LanyardCard sets
-   --mx/--my (where the light is), --g (how strong) and --h (0–1: hovered, or dragged on touch).
-   - glare: a soft reflection of the light
-   - shine: a wide, faint gloss band sliding across with it
-   - foil: the dot texture turns iridescent around the light, like a hologram
-   - rim: the edge catches the light
-   Kept faint on purpose: a real card reflects light, it doesn't glow.
-   The back face is mirrored. */
+/* Hero badge light: a glossy card under a fixed lamp (up and to the left).
+   LanyardCard sets --la/--lp (the reflection band's direction and position, from
+   the card's angle: it slides across as the card leans, swings, twists or flips)
+   and --g (a touch stronger when the card is turned).
+   - glare: the lamp's soft reflection on the black surface (under the photo)
+   - shine: the same reflection, very faint, on the laminate over everything
+   - foil: the dot texture turns iridescent where the reflection passes
+   - rim: the edge facing the lamp catches it, and glints where the band crosses
+   Faint on purpose: a card reflects light, it doesn't glow. The back is mirrored. */
 .badge-glare,
 .badge-shine,
 .badge-foil,
@@ -962,60 +963,64 @@ body:lang(km),
   inset: 0;
   border-radius: inherit;
 }
-/* Under the photo: the black surface reflects, my face isn't washed out */
 .badge-glare {
-  background: radial-gradient(
-    circle at var(--mx, 50%) var(--my, 30%),
-    rgb(255 255 255 / calc(0.06 + var(--h, 0) * 0.04)),
-    rgb(255 255 255 / 0.015) 35%,
-    transparent 70%
+  background: linear-gradient(
+    var(--la, 135deg),
+    transparent calc(var(--lp, 30%) - 26%),
+    rgb(255 255 255 / 0.045) calc(var(--lp, 30%) - 10%),
+    rgb(255 255 255 / 0.13) var(--lp, 30%),
+    rgb(255 255 255 / 0.045) calc(var(--lp, 30%) + 10%),
+    transparent calc(var(--lp, 30%) + 26%)
   );
   mix-blend-mode: screen;
-  opacity: var(--g, 0.35);
+  opacity: var(--g, 0.75);
 }
 .badge-shine {
   z-index: 16;
   background: linear-gradient(
-    115deg,
-    transparent calc(var(--mx, 50%) - 40%),
-    rgb(255 255 255 / 0.012) calc(var(--mx, 50%) - 14%),
-    rgb(255 255 255 / 0.035) var(--mx, 50%),
-    rgb(255 255 255 / 0.012) calc(var(--mx, 50%) + 14%),
-    transparent calc(var(--mx, 50%) + 40%)
+    var(--la, 135deg),
+    transparent calc(var(--lp, 30%) - 26%),
+    rgb(255 255 255 / 0.012) calc(var(--lp, 30%) - 10%),
+    rgb(255 255 255 / 0.045) var(--lp, 30%),
+    rgb(255 255 255 / 0.012) calc(var(--lp, 30%) + 10%),
+    transparent calc(var(--lp, 30%) + 26%)
   );
   mix-blend-mode: screen;
-  opacity: calc(0.35 + var(--h, 0) * 0.65);
+  opacity: var(--g, 0.75);
 }
 .badge-foil {
   background: linear-gradient(115deg, #ffd9ec, #cfe9ff 20%, #d9ffe7 40%, #fff3c9 60%, #ffd9ec 80%, #d6d4ff);
-  background-size: 260% 260%;
-  background-position: var(--mx, 50%) var(--my, 30%);
+  background-size: 300% 300%;
+  background-position: var(--lp, 30%) 50%;
   mask-image:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), black, transparent 42%),
+    linear-gradient(var(--la, 135deg), transparent calc(var(--lp, 30%) - 22%), black var(--lp, 30%), transparent calc(var(--lp, 30%) + 22%)),
     radial-gradient(black 1px, transparent 1.5px);
   mask-size: 100% 100%, 14px 14px;
   mask-composite: intersect;
-  opacity: calc(var(--g, 0.35) * 0.28);
+  opacity: calc(var(--g, 0.75) * 0.3);
 }
 .badge-rim {
   z-index: 17;
   padding: 1px;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.06) 40%, transparent 70%);
+  background:
+    linear-gradient(
+    var(--la, 135deg),
+    transparent calc(var(--lp, 30%) - 26%),
+    rgb(255 255 255 / 0.12) calc(var(--lp, 30%) - 10%),
+    rgb(255 255 255 / 0.45) var(--lp, 30%),
+    rgb(255 255 255 / 0.12) calc(var(--lp, 30%) + 10%),
+    transparent calc(var(--lp, 30%) + 26%)
+  ),
+    linear-gradient(var(--la, 135deg), rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04) 40%, transparent 65%);
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-  opacity: calc(0.25 + var(--h, 0) * 0.35);
+  opacity: var(--g, 0.75);
 }
 .badge-back .badge-glare,
 .badge-back .badge-shine,
 .badge-back .badge-foil,
 .badge-back .badge-rim {
-  --mx: var(--mxb, 50%);
-}
-/* No animation loop under reduced motion: light up on hover with CSS instead */
-@media (prefers-reduced-motion: reduce) {
-  [data-badge]:hover {
-    --h: 1;
-    --g: 1;
-  }
+  --la: var(--lab, -135deg);
+  --lp: var(--lpb, 30%);
 }

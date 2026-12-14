@@ -14,6 +14,9 @@ const PASSES = 18;
 /** The card is heavier than the strap (inverse mass) */
 const CARD_INV = 0.22;
 const MAX_SPEED = 42;
+/** The lamp's reflection when the card faces you: band direction (deg) and position along it (%) */
+const LA0 = 135;
+const LP0 = 30;
 
 type Env = "lg" | "lg-touch" | "sm";
 const LG = "(min-width: 1024px)";
@@ -64,9 +67,10 @@ const restPath = (len: number) => `M0 ${-len}L0 0`;
  *   and pulls taut when you drag it away. The name runs along it.
  * - Grab the card anywhere and throw it: it keeps its momentum, swings,
  *   and twists in 3D with its speed. A light breeze keeps it moving.
- * - With a mouse it leans a little toward the cursor and catches the light (on touch,
- *   while dragged); the faces read --mx/--my/--g (where the light is, how strong)
- *   and --h (0–1, hovered)
+ * - With a mouse it leans a little toward the cursor.
+ * - Light comes from a fixed lamp, so its reflection slides across only as the card
+ *   turns (lean, swing, twist, flip). The faces read --la/--lp (band direction and
+ *   position; --lab/--lpb for the mirrored back) and --g (strength).
  *   (where the light is and how strong) for their glare and foil.
  * - Click, Enter or Space flips it (a transparent button over the card).
  *   The hidden face is inert and aria-hidden.
@@ -149,7 +153,7 @@ export function LanyardCard({
     let tw = 0, twV = 0; // twist around the vertical axis
     let fl = flippedRef.current ? 180 : 0, flV = 0; // flip
     let tx = 0, ty = 0; // lean toward the cursor
-    let mx = 50, my = 30, g = 0.35, h = 0; // light, and how lit up it is
+    let lpF = LP0, lpB = LP0, la = LA0, g = 0.75; // the lamp's reflection (see below)
     let hover: { x: number; y: number } | null = null;
     let drag: { id: number; ox: number; oy: number; tx: number; ty: number; sx: number; sy: number; live: boolean } | null = null;
     let calmUntil = 0; // no breeze right after a throw
@@ -224,14 +228,14 @@ export function LanyardCard({
       const leaning = hover && !drag?.live;
       tx += ((leaning ? (0.5 - hover!.y) * 10 : 0) - tx) * 0.08;
       ty += ((leaning ? (hover!.x - 0.5) * 12 : 0) - ty) * 0.08;
-      // Light: on the cursor, otherwise moved by the swing
-      const lx = leaning ? hover!.x * 100 : 50 + tw * 1.3 - ang * 1.1;
-      const ly = leaning ? hover!.y * 100 : 28 + Math.abs(tw) * 0.5;
-      const lg = leaning ? 1 : clamp(0.3 + Math.abs(tw) / 30 + Math.abs(angV) / 2, 0.3, 0.9);
-      mx += (lx - mx) * 0.14;
-      my += (ly - my) * 0.14;
-      g += (lg - g) * 0.1;
-      h += ((leaning || drag?.live ? 1 : 0) - h) * 0.1;
+      // The lamp stays put (up and to the left); its reflection moves only because the card turns.
+      // Turning left/right or flipping slides the band across, tipping moves it along, and the
+      // swing turns the band the other way (it's fixed on screen, not on the card).
+      const yaw = ty + tw + fl; // front face; the back faces the viewer at 180
+      la = LA0 - ang;
+      lpF = LP0 - yaw * 3.2 + tx * 2.6;
+      lpB = LP0 - (yaw - 180) * 3.2 + tx * 2.6;
+      g = 0.75 + 0.25 * Math.min(1, (Math.abs(ty + tw) + Math.abs(tx)) / 14);
     };
 
     const render = () => {
@@ -240,11 +244,12 @@ export function LanyardCard({
       rigEl.style.transform = `translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, 0) rotate(${ang.toFixed(2)}deg)`;
       tiltEl.style.transform = `perspective(1300px) rotateX(${tx.toFixed(2)}deg) rotateY(${(ty + tw).toFixed(2)}deg)`;
       flipEl.style.transform = `rotateY(${fl.toFixed(2)}deg)`;
-      tiltEl.style.setProperty("--mx", `${f1(mx)}%`);
-      tiltEl.style.setProperty("--mxb", `${f1(100 - mx)}%`);
-      tiltEl.style.setProperty("--my", `${f1(my)}%`);
+      tiltEl.style.setProperty("--la", `${f1(la)}deg`);
+      // The back is mirrored: its band runs the other way
+      tiltEl.style.setProperty("--lab", `${f1(-la)}deg`);
+      tiltEl.style.setProperty("--lp", `${f1(lpF)}%`);
+      tiltEl.style.setProperty("--lpb", `${f1(lpB)}%`);
       tiltEl.style.setProperty("--g", g.toFixed(3));
-      tiltEl.style.setProperty("--h", h.toFixed(3));
     };
 
     let raf = 0;
