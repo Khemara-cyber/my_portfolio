@@ -16,7 +16,7 @@ const CARD_INV = 0.22;
 const MAX_SPEED = 42;
 /** The lamp's reflection when the card faces you: band direction (deg) and position along it (%) */
 const LA0 = 135;
-const LP0 = 34;
+const LP0 = 30;
 
 type Env = "lg" | "lg-touch" | "sm";
 const LG = "(min-width: 1024px)";
@@ -68,9 +68,8 @@ const restPath = (len: number) => `M0 ${-len}L0 0`;
  * - Grab the card anywhere and throw it: it keeps its momentum, swings,
  *   and twists in 3D with its speed. A light breeze keeps it moving.
  * - With a mouse it leans a little toward the cursor.
- * - Light comes from a fixed lamp and the card reflects it: the reflection glides with
- *   the cursor (your viewpoint) and as the card turns (swing, twist, flip). Left alone,
- *   the card slowly turns on its strap, so the reflection drifts. The faces read --la/--lp (band direction and
+ * - Light comes from a fixed lamp, so its reflection slides across only as the card
+ *   turns (lean, swing, twist, flip). The faces read --la/--lp (band direction and
  *   position; --lab/--lpb for the mirrored back) and --g (strength).
  *   (where the light is and how strong) for their glare and foil.
  * - Click, Enter or Space flips it (a transparent button over the card).
@@ -154,7 +153,6 @@ export function LanyardCard({
     let tw = 0, twV = 0; // twist around the vertical axis
     let fl = flippedRef.current ? 180 : 0, flV = 0; // flip
     let tx = 0, ty = 0; // lean toward the cursor
-    let eyeX = 0, eyeY = 0, eyeXV = 0, eyeYV = 0; // where you look from (the cursor), with a little lag
     let lpF = LP0, lpB = LP0, la = LA0, g = 0.75; // the lamp's reflection (see below)
     let hover: { x: number; y: number } | null = null;
     let drag: { id: number; ox: number; oy: number; tx: number; ty: number; sx: number; sy: number; live: boolean } | null = null;
@@ -219,10 +217,9 @@ export function LanyardCard({
       const target = clamp((-Math.atan2(card.x - prev.x, card.y - prev.y) * 180) / Math.PI, -36, 36) * taut * taut * (3 - 2 * taut);
       angV = (angV + (target - ang) * 0.09) * 0.82;
       ang += angV;
-      // Twist with sideways speed. Left alone it slowly turns back and forth on the strap, like a real badge.
+      // Twist with sideways speed
       const vx = card.x - card.px;
-      const idle = drag?.live ? 0 : (Math.sin(t * 0.42) * 5 + Math.sin(t * 1.07 + 2) * 1.8) * (env === "sm" ? 0.6 : 1);
-      twV = (twV + (clamp(-vx * 1.8 + idle, -42, 42) - tw) * 0.05) * 0.86;
+      twV = (twV + (clamp(-vx * 1.8, -42, 42) - tw) * 0.05) * 0.86;
       tw += twV;
       // Flip on a spring, with a little overshoot
       flV = (flV + ((flippedRef.current ? 180 : 0) - fl) * 0.06) * 0.8;
@@ -231,21 +228,14 @@ export function LanyardCard({
       const leaning = hover && !drag?.live;
       tx += ((leaning ? (0.5 - hover!.y) * 10 : 0) - tx) * 0.08;
       ty += ((leaning ? (hover!.x - 0.5) * 12 : 0) - ty) * 0.08;
-      // The lamp stays put (up and to the left) and the card reflects it, like glossy plastic:
-      // - the cursor is your eye: move it and the reflection glides the same way, a beat late,
-      //   right across the card from corner to corner
-      // - the card turning (twist, flip) slides it too, and the swing turns the band the
-      //   other way (it's fixed on screen, not on the card)
-      eyeXV = (eyeXV + ((leaning ? hover!.x - 0.5 : 0) - eyeX) * 0.045) * 0.84;
-      eyeYV = (eyeYV + ((leaning ? hover!.y - 0.5 : 0) - eyeY) * 0.045) * 0.84;
-      eyeX += eyeXV;
-      eyeY += eyeYV;
-      const turn = tw + fl; // front face; the back faces you at 180
-      const view = (eyeX * 1.2 + eyeY * 0.8) * 60;
+      // The lamp stays put (up and to the left); its reflection moves only because the card turns.
+      // Turning left/right or flipping slides the band across, tipping moves it along, and the
+      // swing turns the band the other way (it's fixed on screen, not on the card).
+      const yaw = ty + tw + fl; // front face; the back faces the viewer at 180
       la = LA0 - ang;
-      lpF = LP0 + view - turn * 3.2;
-      lpB = LP0 + view - (turn - 180) * 3.2;
-      g = 0.8 + 0.2 * Math.min(1, Math.hypot(eyeX, eyeY) * 2 + Math.abs(tw) / 14);
+      lpF = LP0 - yaw * 3.2 + tx * 2.6;
+      lpB = LP0 - (yaw - 180) * 3.2 + tx * 2.6;
+      g = 0.75 + 0.25 * Math.min(1, (Math.abs(ty + tw) + Math.abs(tx)) / 14);
     };
 
     const render = () => {

@@ -950,7 +950,7 @@ body:lang(km),
    the card's angle: it slides across as the card leans, swings, twists or flips)
    and --g (a touch stronger when the card is turned).
    - glare: the lamp's soft reflection on the black surface (under the photo)
-   - shine: the same reflection on the laminate, crossing the photo as a soft pale stripe
+   - shine: the same reflection, very faint, on the laminate over everything
    - foil: the dot texture turns iridescent where the reflection passes
    - rim: the edge facing the lamp catches it, and glints where the band crosses
    Faint on purpose: a card reflects light, it doesn't glow. The back is mirrored. */
@@ -980,9 +980,9 @@ body:lang(km),
   background: linear-gradient(
     var(--la, 135deg),
     transparent calc(var(--lp, 30%) - 26%),
-    rgb(255 255 255 / 0.035) calc(var(--lp, 30%) - 10%),
-    rgb(255 255 255 / 0.1) var(--lp, 30%),
-    rgb(255 255 255 / 0.035) calc(var(--lp, 30%) + 10%),
+    rgb(255 255 255 / 0.012) calc(var(--lp, 30%) - 10%),
+    rgb(255 255 255 / 0.045) var(--lp, 30%),
+    rgb(255 255 255 / 0.012) calc(var(--lp, 30%) + 10%),
     transparent calc(var(--lp, 30%) + 26%)
   );
   mix-blend-mode: screen;
