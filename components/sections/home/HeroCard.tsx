@@ -21,7 +21,9 @@ function Slot() {
 function Light() {
   return (
     <>
-      <span aria-hidden className="badge-foil" />
+      <span aria-hidden className="badge-foil">
+        <span />
+      </span>
       <span aria-hidden className="badge-glare" />
       <span aria-hidden className="badge-shine" />
       <span aria-hidden className="badge-rim" />

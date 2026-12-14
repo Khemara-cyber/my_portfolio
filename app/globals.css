@@ -986,16 +986,26 @@ body:lang(km),
   mix-blend-mode: screen;
   opacity: calc(0.35 + var(--h, 0) * 0.65);
 }
+/* Foil: two nested masks (light falloff outside, dots inside) instead of combining
+   mask layers, which some browsers don't do: unmasked, the foil would tint the whole card */
 .badge-foil {
+  mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), black, transparent 42%);
+}
+.badge-foil > span {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(115deg, #ffd9ec, #cfe9ff 20%, #d9ffe7 40%, #fff3c9 60%, #ffd9ec 80%, #d6d4ff);
   background-size: 260% 260%;
   background-position: var(--mx, 50%) var(--my, 30%);
-  mask-image:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), black, transparent 42%),
-    radial-gradient(black 1px, transparent 1.5px);
-  mask-size: 100% 100%, 14px 14px;
-  mask-composite: intersect;
+  mask-image: radial-gradient(black 1px, transparent 1.5px);
+  mask-size: 14px 14px;
   opacity: calc(var(--g, 0.35) * 0.28);
+}
+/* The rim needs mask compositing; without it, leave it out rather than wash the card */
+@supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .badge-rim {
+    display: none;
+  }
 }
 .badge-rim {
   z-index: 17;
