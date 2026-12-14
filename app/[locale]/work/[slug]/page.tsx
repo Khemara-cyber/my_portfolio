@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CaseStudy } from "@/components/sections/case/CaseStudy";
+import { CaseStudy } from "@/ui/sections/work/CaseStudy";
 import { getProject, projectSlugs } from "@/data/projects";
 import { isLocale } from "@/i18n/routing";
 import { alternates } from "@/lib/seo";

@@ -1,28 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist_Mono, Inter_Tight, Kantumruy_Pro } from "next/font/google";
+import { Inter, Kantumruy_Pro, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Footer } from "@/components/layout/Footer";
-import { Nav } from "@/components/layout/Nav";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { SkipLink } from "@/components/layout/SkipLink";
-import { RouteScroll } from "@/components/motion/RouteScroll";
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { CommandMenuLoader } from "@/components/ui/CommandMenuLoader";
-import { InlineScript } from "@/components/ui/InlineScript";
+import { Footer } from "@/ui/layout/Footer";
+import { Header } from "@/ui/layout/Header";
+import { SkipLink } from "@/ui/layout/SkipLink";
+import { RouteScroll } from "@/ui/layout/RouteScroll";
+import { SmoothScroll } from "@/ui/providers/SmoothScroll";
+import { CommandMenuLoader } from "@/ui/layout/CommandMenuLoader";
+import { InlineScript } from "@/ui/primitives/InlineScript";
+import { Toaster } from "@/ui/primitives/Toaster";
 import { displayName, site } from "@/data/site";
 import { isLocale, routing } from "@/i18n/routing";
 import { alternates } from "@/lib/seo";
 import { THEME_COLORS, themeScript } from "@/lib/theme";
 import "../globals.css";
 
-// Headings (variable, with a width axis for the condensed hero name)
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["wdth"] });
+// Display, headings and labels
+const space = Space_Grotesk({ variable: "--font-space", subsets: ["latin"] });
 // Body, nav and buttons
-const tight = Inter_Tight({ variable: "--font-tight", subsets: ["latin"] });
-// Labels, chips and code-like text in the live demos
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 // Khmer script only (unicode-range), so English pages never download it.
 const kantumruy = Kantumruy_Pro({ variable: "--font-kantumruy", subsets: ["khmer"], preload: false });
 
@@ -66,7 +64,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       lang={locale}
       data-theme="dark"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${tight.variable} ${geistMono.variable} ${kantumruy.variable}`}
+      className={`${space.variable} ${inter.variable} ${kantumruy.variable}`}
     >
       <head>
         <meta name="theme-color" content={THEME_COLORS.dark} suppressHydrationWarning />
@@ -76,14 +74,14 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <NextIntlClientProvider>
           <SmoothScroll>
             <RouteScroll />
-            <ScrollProgress />
             <SkipLink />
-            <Nav />
-            <main id="content" tabIndex={-1} className="curtain">
+            <Header />
+            <main id="content" tabIndex={-1}>
               {children}
             </main>
             <Footer />
             <CommandMenuLoader />
+            <Toaster />
           </SmoothScroll>
         </NextIntlClientProvider>
       </body>

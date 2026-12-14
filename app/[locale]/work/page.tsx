@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { MotionProvider } from "@/components/providers/MotionProvider";
-import { WorkGrid } from "@/components/sections/work/WorkGrid";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { getProjects } from "@/data/projects";
+import { getProjects, type Project } from "@/data/projects";
 import { isLocale, type Locale } from "@/i18n/routing";
 import { alternates } from "@/lib/seo";
+import { PageHead } from "@/ui/sections/PageHead";
+import { FilterItem, FilterProvider } from "@/ui/sections/work/Filter";
+import { ProjectFeature } from "@/ui/sections/work/ProjectFeature";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/work">): Promise<Metadata> {
   const { locale } = await params;
@@ -14,27 +14,36 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/work">):
   return { title: t("workTitle"), description: t("workDescription"), alternates: alternates(locale, "/work") };
 }
 
-/** Work: a short intro, then every project as a card in a 2-column grid. */
+/** Technologies worth filtering by, in this order (only those some project uses). */
+const FILTERS = ["Next.js", "Angular", "PostgreSQL", "Drizzle ORM", "Cloudinary"];
+/** "Neon PostgreSQL" → "PostgreSQL", "Angular 18" → "Angular" */
+const techs = (p: Project) => FILTERS.filter((f) => p.stack.some((s) => s.includes(f)));
+
+/** Work: every project, big, with a filter by technology. */
 export default async function WorkPage() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations();
   const projects = getProjects(locale);
+  const tags = projects.map(techs);
+  const options = FILTERS.filter((f) => tags.some((list) => list.includes(f)));
 
   return (
-    <MotionProvider>
-      <header className="shell page-top relative pb-12 md:pb-16">
-        <div aria-hidden className="glow absolute -top-10 right-0 aspect-square w-[min(640px,100vw)] opacity-80" />
-        <SectionLabel>{t("work.label")}</SectionLabel>
-        <h1 className="text-hero relative mt-6 lg:text-[min(7vw,6.5rem)]">{t("workPage.title")}</h1>
-        <p className="text-body mt-6 max-w-[52ch] text-muted">{t("workPage.intro", { count: projects.length })}</p>
-      </header>
-
+    <>
+      <PageHead label={t("workPage.label")} title={t("workPage.title")} intro={t("workPage.intro", { count: projects.length })} />
       <section aria-labelledby="all-title" className="shell pb-(--section-y)">
         <h2 id="all-title" className="sr-only">
           {t("workPage.all")}
         </h2>
-        <WorkGrid projects={projects} />
+        <FilterProvider options={options} tags={tags} allLabel={t("workPage.all")}>
+          <div className="mt-16 flex flex-col gap-[clamp(7rem,14vw,12rem)] md:mt-24">
+            {projects.map((p, i) => (
+              <FilterItem key={p.slug} tags={tags[i]}>
+                <ProjectFeature project={p} index={i} total={projects.length} priority={i === 0} />
+              </FilterItem>
+            ))}
+          </div>
+        </FilterProvider>
       </section>
-    </MotionProvider>
+    </>
   );
 }

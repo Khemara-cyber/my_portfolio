@@ -8,7 +8,7 @@ import { filled } from "../lib/content";
 import { localize, same, type L, type Locale } from "./l10n";
 
 /** `key` is the label in messages/*.json (common.work, …) */
-export type NavItem = { key: "work" | "about" | "contact"; href: string };
+export type NavItem = { key: "work" | "about" | "stack" | "lab" | "contact"; href: string };
 
 export type SocialNetwork = "Facebook" | "Instagram" | "Telegram" | "LinkedIn" | "GitHub";
 
@@ -44,7 +44,6 @@ export type SiteConfig = {
   socials: Social[];
   nav: NavItem[];
   copyrightYear: number;
-  colophon: string;
 };
 
 export const site: SiteConfig = {
@@ -93,10 +92,11 @@ export const site: SiteConfig = {
   nav: [
     { key: "work", href: "/work" },
     { key: "about", href: "/about" },
+    { key: "stack", href: "/stack" },
+    { key: "lab", href: "/lab" },
     { key: "contact", href: "/contact" },
   ],
   copyrightYear: 2026,
-  colophon: "Next.js · Set in Instrument Serif, Geist & Geist Mono",
 };
 
 /** Socials that actually have a link. */

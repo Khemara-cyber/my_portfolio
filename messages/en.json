@@ -17,7 +17,13 @@
     "copy": "Copy email",
     "copied": "Email copied",
     "copyEmail": "Copy email",
-    "sketch": "Layout sketch"
+    "sketch": "Layout sketch",
+    "stack": "Stack",
+    "lab": "Lab",
+    "journey": "Journey",
+    "resumeShort": "Résumé",
+    "allWork": "All work",
+    "readMore": "Read more"
   },
   "lang": {
     "label": "Change language / ប្តូរភាសា",
@@ -44,7 +50,13 @@
     "contact": "Contact",
     "footerNav": "Footer",
     "rights": "© <year></year> Srun Chankhemara. All rights reserved.",
-    "lead": "Have a role, a project or just a question? Write to me."
+    "lead": "Have a role, a project or just a question? Write to me.",
+    "connect": "Connect",
+    "prefs": "Preferences",
+    "backToTop": "Back to top",
+    "closing": "Have a role or an idea? Let’s talk.",
+    "write": "Write to me",
+    "or": "or"
   },
   "cmd": {
     "dialog": "Command menu",
@@ -70,16 +82,20 @@
   },
   "hero": {
     "role": "Software Engineer",
-    "sentence": "I design the database, write the API and shape the screen, so the whole product works as one.",
+    "sentence": "I build the parts people see and the systems that keep them running.",
     "scrollHint": "Scroll to dive in",
-    "seeWork": "Explore my work",
+    "seeWork": "See my work",
     "status": "Building full-stack products with Next.js",
     "factProjectsLabel": "Full projects built",
     "factTeamLabel": "Devs on my last team",
     "card": {
       "toBack": "Flip the card to see the back",
       "toFront": "Flip the card to see the front"
-    }
+    },
+    "basedIn": "Based in {city}, {country}",
+    "scroll": "Scroll",
+    "getInTouch": "Get in touch",
+    "portrait": "Portrait of Srun Chankhemara"
   },
   "work": {
     "label": "Work",
@@ -101,7 +117,11 @@
   "workPage": {
     "intro": "{count} projects, each built around a real problem: hiring, running exams and finding Cambodian crafts online.",
     "all": "All projects",
-    "title": "Things I’ve built"
+    "title": "Things I’ve built",
+    "filterLabel": "Filter by technology",
+    "label": "Work",
+    "empty": "No projects use that yet.",
+    "showing": "{count} of {total} projects"
   },
   "caseStudy": {
     "backHome": "Back to home",
@@ -121,7 +141,11 @@
     "screenshots": "Screenshots",
     "liveSite": "Visit live site",
     "source": "View source code",
-    "nextProject": "Next project"
+    "nextProject": "Next project",
+    "overview": "Overview",
+    "approach": "Approach",
+    "features": "Features",
+    "label": "Case study"
   },
   "lightbox": {
     "viewer": "Image viewer",
@@ -141,7 +165,9 @@
     "downloadResume": "Download résumé",
     "getInTouch": "Get in touch",
     "howLabel": "In practice",
-    "howTitle": "How I work"
+    "howTitle": "How I work",
+    "journeyCta": "See the whole journey",
+    "portraitAlt": "Srun Chankhemara"
   },
   "github": {
     "label": "GitHub",
@@ -211,7 +237,16 @@
     "aboutTitle": "About",
     "contactTitle": "Contact",
     "contactDescription": "Contact Khemara about a role, a project or a collaboration.",
-    "notFoundTitle": "Page not found"
+    "notFoundTitle": "Page not found",
+    "aboutDescription": "Khemara is a Software Engineering student in Cambodia who builds full-stack web products, from the database to the screen.",
+    "stackTitle": "Stack",
+    "stackDescription": "The tools Khemara uses at each layer of a product: interface, server, data and shipping.",
+    "journeyTitle": "Journey",
+    "journeyDescription": "Khemara’s path so far: studies at Kirirom Institute of Technology and the projects built along the way.",
+    "labTitle": "Lab",
+    "labDescription": "Live demos of Khemara’s projects and his latest open-source code on GitHub.",
+    "resumeTitle": "Résumé",
+    "resumeDescription": "The one-page résumé of Srun Chankhemara, Software Engineer, with a PDF to download."
   },
   "glance": {
     "label": "At a glance",
@@ -236,5 +271,85 @@
     "label": "Approach",
     "title": "How I work",
     "intro": "Four habits that show up in every project, whether I’m working alone or with a team."
+  },
+  "home": {
+    "stackCta": "See the whole stack",
+    "aboutCta": "More about me",
+    "index": "{n} / {total}"
+  },
+  "stackPage": {
+    "label": "Stack",
+    "title": "The tools behind the work.",
+    "intro": "What I reach for at each layer of a product, and why it’s there.",
+    "toolboxLabel": "Toolbox",
+    "toolboxTitle": "Grouped by what they’re for."
+  },
+  "journeyPage": {
+    "label": "Journey",
+    "title": "The path so far.",
+    "intro": "Where I study and what I’ve built along the way.",
+    "kind": {
+      "education": "Education",
+      "project": "Project",
+      "work": "Work",
+      "award": "Award"
+    },
+    "open": "Read the case study"
+  },
+  "labPage": {
+    "label": "Lab",
+    "title": "Experiments, in the open.",
+    "intro": "The small things I build to learn, and the code behind them.",
+    "demosLabel": "Live",
+    "demosTitle": "Each project, running.",
+    "demosIntro": "Every project’s main screen, rebuilt in code to play right here in the browser.",
+    "reposLabel": "GitHub",
+    "reposTitle": "Latest public code.",
+    "updated": "Updated {date}",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "viewAll": "All repositories",
+    "siteLabel": "This site",
+    "siteTitle": "Built as an experiment, too.",
+    "site": [
+      {
+        "title": "Reveals in pure CSS",
+        "text": "Headings resolve word by word as you scroll, with CSS scroll timelines: no JavaScript runs for them."
+      },
+      {
+        "title": "A spotlight on the way in",
+        "text": "The home intro and its pinned scroll moment run on GSAP and animate only transform, opacity and filter."
+      },
+      {
+        "title": "Theme as a circle of light",
+        "text": "Switching theme grows the new one out of the button with the View Transitions API."
+      },
+      {
+        "title": "Demos that wait their turn",
+        "text": "Each live demo’s code is fetched only when its frame comes near the screen."
+      },
+      {
+        "title": "Two languages, one page",
+        "text": "English and Khmer share every component; the switch keeps your place on the page."
+      },
+      {
+        "title": "One source for the résumé",
+        "text": "The résumé page and the PDF are generated from the same data file."
+      }
+    ],
+    "demosNote": "Recreated in code"
+  },
+  "resumePage": {
+    "label": "Résumé",
+    "title": "The one-page version.",
+    "intro": "Everything on a single page. Download the PDF to keep a copy.",
+    "download": "Download PDF",
+    "summary": "Summary",
+    "education": "Education",
+    "projects": "Projects",
+    "skills": "Skills",
+    "languages": "Languages",
+    "experience": "Experience",
+    "awards": "Awards",
+    "englishOnly": "The résumé is written in English."
   }
 }

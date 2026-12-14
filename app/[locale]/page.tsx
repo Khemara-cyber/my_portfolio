@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { ContactCta } from "@/components/sections/home/ContactCta";
-import { Experience } from "@/components/sections/home/Experience";
-import { Glance } from "@/components/sections/home/Glance";
-import { Hero } from "@/components/sections/home/Hero";
-import { Principles } from "@/components/sections/home/Principles";
-import { Stack } from "@/components/sections/home/Stack";
-import { Work } from "@/components/sections/home/Work";
-import { JsonLd } from "@/components/ui/JsonLd";
 import { isLocale } from "@/i18n/routing";
 import { alternates, personJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/ui/primitives/JsonLd";
+import { Approach } from "@/ui/sections/home/Approach";
+import { Hero } from "@/ui/sections/home/Hero";
+import { Intro } from "@/ui/sections/home/Intro";
+import { StackTeaser } from "@/ui/sections/home/StackTeaser";
+import { Work } from "@/ui/sections/home/Work";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -16,18 +14,19 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return { alternates: alternates(locale, ""), openGraph: { url: `/${locale}` } };
 }
 
-/** Home: hero, at a glance, work, the stack, how I work, the path, contact. */
+/** Home: the spotlight, the work, who I am, how I work, the stack. */
 export default function Home() {
   return (
     <>
       <JsonLd data={personJsonLd()} />
+      <noscript>
+        <style>{"[data-hero] [data-anim]{opacity:1!important}"}</style>
+      </noscript>
       <Hero />
-      <Glance />
       <Work />
-      <Stack />
-      <Principles />
-      <Experience />
-      <ContactCta />
+      <Intro />
+      <Approach />
+      <StackTeaser />
     </>
   );
 }

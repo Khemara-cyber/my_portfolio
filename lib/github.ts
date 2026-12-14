@@ -32,7 +32,7 @@ export async function getContributions(login: string): Promise<Contributions | n
           totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }`,
         variables: { login },
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return null;
     const json = await res.json();
@@ -44,6 +44,37 @@ export async function getContributions(login: string): Promise<Contributions | n
         w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount, level: LEVEL[d.contributionLevel] ?? 0 })),
       ),
     };
+  } catch {
+    return null;
+  }
+}
+
+export type Repo = { name: string; description: string | null; url: string; language: string | null; stars: number; pushedAt: string };
+
+/**
+ * My most recently pushed public repositories (not forks), for /lab.
+ * Public data, so no token is needed (one is used if set, for a higher
+ * rate limit). 5-second timeout, cached for a day; null on any failure,
+ * and the section is left out.
+ */
+export async function getRepos(login: string, limit = 6): Promise<Repo[] | null> {
+  "use cache";
+  cacheLife("days");
+
+  const token = process.env.GITHUB_TOKEN;
+  try {
+    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(login)}/repos?sort=pushed&per_page=30&type=owner`, {
+      headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const json: { name: string; description: string | null; html_url: string; language: string | null; stargazers_count: number; pushed_at: string; fork: boolean; private: boolean }[] =
+      await res.json();
+    const repos = json
+      .filter((r) => !r.fork && !r.private && r.name.toLowerCase() !== login.toLowerCase())
+      .slice(0, limit)
+      .map((r) => ({ name: r.name, description: r.description, url: r.html_url, language: r.language, stars: r.stargazers_count, pushedAt: r.pushed_at }));
+    return repos.length ? repos : null;
   } catch {
     return null;
   }

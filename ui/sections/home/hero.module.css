@@ -1,0 +1,32 @@
+/* Home hero ("Spotlight"). Tokens only. */
+
+/* Until GSAP has set the opening frame, animated parts stay hidden, so the
+   intro never flashes its end state first (a <noscript> rule shows them). */
+.pending [data-anim] {
+  opacity: 0;
+}
+
+/* Stage light: dark red, soft, from the center of the photo */
+.light {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 55%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 20%, transparent) 45%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+}
+:global([data-theme="light"]) .light {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 30%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 10%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+/* The cut at the chest melts away (a mask: it blends into the light) */
+.fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}

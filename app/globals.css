@@ -1,121 +1,130 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens, 60-30-10. Dark: black · dark red · red accent, cream type. Light: off-white · near-black type · dark red
-   60% --bg      deep navy (the page, panels, depth)
-   30% --sand    warm sand (all text, solid sand cards, light mode page)
-   10% --accent  champagne gold (primary actions, highlights, focus, progress)
-   Panels are glass: translucent navy with a sand hairline and blur.
-   Components use the Tailwind names mapped in @theme inline below.
+   v5 design tokens · strict 60-30-10
+   60  --bg            black: the page
+   30  --surface(-deep) dark red: cards, panels, menus, the footer
+   10  --accent        red: primary buttons, active states, highlights only
+   Text is cream. Small red text and links use --accent-text, a lighter red
+   tint that passes WCAG AA on every background (never dark red on black).
+   Components use the Tailwind names in @theme inline, never raw values.
+   Contrast (dark):  text 16.1:1 · muted 8.3:1 · accent-text 7.0:1 on bg,
+                     5.9:1 on surface-deep · on-accent 6.3:1 on accent
+   Contrast (light): text 17.1:1 · muted 6.8:1 · accent-text 8.2:1 on bg,
+                     7.3:1 on surface-deep · on-accent 7.1:1 on accent
    ────────────────────────────────────────────────────────────── */
 
 :root,
 [data-theme="dark"] {
-  /* 60: black, neutral (no tint), three steps of depth */
   --bg: #0a0a0a;
   --bg-deep: #050505;
-  /* 30: dark red, for cards, panels, glass bars and borders */
-  --surface: #2a0d10;
+  --surface: #240c0f;
   --surface-deep: #3a1115;
-  /* type: cream */
-  --sand: #efe3cf;
-  --sand-2: #dccbb0;
+  --border: rgb(196 60 64 / 0.2);
+  --border-strong: rgb(214 84 86 / 0.42);
   --text: #f2e6d6;
-  --muted: #b8a3a0; /* 7.6:1 on black, 6.9:1 on the darkest red card */
-  --line: rgb(190 50 55 / 0.22);
-  --line-strong: rgb(190 50 55 / 0.42);
-  /* 10: a brighter red, only for buttons, dots and highlights */
+  --muted: #b8a3a0;
   --accent: #b3161e;
-  --accent-text: #ec6560; /* 6.2:1 on black, 5.7:1 on red cards */
-  --gradient-end: #c2383c; /* red end of the name fade (large text) */
-  --on-accent: #fbeedd; /* 6:1 */
-  --on-sand: #0a0a0a;
+  --accent-hover: #c9222a;
+  --accent-text: #f07470;
+  --on-accent: #fff4e6;
   --danger: #ff9580;
-  /* solid feature blocks and the disc behind my photo */
-  --block: #8a1219;
-  --block-2: #4a0a0e;
-  --on-block: #f5e9d8;
-  --disc: #7a1418;
-  --disc-2: #1a0606;
-  /* glass (dark red) and light */
-  --glass: rgb(42 13 16 / 0.72);
-  --glass-strong: rgb(30 9 11 / 0.92);
-  --glass-edge: rgb(220 80 80 / 0.14);
-  --glow: rgb(150 20 26 / 0.3);
-  --glow-sand: rgb(239 227 207 / 0.05);
-  --nav-bg: rgb(10 10 10 / 0.72);
-  --nav-edge: rgb(255 255 255 / 0.07);
-  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -24px rgb(0 0 0 / 0.85), 0 12px 24px -12px rgb(0 0 0 / 0.6);
+  --success: #8fd19e;
+  /* light and depth, used only by hero, featured work and contact */
+  --glow: rgb(179 22 30 / 0.34);
+  --glow-soft: rgb(179 22 30 / 0.14);
+  --scrim: rgb(5 5 5 / 0.72);
+  --nav-solid: rgb(10 10 10 / 0.82);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  --shadow-pop: 0 24px 64px -16px rgb(0 0 0 / 0.75), 0 0 0 1px var(--border);
+  --grain-opacity: 0.05;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  /* Same family as dark, inverted: warm off-white, near-black type, dark red */
-  --bg: #f5f1ec;
-  --bg-deep: #ece6df;
+  --bg: #f6f2ed;
+  --bg-deep: #ede6df;
   --surface: #fffdfa;
-  --surface-deep: #ede5df;
-  --sand: #efe3cf;
-  --sand-2: #dccbb0;
+  --surface-deep: #f1e3e0;
+  --border: rgb(130 24 30 / 0.13);
+  --border-strong: rgb(130 24 30 / 0.3);
   --text: #140f0f;
-  --muted: #5e5553; /* on bg 6.4:1 */
-  --line: rgb(120 20 25 / 0.12);
-  --line-strong: rgb(120 20 25 / 0.26);
-  --accent: #9b1c22;
-  --accent-text: #8a171d; /* on bg 8.4:1 */
-  --gradient-end: #9b1c22;
-  --on-accent: #fbeedd; /* 7.1:1 */
-  --on-sand: #140f0f;
+  --muted: #5c5250;
+  --accent: #a3191f;
+  --accent-hover: #8a1419;
+  --accent-text: #8f161c;
+  --on-accent: #fff4e6;
   --danger: #b3261e;
-  --block: #8a1219;
-  --block-2: #4a0a0e;
-  --on-block: #f5e9d8;
-  --disc: #8a1219;
-  --disc-2: #3a0a0c;
-  --glass: rgb(255 253 250 / 0.7);
-  --glass-strong: rgb(255 253 250 / 0.92);
-  --glass-edge: rgb(120 20 25 / 0.1);
-  --glow: rgb(155 28 34 / 0.18);
-  --glow-sand: rgb(20 15 15 / 0.05);
-  --nav-bg: rgb(245 241 236 / 0.8);
-  --nav-edge: rgb(20 15 15 / 0.08);
-  --shadow-3d: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 30px 60px -28px rgb(40 10 12 / 0.3), 0 12px 24px -14px rgb(40 10 12 / 0.16);
+  --success: #1f6b35;
+  --glow: rgb(163 25 31 / 0.2);
+  --glow-soft: rgb(163 25 31 / 0.08);
+  --scrim: rgb(20 15 15 / 0.4);
+  --nav-solid: rgb(246 242 237 / 0.86);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 24px 48px -28px rgb(60 14 18 / 0.28);
+  --shadow-pop: 0 24px 64px -20px rgb(60 14 18 / 0.3), 0 0 0 1px var(--border);
+  --grain-opacity: 0.035;
   color-scheme: light;
 }
 
 :root {
-  /* grid column gap */
+  /* The "K" mark is the same black tile in both themes */
+  --mark-bg: #0a0a0a;
+  --mark-ink: #f2e6d6;
+  --mark-dot: #e0302f;
+
+  /* Layout: 12 columns, 1240px content */
+  --container: 1240px;
   --gutter: 16px;
-  /* z-index scale — the only values used in the codebase */
+  --page-x: 24px;
+  --section-y: 96px;
+  --nav-h: 72px;
+
+  /* Spacing scale 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 160 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  /* Motion: exits run at ~70% of entrances */
+  --dur-micro: 150ms;
+  --dur-fast: 200ms;
+  --dur-ui: 300ms;
+  --dur-slow: 500ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* z-index scale: the only values in the codebase */
   --z-base: 0;
   --z-content: 10;
   --z-nav: 50;
   --z-overlay: 100;
-
-  --nav-h: 84px;
-
-  /* Page side padding: 20px phones, 32px tablets, 48px desktop */
-  --page-x: 20px;
-  /* Section padding: 88px phones, 120px tablets, 152px desktop */
-  --section-y: 88px;
-
-  --dur-micro: 150ms;
-  --dur-ui: 250ms;
-  --radius-card: 22px;
-  --radius-sm: 12px;
+  --z-toast: 120;
 }
 
 @media (min-width: 768px) {
   :root {
-    --page-x: 32px;
-    --section-y: 120px;
+    --page-x: 40px;
+    --section-y: 128px;
     --gutter: 24px;
   }
 }
 @media (min-width: 1280px) {
   :root {
-    --page-x: 48px;
-    --section-y: 152px;
+    --page-x: 64px;
+    --section-y: 160px;
   }
 }
 
@@ -124,85 +133,66 @@
   --color-bg-deep: var(--bg-deep);
   --color-surface: var(--surface);
   --color-surface-deep: var(--surface-deep);
-  --color-sand: var(--sand);
-  --color-sand-2: var(--sand-2);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-fg: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  /* "accent-ink" = the accent for text, lines, dots and focus */
-  --color-accent-ink: var(--accent-text);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
   --color-on-accent: var(--on-accent);
-  --color-on-sand: var(--on-sand);
-  --color-block: var(--block);
-  --color-on-block: var(--on-block);
-  --color-disc: var(--disc);
   --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-scrim: var(--scrim);
 
   /* Kantumruy Pro only covers Khmer (unicode-range), so it fills in Khmer
      glyphs in every stack while Latin text keeps its own font. */
-  --font-display: var(--font-bricolage), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-tight), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), var(--font-kantumruy, "Kantumruy Pro"), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-space), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-kantumruy, "Kantumruy Pro"), ui-sans-serif, system-ui, sans-serif;
+  /* System mono for code-like text in the live demos: no download */
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
 }
 
 @theme {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Typography: Bricolage Grotesque (display), Inter Tight (text),
-   Geist Mono (labels)
+   Typography: Space Grotesk (display, labels), Inter (text),
+   Kantumruy Pro (Khmer). Fluid sizes, tight display tracking.
    ────────────────────────────────────────────────────────────── */
 
-@utility text-hero {
+@utility text-h1 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(3rem, 8vw, 8rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  overflow-wrap: normal;
-}
-
-@utility text-section {
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
-  line-height: 0.98;
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  line-height: 0.95;
   letter-spacing: -0.04em;
 }
 
-@utility text-subsection {
+@utility text-h2 {
   font-family: var(--font-display);
-  font-weight: 650;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-
-@utility text-statement {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-  line-height: 1.1;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1;
   letter-spacing: -0.035em;
 }
 
 @utility text-h3 {
   font-family: var(--font-display);
-  font-weight: 650;
-  font-size: 1.5rem;
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 @utility text-lead {
   font-size: 1.125rem;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
 
   @media (min-width: 768px) {
     font-size: 1.25rem;
@@ -221,157 +211,97 @@
 @utility text-ui {
   font-size: 0.9375rem;
   line-height: 1.5;
+  letter-spacing: -0.006em;
 }
 @utility text-meta {
   font-size: 0.8125rem;
   line-height: 1.5;
 }
 
-/* Mono labels: 12px, uppercase, 0.12em */
+/* Labels: Space Grotesk 500, uppercase, 0.14em */
 @utility text-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
 @utility text-micro {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.04em;
-}
-
-/* Sand→gold text gradient for one highlighted word */
-@utility text-gradient {
-  background: linear-gradient(100deg, var(--text) 10%, var(--gradient-end) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Components
+   Component utilities (shared by the React components in ui/)
    ────────────────────────────────────────────────────────────── */
 
-/* Pill button, 50px. Colours come from the variant classes. */
+/* Pill button, 48px. Variants live in ui/primitives/Button.tsx. */
 @utility btn {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 50px;
-  padding-inline: 1.5rem;
-  border-radius: 999px;
+  min-height: 48px;
+  padding-inline: 1.375rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.9375rem;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    transform 250ms var(--ease-out),
-    box-shadow 250ms var(--ease-out),
-    background-color 200ms var(--ease-out),
-    border-color 200ms var(--ease-out),
-    color 200ms var(--ease-out);
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 
   &:active {
-    transform: translateY(1px) scale(0.98);
+    transform: scale(0.97);
+    transition-duration: 100ms;
   }
 }
 
-/* Glass panel: translucent, blurred, sand hairline, 3D shadow */
-@utility glass {
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: var(--shadow-3d);
-}
-
-/* Round 44px glass button (theme, search, socials) */
+/* Round 44px button (theme, search, menu, socials) */
 @utility icon-btn {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--text);
-  border: 1px solid var(--line);
-  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  border: 1px solid var(--border);
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    transform 250ms var(--ease-out),
-    background-color 200ms var(--ease-out),
-    border-color 200ms var(--ease-out),
-    color 200ms var(--ease-out);
+    transform var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
 
   @media (hover: hover) {
     &:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      color: var(--accent-text);
+      background: var(--surface);
+      border-color: var(--border-strong);
     }
   }
   &:active {
-    transform: scale(0.95);
+    transform: scale(0.92);
+    transition-duration: 100ms;
   }
-}
-
-/* Panel on the page */
-@utility card {
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--radius-card);
-  padding: 28px;
-  box-shadow: var(--shadow-3d);
-}
-
-@utility card-hover {
-  transition:
-    transform 300ms var(--ease-out),
-    border-color 200ms var(--ease-out);
-
-  &:hover,
-  &:has(a:focus-visible) {
-    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
-  }
-}
-
-/* Soft gold light (aria-hidden box) */
-@utility glow {
-  pointer-events: none;
-  background: radial-gradient(closest-side, var(--glow), color-mix(in oklab, var(--glow) 40%, transparent) 45%, transparent);
-  filter: blur(40px);
-}
-
-/* Chip: tech names */
-@utility chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 5px 12px;
-  color: var(--text);
-  background: color-mix(in oklab, var(--surface) 40%, transparent);
-}
-
-/* 3D: give a parent perspective, children can then rotate in space */
-@utility stage-3d {
-  perspective: 1400px;
-  perspective-origin: 50% 40%;
-}
-@utility preserve-3d {
-  transform-style: preserve-3d;
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -380,69 +310,30 @@
 
 @utility shell {
   width: 100%;
-  max-width: calc(1280px + 2 * var(--page-x));
+  max-width: calc(var(--container) + 2 * var(--page-x));
   margin-inline: auto;
   padding-inline: var(--page-x);
-}
-
-/* 4 → 8 → 12 columns. Spans are written for 12 at lg. */
-@utility grid-12 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--gutter);
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
 }
 
 @utility section-y {
   padding-block: var(--section-y);
 }
 
-@utility page-top {
-  padding-top: calc(var(--nav-h) + 64px);
-}
-
-@utility u-link {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+/* Underline draws in from the left, leaves to the right */
+@utility link-draw {
+  position: relative;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
   transition:
-    color var(--dur-micro) var(--ease-out),
-    text-decoration-color var(--dur-micro) var(--ease-out);
+    background-size var(--dur-ui) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
 
   &:hover,
   &:focus-visible {
-    text-decoration-color: currentColor;
-  }
-}
-
-@utility link-draw {
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    height: 1.5px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform var(--dur-micro) var(--ease-out);
-  }
-
-  &:hover::after,
-  &:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left center;
+    background-size: 100% 1px;
+    background-position: 0% 100%;
   }
 }
 
@@ -461,6 +352,12 @@
     text-rendering: optimizeLegibility;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media print {
+    body::after {
+      display: none;
+    }
   }
 
   body {
@@ -498,12 +395,8 @@
 
   :focus-visible {
     outline: 2px solid var(--accent-text);
-    outline-offset: 3px;
+    outline-offset: 2px;
     border-radius: 4px;
-  }
-  /* On a solid sand card the ring is navy */
-  .on-sand :focus-visible {
-    outline-color: var(--on-block);
   }
 
   /* Main gets focus from the skip link / back-to-top; no ring needed */
@@ -513,6 +406,21 @@
 
   button {
     cursor: pointer;
+  }
+
+  /* Film grain over the whole page: texture, not decoration */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  :is(.tabular, time, data) {
+    font-variant-numeric: tabular-nums;
   }
 
   @media (min-width: 768px) {
@@ -587,6 +495,27 @@ html.lenis body {
   height: 100%;
   object-fit: fill;
 }
+/* Theme switch: the new theme grows as a circle from the toggle */
+html[data-vt="theme"]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-vt="theme"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-reveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* The header joins the page snapshot, so it changes inside the circle too */
+html[data-vt="theme"] [style*="site-header"] {
+  view-transition-name: none !important;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%));
+  }
+}
 ::view-transition-group(site-header) {
   animation: none;
   z-index: 100;
@@ -607,133 +536,66 @@ html.lenis body {
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Intro (pure CSS, plays once on load) and 3D scene pieces
-   - text: opacity + 16px rise + blur, 600ms, staggered by --d
-   - hero scene: rises in from depth (rotateX 18° → 0, scale .9 → 1)
-   - floating chips bob forever on their own timing (--f)
-   Reduced motion: a plain 200ms fade, nothing floats.
+   Scroll reveals (pure CSS, scroll-driven; no JavaScript)
+   [data-reveal]          the element rises 32px out of a blur as it
+                          enters the screen, scrubbed with the scroll
+   [data-reveal="words"]  the same per word (<RevealWords>), staggered
+   [data-reveal="scale"]  a media frame grows from 88% to full size
+   Browsers without scroll timelines, and reduced motion: shown as is.
    ────────────────────────────────────────────────────────────── */
-@keyframes intro-up {
+@keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(16px);
-    filter: blur(6px);
+    translate: 0 32px;
+    filter: blur(10px);
   }
 }
-@keyframes intro-fade {
+@keyframes reveal-word {
   from {
     opacity: 0;
+    translate: 0 0.35em;
+    filter: blur(12px);
   }
 }
-@keyframes intro-scene {
+@keyframes reveal-scale {
+  from {
+    scale: 0.88;
+    opacity: 0.4;
+  }
+}
+@keyframes reveal-light {
   from {
     opacity: 0;
-    transform: translateY(40px) rotateX(18deg) scale(0.92);
+    scale: 0.6;
   }
 }
-@keyframes float-y {
-  from {
-    translate: 0 -7px;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal both cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    [data-reveal="words"] {
+      animation: none;
+    }
+    [data-reveal="words"] > .w {
+      animation: reveal-word both cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation-timeline: view();
+      animation-range: entry calc(4% + var(--i, 0) * 4%) entry calc(60% + var(--i, 0) * 4%);
+    }
+    [data-reveal="scale"] {
+      animation-name: reveal-scale;
+      animation-range: entry 0% cover 40%;
+    }
+    [data-reveal="light"] {
+      animation-name: reveal-light;
+      animation-range: entry 0% cover 50%;
+    }
   }
-  to {
-    translate: 0 7px;
-  }
 }
-@keyframes spin-slow {
-  to {
-    rotate: 360deg;
-  }
-}
-@keyframes grid-move {
-  to {
-    background-position: 0 64px;
-  }
-}
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 10px transparent;
-  }
-}
-
-.intro-up {
-  animation: intro-up 600ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
-.intro-fade {
-  animation: intro-fade 600ms ease-out both;
-  animation-delay: var(--d, 0ms);
-}
-.intro-scene {
-  animation: intro-scene 1100ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-  transform-origin: 50% 100%;
-}
-.float {
-  animation: float-y var(--f, 4s) ease-in-out infinite alternate;
-  animation-delay: calc(var(--f, 4s) * -0.37);
-}
-.pulse-dot {
-  animation: pulse-ring 1.8s ease-out infinite;
-}
-
-/* Depth layers: a [data-depth-scene] parent sets --mx/--my (-1…1) from
-   the pointer; each .depth child moves by its --z (0 = still, 1 = most) */
-.depth {
-  translate: calc(var(--mx, 0) * var(--z, 0.5) * 28px) calc(var(--my, 0) * var(--z, 0.5) * 22px);
-  will-change: translate;
-}
-
-/* Perspective floor grid under the hero */
-.floor-grid {
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  transform: perspective(600px) rotateX(62deg);
-  transform-origin: 50% 0;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
-  animation: grid-move 6s linear infinite;
-}
-
-/* Hover light behind the portrait: positioned and faded by PortraitHover */
-.hero-spot {
-  opacity: var(--spot-o, 0);
-  background: radial-gradient(
-    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in oklab, var(--accent) 18%, transparent),
-    color-mix(in oklab, var(--accent) 6%, transparent) 35%,
-    transparent 70%
-  );
-}
-
-/* Glare that follows the pointer on <Tilt> cards */
-.tilt-glare {
-  background: radial-gradient(
-    600px circle at var(--gx, 50%) var(--gy, 0%),
-    rgb(255 255 255 / 0.1),
-    transparent 45%
-  );
-  opacity: var(--go, 0);
-  transition: opacity 300ms var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro-scene,
-  .float,
-  .floor-grid,
-  .pulse-dot {
-    animation: none;
-  }
-  .intro-up,
-  .intro-fade {
-    animation: intro-fade 200ms ease-out both;
-  }
-  .depth {
-    translate: none;
-  }
+[data-reveal="words"] > .w {
+  display: inline-block;
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -767,33 +629,6 @@ body:has(.cv-sheet) main {
   padding-block: 24px;
 }
 
-/* Curtain: the page is a sheet over the footer (which is sticky at the
-   bottom, behind it); rounded lower corners and a shadow make it lift
-   off as you reach the end. Off on the résumé sheet and in print. */
-.curtain {
-  position: relative;
-  z-index: 10;
-  background: var(--bg);
-  border-radius: 0 0 28px 28px;
-  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.75), 0 1px 0 var(--line-strong);
-}
-@media (min-width: 768px) {
-  .curtain {
-    border-radius: 0 0 48px 48px;
-  }
-}
-body:has(.cv-sheet) .curtain {
-  background: transparent;
-  border-radius: 0;
-  box-shadow: none;
-}
-@media print {
-  .curtain {
-    box-shadow: none;
-    border-radius: 0;
-  }
-}
-
 @media print {
   @page {
     size: A4;
@@ -825,16 +660,16 @@ body:lang(km),
 :is(p, li, dd, dt, label, legend, a, button, .text-body, .text-lead, .text-ui, .text-meta):lang(km) {
   line-height: 1.8;
 }
-:is(h1, h2, h3, .text-hero, .text-section, .text-subsection, .text-statement, .text-h3):lang(km) {
+:is(h1, h2, h3, .text-h1, .text-h2, .text-h3):lang(km) {
   line-height: 1.4;
 }
-.text-hero:lang(km) {
-  font-size: calc(clamp(3rem, 8vw, 8rem) * 0.62);
+.text-h1:lang(km) {
+  font-size: calc(clamp(2.75rem, 7vw, 6.5rem) * 0.8);
 }
-.text-section:lang(km) {
-  font-size: calc(clamp(2.25rem, 5vw, 4.25rem) * 0.78);
+.text-h2:lang(km) {
+  font-size: calc(clamp(2.25rem, 4.6vw, 4.25rem) * 0.82);
 }
-:is(.text-label, .text-micro, .btn, .text-hero):lang(km) {
+:is(.text-label, .text-micro, .btn):lang(km) {
   letter-spacing: 0;
   text-transform: none;
 }
@@ -844,188 +679,50 @@ body:lang(km),
   line-height: 1.5;
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Home: the stack, exploded (Stack.tsx)
-   Plates rise apart with --open (0 → 1, scrubbed); hovering a layer on
-   the right lights its plate gold.
-   ────────────────────────────────────────────────────────────── */
-.plane {
-  transform: translateZ(calc(var(--i) * (16px + var(--open, 1) * 64px)));
-  background: linear-gradient(140deg, color-mix(in oklab, var(--surface-deep) 92%, transparent), color-mix(in oklab, var(--surface) 70%, transparent));
-  border-color: var(--line-strong);
-  box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.5);
-}
-.plane[data-plane="interface"] {
-  background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 34%, var(--surface-deep)), color-mix(in oklab, var(--accent) 12%, var(--surface)));
-  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
-}
-.layers:has([data-layer="interface"]:hover) .plane[data-plane="interface"],
-.layers:has([data-layer="server"]:hover) .plane[data-plane="server"],
-.layers:has([data-layer="data"]:hover) .plane[data-plane="data"],
-.layers:has([data-layer="ship"]:hover) .plane[data-plane="ship"] {
-  background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 55%, var(--surface-deep)), color-mix(in oklab, var(--accent) 25%, var(--surface)));
-  border-color: var(--accent);
-  box-shadow: 0 0 60px -6px var(--glow), 0 30px 50px -20px rgb(0 0 0 / 0.5);
-}
-[data-theme="light"] .plane {
-  box-shadow: 0 30px 50px -24px rgb(40 10 12 / 0.3);
-}
 
-/* Wireframe globe that turns (Glance.tsx). Meridians slide across a
-   shaded sphere; a gold pin marks Phnom Penh. */
-@keyframes globe-turn {
-  to {
-    background-position: 120px 0, 0 0, 0 0;
-  }
-}
-.globe {
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background:
-    repeating-linear-gradient(90deg, transparent 0 19px, var(--line-strong) 19px 20px),
-    repeating-linear-gradient(0deg, transparent 0 19px, var(--line) 19px 20px),
-    radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--accent) 16%, var(--surface-deep)), var(--bg) 75%);
-  box-shadow: inset -18px -18px 40px rgb(0 0 0 / 0.45), 0 0 60px -10px var(--glow);
-  mask-image: radial-gradient(circle, black 66%, transparent 71%);
-  animation: globe-turn 14s linear infinite;
-}
-.globe::after {
-  content: "";
-  position: absolute;
-  top: 38%;
-  left: 36%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse-ring 1.8s ease-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .globe,
-  .globe::after {
-    animation: none;
-  }
-}
-
-/* Extruded 3D text (404): stacked shadows build depth toward gold,
-   and it bobs slowly. */
-@keyframes extrude-bob {
+/* Work filter: a project coming back into the list */
+@keyframes filter-in {
   from {
-    transform: translateY(-6px) rotateX(8deg);
-  }
-  to {
-    transform: translateY(6px) rotateX(-4deg);
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(8px);
   }
 }
-.extrude {
-  text-shadow:
-    1px 1px 0 color-mix(in oklab, var(--accent) 80%, var(--sand)),
-    2px 2px 0 color-mix(in oklab, var(--accent) 85%, var(--bg)),
-    3px 3px 0 color-mix(in oklab, var(--accent) 78%, var(--bg)),
-    4px 4px 0 color-mix(in oklab, var(--accent) 70%, var(--bg)),
-    5px 5px 0 color-mix(in oklab, var(--accent) 62%, var(--bg)),
-    6px 6px 0 color-mix(in oklab, var(--accent) 54%, var(--bg)),
-    7px 7px 0 color-mix(in oklab, var(--accent) 46%, var(--bg)),
-    8px 8px 0 color-mix(in oklab, var(--accent) 38%, var(--bg)),
-    10px 14px 30px rgb(0 0 0 / 0.45);
-  animation: extrude-bob 3.5s ease-in-out infinite alternate;
+
+/* /contact is the conversation: the footer's invitation steps aside */
+body:has([data-page="contact"]) [data-footer-cta] {
+  display: none;
+}
+
+/* Page titles on load: word by word, blur to sharp (CSS, before hydration) */
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+    filter: blur(14px);
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+.intro-word {
+  display: inline-block;
+  animation: intro-word 900ms var(--ease-out) both;
+}
+.intro-rise {
+  animation: intro-rise 800ms var(--ease-out) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .extrude {
+  .intro-word,
+  .intro-rise {
     animation: none;
   }
 }
 
-/* Work panels dim as the next one covers them (StackScene sets --dim 0 → 1) */
-[data-panel-inner] {
-  --dim-k: 0.45;
-  filter: brightness(calc(1 - var(--dim, 0) * var(--dim-k)));
-}
-[data-theme="light"] [data-panel-inner] {
-  --dim-k: 0.1;
-}
-
-/* Hero badge light, like a glossy laminated card under a lamp. LanyardCard sets
-   --mx/--my (where the light is), --g (how strong) and --h (0–1: hovered, or dragged on touch).
-   - glare: a soft reflection of the light
-   - shine: a wide, faint gloss band sliding across with it
-   - foil: the dot texture turns iridescent around the light, like a hologram
-   - rim: the edge catches the light
-   Kept faint on purpose: a real card reflects light, it doesn't glow.
-   The back face is mirrored. */
-.badge-glare,
-.badge-shine,
-.badge-foil,
-.badge-rim {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-/* Under the photo: the black surface reflects, my face isn't washed out */
-.badge-glare {
-  background: radial-gradient(
-    circle at var(--mx, 50%) var(--my, 30%),
-    rgb(255 255 255 / calc(0.06 + var(--h, 0) * 0.04)),
-    rgb(255 255 255 / 0.015) 35%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-  opacity: var(--g, 0.35);
-}
-.badge-shine {
-  z-index: 16;
-  background: linear-gradient(
-    115deg,
-    transparent calc(var(--mx, 50%) - 40%),
-    rgb(255 255 255 / 0.012) calc(var(--mx, 50%) - 14%),
-    rgb(255 255 255 / 0.035) var(--mx, 50%),
-    rgb(255 255 255 / 0.012) calc(var(--mx, 50%) + 14%),
-    transparent calc(var(--mx, 50%) + 40%)
-  );
-  mix-blend-mode: screen;
-  opacity: calc(0.35 + var(--h, 0) * 0.65);
-}
-/* Foil: two nested masks (light falloff outside, dots inside) instead of combining
-   mask layers, which some browsers don't do: unmasked, the foil would tint the whole card */
-.badge-foil {
-  mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), black, transparent 42%);
-}
-.badge-foil > span {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, #ffd9ec, #cfe9ff 20%, #d9ffe7 40%, #fff3c9 60%, #ffd9ec 80%, #d6d4ff);
-  background-size: 260% 260%;
-  background-position: var(--mx, 50%) var(--my, 30%);
-  mask-image: radial-gradient(black 1px, transparent 1.5px);
-  mask-size: 14px 14px;
-  opacity: calc(var(--g, 0.35) * 0.28);
-}
-/* The rim needs mask compositing; without it, leave it out rather than wash the card */
-@supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
-  .badge-rim {
-    display: none;
-  }
-}
-.badge-rim {
-  z-index: 17;
-  padding: 1px;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.06) 40%, transparent 70%);
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: calc(0.25 + var(--h, 0) * 0.35);
-}
-.badge-back .badge-glare,
-.badge-back .badge-shine,
-.badge-back .badge-foil,
-.badge-back .badge-rim {
-  --mx: var(--mxb, 50%);
-}
-/* No animation loop under reduced motion: light up on hover with CSS instead */
-@media (prefers-reduced-motion: reduce) {
-  [data-badge]:hover {
-    --h: 1;
-    --g: 1;
-  }
+/* The strong spotlight is gentler on cream, so it stays red, not pink */
+[data-theme="light"] .light-strong {
+  opacity: 0.5;
 }

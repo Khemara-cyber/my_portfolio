@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 /** Every page in both languages, each listing its other-language version. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    ...["", "/work", "/about", "/contact"].map((path) => ({ path, priority: path === "" ? 1 : 0.8, changeFrequency: "monthly" as const })),
+    ...["", "/work", "/about", "/stack", "/journey", "/lab", "/resume", "/contact"].map((path) => ({ path, priority: path === "" ? 1 : 0.8, changeFrequency: "monthly" as const })),
     ...projectSlugs.map((slug) => ({ path: `/work/${slug}`, priority: 0.7, changeFrequency: "yearly" as const })),
   ];
   return paths.flatMap(({ path, priority, changeFrequency }) =>
