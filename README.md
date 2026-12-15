@@ -1,89 +1,69 @@
-# Khemara — Portfolio
+# Srun Chankhemara — portfolio
 
-Personal portfolio of Srun Chankhemara. Next.js 16 (App Router, Cache Components),
-TypeScript strict, Tailwind CSS v4, GSAP + ScrollTrigger, Motion. Native scrolling.
+My personal site: selected projects with case studies, what I build with,
+my path so far, a résumé and a contact form. It's in English and Khmer
+(`/en`, `/km`).
 
-## Setup
+## Stack
+
+- Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript
+- Tailwind CSS v4
+- GSAP + ScrollTrigger, Lenis, Motion; an OGL (WebGL) light in the home hero
+- next-intl for the two languages
+- Resend for the contact form
+- Hosted on Vercel
+
+## Running it
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # production build
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the build
 npm run lint
+npm run cv       # rebuild the CV PDF from /cv
 ```
-
-## Editing content
-
-All content lives in `/data`. Components never hard-code copy.
-
-| File | What it holds |
-| --- | --- |
-| `data/site.ts` | Name, role, domain, email, socials, nav, CV path, location |
-| `data/projects.ts` | Projects and case-study copy |
-| `data/experience.ts` | Education and timeline |
-| `data/skills.ts` | "What I work with" groups |
-| `data/about.ts` | Photo, bio, "How I work", languages, interests |
-
-Placeholders are written as `[TODO: …]`. **See `TODO.md` for the full checklist.**
-Replace `public/cv/khemara-cv.pdf` with your CV and set `site.cv.isPlaceholder = false`.
 
 ## Environment
 
-| Variable | Effect |
-| --- | --- |
-| `CONTACT_DELIVERY=on` | Turns the contact form's real sending on. Leave unset until `lib/contact.ts` actually delivers; until then the form opens the visitor's email app. |
+Copy `.env.example` to `.env.local` and fill it in. Both are server-only.
 
-## SEO
+- `RESEND_API_KEY`: sends contact form messages. Without it the form shows
+  an error and points to email instead.
+- `GITHUB_TOKEN`: read-only token for the contribution heatmap on /lab.
+  Without it the heatmap is hidden.
 
-`app/sitemap.ts`, `app/robots.ts`, generated social images (`app/opengraph-image.tsx`,
-`app/work/[slug]/opengraph-image.tsx`), `app/icon.svg`, `app/apple-icon.tsx`, and
-JSON-LD (`lib/seo.ts`: Person on the home page, CreativeWork on case studies).
-Every URL is built from `site.url` in `data/site.ts`.
-
-## Motion and accessibility
-
-Fast and scroll-linked, like apple.com. Timings live in `lib/motion.ts`,
-`lib/intro.ts` and the "Intro system" block in `app/globals.css`.
-
-| Effect | Timing |
-| --- | --- |
-| Preloader (home, once per session, click or key skips) | under 1s |
-| Hero: grid lines, per-character name, clock, photo, badge, spec | all done by 0.9s |
-| Scroll reveals | 300–500ms, start at 85% of the viewport |
-| Page change: new page fades in (old page removed at once) | 200ms, opacity only |
-| NexHire zoom-in / "build" zoom-out | pinned 130% / 120% of the viewport, scrub 1:1 |
-| Selected Work horizontal row (≥1024px only) | pinned at most 150% of the viewport, scrub 1:1 |
-| 3D tilt on project images | 10° → 0, finished 30% into the screen |
-| Statement highlight | scrub 0.3 |
-| Count-up numbers | 0.7s |
-| "Open to work" badge | 9s per turn (3s on hover) |
-| Tech marquee | 34s / 40s per loop, steady |
-| Project carousel | 4.5s per slide, 400ms change; pause button, stops on hover/focus |
-| Lenis smooth scroll (fine pointer only) | lerp 0.15 |
-| Hovers | 150ms |
-
-- `prefers-reduced-motion`: no preloader, pins, scrubs, carousel autoplay or
-  smooth scroll; fade-only reveals.
-- Without JavaScript, all content is visible.
-- System cursor; no magnetic buttons or mouse-follow images. Focus shows the same state as hover.
-- Placeholders (`[TODO …]`) are never rendered: `filled()` in `lib/content.ts`
-  hides them. Email links appear once `site.email` is real; résumé links once
-  `site.cv.isPlaceholder` is false.
-
-## Structure
+## Folders
 
 ```
-app/                 routes
-components/layout    nav, mobile menu, footer
-components/ui        buttons, links, theme toggle, ornament, media frames
-components/motion    page fade, reveal, the two scroll scenes
-components/sections  page sections
-components/providers Motion config (respects reduced motion)
-lib/                 gsap setup, motion constants, hooks, utils, SEO, contact stub
-data/                typed content (swap for a DB later without touching UI)
+src/
+  app/          routes only (metadata + one component each), globals.css, icons, sitemap
+  features/     the page sections and page bodies: home, work, case-study,
+                stack, about, journey, lab, contact, resume, not-found
+  components/   shared pieces: ui/, layout/ (header, footer, menus), motion/, providers/
+  content/      everything you read on the site, in English and Khmer
+  i18n/         routing and messages setup for next-intl
+  lib/          helpers: motion tokens, GSAP setup, SEO, theme, utils
+  proxy.ts      sends visitors to /en or /km
+messages/       interface text: en.json and km.json
+public/         images, the CV PDF
+scripts/cv.mjs  prints /cv to public/cv/Srun-Chankhemara-CV.pdf
 ```
 
-## Design tokens
+## How to update content
 
-Defined as CSS variables in `app/globals.css` (dark default, light via `data-theme`).
-Accent text uses `--accent-ink` so it passes WCAG AA in both themes.
+Text in `src/content` is written as `{ en: "…", km: "…" }`, so both
+languages sit side by side. Anything still marked `[TODO: …]` is hidden on
+the site until it's filled in.
+
+| To change | Edit |
+| --- | --- |
+| Name, email, phone, location, socials, availability, nav | `src/content/site.ts` |
+| Projects and case studies | `src/content/projects.ts` (screenshots go in `public/images/projects/<slug>/`) |
+| About: bio, photo, how I work | `src/content/about.ts` |
+| Languages I speak | `src/content/languages.ts` |
+| Journey: timeline and education | `src/content/experience.ts` |
+| Stack: tools, logos, layers | `src/content/tech.ts` and `src/content/skills.ts` |
+| Lab: which GitHub repos show | `labRepos` in `src/content/site.ts` |
+| Résumé page and CV PDF | `src/content/cv.ts`, then `npm run cv` |
+| Buttons, labels, headings, page titles | `messages/en.json` and `messages/km.json` (same keys in both) |
