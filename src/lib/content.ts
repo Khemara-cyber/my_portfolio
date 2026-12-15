@@ -1,0 +1,13 @@
+/**
+ * Placeholders are written "[TODO: …]". Prominent spots (hero, footer,
+ * featured project) hide a field until it's real instead of printing the
+ * placeholder.
+ */
+export function isTodo(value: string | null | undefined): boolean {
+  return !value || value.includes("[TODO");
+}
+
+/** The value, or null while it's still a placeholder. */
+export function filled(value: string | null | undefined): string | null {
+  return isTodo(value) ? null : (value as string);
+}

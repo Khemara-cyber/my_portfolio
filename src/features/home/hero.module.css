@@ -1,0 +1,39 @@
+/* Home hero ("Spotlight"). Tokens only. */
+
+/* Until the intro starts, its parts stay hidden so it never flashes its
+   end state first. The class is set on <html> before paint by
+   heroIntroScript (hero-intro.ts) and removed when the intro starts (or
+   after a safety timeout); without JavaScript nothing is hidden. */
+:global(html.hero-intro) .stage [data-anim] {
+  opacity: 0;
+}
+
+/* Stage light: dark red, soft, from the center of the photo */
+.light {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 55%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 20%, transparent) 45%,
+    transparent 100%
+  );
+}
+:global([data-theme="light"]) .light {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 30%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 10%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+/* The WebGL light (HeroLight) has taken over: the gradient steps aside */
+.light[data-webgl="on"] {
+  background: none;
+}
+
+/* The cut at the chest fades into the page colour. A floor over the photo
+   and the light (not a mask on the photo), so the light never shows
+   through the photo and tints it red. */
+.floor {
+  background: linear-gradient(to bottom, transparent 0%, var(--bg) 36%);
+}

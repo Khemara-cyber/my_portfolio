@@ -1,0 +1,324 @@
+{
+  "common": {
+    "resume": "Résumé",
+    "resumeHint": "(PDF, opens in a new tab)",
+    "newTab": "(opens in a new tab)",
+    "readCaseStudy": "Read case study",
+    "tech": "Tech",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "homeSuffix": ", home",
+    "codeOnGithub": "See the code on GitHub",
+    "emailCopied": "Email copied",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "copyEmail": "Copy email",
+    "sketch": "Layout sketch",
+    "stack": "Stack",
+    "lab": "Lab",
+    "journey": "Journey",
+    "resumeShort": "Résumé",
+    "allWork": "All work",
+    "readMore": "Read more"
+  },
+  "lang": {
+    "label": "Change language / ប្តូរភាសា",
+    "en": "English",
+    "km": "ខ្មែរ"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "nav": {
+    "primary": "Primary",
+    "search": "Search",
+    "menu": "Menu",
+    "close": "Close",
+    "mobile": "Mobile"
+  },
+  "footer": {
+    "pages": "Pages",
+    "footerNav": "Footer",
+    "rights": "© <year></year> Srun Chankhemara. All rights reserved.",
+    "connect": "Connect",
+    "closing": "Have a role or an idea? Let’s talk.",
+    "write": "Write to me",
+    "or": "or"
+  },
+  "cmd": {
+    "dialog": "Command menu",
+    "search": "Search pages, projects and actions",
+    "placeholder": "Type a command or search…",
+    "list": "Commands",
+    "groupGo": "Go to",
+    "groupProjects": "Projects",
+    "groupActions": "Actions",
+    "caseStudy": "Case study",
+    "copyEmail": "Copy email",
+    "downloadResume": "Download résumé",
+    "pdf": "PDF",
+    "toggleTheme": "Switch theme",
+    "themeHint": "Light / dark",
+    "openGithub": "Open GitHub",
+    "switchLanguage": "ប្តូរទៅភាសាខ្មែរ",
+    "languageHint": "Language",
+    "newTab": "New tab",
+    "empty": "No results for “{query}”",
+    "help": "↑↓ to move · Enter to run"
+  },
+  "hero": {
+    "role": "Software Engineer",
+    "sentence": "I build the parts people see and the systems that keep them running.",
+    "seeWork": "See my work",
+    "getInTouch": "Get in touch",
+    "portrait": "Portrait of Srun Chankhemara"
+  },
+  "work": {
+    "label": "Work",
+    "title": "Three products, built end to end.",
+    "seeAll": "All projects",
+    "intro": "Hiring, running exams and selling Cambodian crafts online. Each one is live below: scroll through, then open the full case study."
+  },
+  "education": {
+    "label": "Path"
+  },
+  "contactCta": {
+    "label": "Contact"
+  },
+  "workPage": {
+    "intro": "{count} projects, each built around a real problem: hiring, running exams and finding Cambodian crafts online.",
+    "all": "All projects",
+    "title": "Things I’ve built",
+    "label": "Work"
+  },
+  "caseStudy": {
+    "allWork": "All projects",
+    "role": "Role",
+    "team": "Team",
+    "year": "Year",
+    "stack": "Stack",
+    "solo": "Solo",
+    "teamOf": "Team of {n}",
+    "problem": "The problem",
+    "built": "What I built",
+    "myRole": "My role",
+    "liveSite": "Visit live site",
+    "source": "View source code",
+    "nextProject": "Next project",
+    "label": "Case study",
+    "decisions": "Key decisions",
+    "why": "Why:",
+    "challenges": "Challenges and how I solved them",
+    "how": "How:",
+    "resultLearned": "Result and what I learned",
+    "screens": "Screens"
+  },
+  "about": {
+    "label": "About",
+    "titleStart": "Hello, I’m",
+    "basedIn": "Based in",
+    "studying": "Studying",
+    "year": "Year",
+    "languages": "Languages",
+    "openTo": "Open to",
+    "downloadResume": "Download résumé",
+    "getInTouch": "Get in touch",
+    "journeyCta": "See the whole journey",
+    "portraitAlt": "Srun Chankhemara"
+  },
+  "github": {
+    "label": "GitHub",
+    "less": "Less",
+    "more": "More",
+    "contributions": "{count} contributions in the last year",
+    "imgLabel": "{count} GitHub contributions in the last year"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "introForm": "Have a role, a project or a question about my work? Email is the fastest way to reach me, or use the form.",
+    "intro": "Have a role, a project or a question about my work? Reach me through the links below.",
+    "email": "Email",
+    "phone": "Phone",
+    "availableFor": "Available for",
+    "elsewhere": "Elsewhere",
+    "replies": "Replies",
+    "formTitle": "Send a message"
+  },
+  "form": {
+    "name": "Your name",
+    "email": "Email",
+    "topic": "Topic",
+    "message": "Message",
+    "placeholder": "Tell me about the role, project or idea.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sendingLive": "Sending your message…",
+    "note": "Your message goes straight to my inbox.",
+    "sentLabel": "Message sent",
+    "sentTitle": "Thank you! Your message has been sent. I’ll get back to you soon.",
+    "sendAnother": "Send another",
+    "errorTitle": "Your message couldn’t be sent.",
+    "errorBody": "Please try again or email me directly at",
+    "limitTitle": "Too many messages in a short time.",
+    "limitBody": "Please wait a few minutes, or email me directly at",
+    "subject": "{reason} — from {name}",
+    "hello": "Hello",
+    "reasons": {
+      "job": "Job opportunity",
+      "freelance": "Freelance project",
+      "collab": "Collaboration",
+      "hi": "Just saying hi"
+    },
+    "errors": {
+      "nameShort": "Required field",
+      "nameLong": "Please keep your name under 80 characters.",
+      "email": "Invalid email",
+      "reason": "Required field",
+      "messageShort": "Please write at least 20 characters.",
+      "messageLong": "Please keep your message under 2000 characters."
+    },
+    "required": "All fields are required.",
+    "openInApp": "Open this message in your email app"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page wandered off. Let’s get you back home.",
+    "back": "Back to home"
+  },
+  "meta": {
+    "siteTitle": "Srun Chankhemara — Software Engineer",
+    "siteName": "Khemara — Portfolio",
+    "description": "Khemara is a software engineer and Software Engineering student at Kirirom Institute of Technology. He builds web products with Next.js, TypeScript and PostgreSQL.",
+    "workTitle": "Work",
+    "workDescription": "NexHire, ESAME and KhmerCraft: the problem behind each project, what I built and what I learned.",
+    "aboutTitle": "About",
+    "contactTitle": "Contact",
+    "contactDescription": "Contact Khemara about a role, a project or a collaboration.",
+    "aboutDescription": "Khemara is a Software Engineering student in Cambodia who builds full-stack web products, from the database to the screen.",
+    "stackTitle": "Stack",
+    "stackDescription": "The tools Khemara uses at each layer of a product: interface, server, data and shipping.",
+    "journeyTitle": "Journey",
+    "journeyDescription": "Khemara’s path so far: studies at Kirirom Institute of Technology and the projects built along the way.",
+    "labTitle": "Lab",
+    "labDescription": "Live demos of Khemara’s projects and his latest open-source code on GitHub.",
+    "resumeTitle": "Résumé",
+    "resumeDescription": "The one-page résumé of Srun Chankhemara, Software Engineer, with a PDF to download."
+  },
+  "glance": {
+    "whoText": "I’m a Software Engineering student who likes owning a product from the first table in the database to the last pixel on the screen.",
+    "whoText2": "I’ve built three full projects, one of them as the backend developer in a team of four."
+  },
+  "stack": {
+    "label": "Stack",
+    "title": "Every layer of a product.",
+    "intro": "Most bugs live where two layers meet. I work across all four, so the pieces are designed to fit from the start."
+  },
+  "approach": {
+    "label": "Approach",
+    "title": "How I work",
+    "intro": "Four habits that show up in every project, whether I’m working alone or with a team."
+  },
+  "home": {
+    "stackCta": "See the whole stack",
+    "aboutCta": "More about me"
+  },
+  "stackPage": {
+    "label": "Stack",
+    "intro": "What I reach for at each layer of a product, and why it’s there.",
+    "titleLines": [
+      "The tools behind",
+      "the work."
+    ],
+    "layersTitle": "Four layers, one product",
+    "usedIn": "Used in",
+    "toolsTitle": "Every tool, and where I used it.",
+    "flowTitle": "How the pieces connect.",
+    "flowIntro": "One request, from the browser to the database and back.",
+    "flow": {
+      "browser": "Browser",
+      "nextjs": "Next.js",
+      "appRouter": "App Router",
+      "actions": "Server Actions",
+      "handlers": "Route Handlers",
+      "drizzle": "Drizzle ORM",
+      "postgres": "PostgreSQL",
+      "neon": "on Neon",
+      "cloudinary": "Cloudinary",
+      "media": "Images and files",
+      "vercel": "Deployed on Vercel",
+      "request": "Request",
+      "response": "Response"
+    },
+    "flowAlt": "Diagram: a request goes from the browser to Next.js (App Router), then to Server Actions and Route Handlers, through Drizzle ORM to PostgreSQL on Neon, and the response comes back the same way. Images and files go to Cloudinary. Next.js, the server code and Drizzle are deployed on Vercel.",
+    "alsoTitle": "Also built with"
+  },
+  "journeyPage": {
+    "label": "Journey",
+    "title": "The path so far.",
+    "intro": "Where I study and what I’ve built along the way.",
+    "kind": {
+      "education": "Education",
+      "project": "Project",
+      "work": "Work",
+      "award": "Award"
+    },
+    "open": "Read the case study"
+  },
+  "labPage": {
+    "label": "Lab",
+    "title": "Experiments, in the open.",
+    "intro": "The small things I build to learn, and the code behind them.",
+    "reposLabel": "GitHub",
+    "reposTitle": "Latest public code.",
+    "updated": "Updated {date}",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "viewAll": "All repositories",
+    "siteLabel": "This site",
+    "siteTitle": "Built as an experiment, too.",
+    "site": [
+      {
+        "title": "Reveals in pure CSS",
+        "text": "Headings resolve word by word as you scroll, with CSS scroll timelines: no JavaScript runs for them."
+      },
+      {
+        "title": "A spotlight on the way in",
+        "text": "The home intro and its pinned scroll moment run on GSAP and animate only transform, opacity and filter."
+      },
+      {
+        "title": "Theme as a circle of light",
+        "text": "Switching theme grows the new one out of the button with the View Transitions API."
+      },
+      {
+        "title": "Demos that wait their turn",
+        "text": "Each live demo’s code is fetched only when its frame comes near the screen."
+      },
+      {
+        "title": "Two languages, one page",
+        "text": "English and Khmer share every component; the switch keeps your place on the page."
+      },
+      {
+        "title": "One source for the résumé",
+        "text": "The résumé page and the PDF are generated from the same data file."
+      }
+    ]
+  },
+  "resumePage": {
+    "label": "Résumé",
+    "title": "The one-page version.",
+    "intro": "Everything on a single page. Download the PDF to keep a copy.",
+    "download": "Download PDF",
+    "summary": "Summary",
+    "education": "Education",
+    "projects": "Projects",
+    "skills": "Skills",
+    "languages": "Languages",
+    "experience": "Experience",
+    "awards": "Awards",
+    "englishOnly": "The résumé is written in English.",
+    "downloading": "Downloading…"
+  }
+}
