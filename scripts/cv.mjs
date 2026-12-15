@@ -153,9 +153,9 @@ await evaluate("document.fonts.ready.then(() => true)");
 const text = await evaluate(`document.querySelector(".cv-sheet")?.innerText ?? ""`);
 if (!text) await fail(`No .cv-sheet on ${url}.`);
 const leak = text.match(/TODO|_{3,}|\[TODO/);
-if (leak) await fail(`The CV shows a placeholder ("${leak[0]}"). Fill it in or set it to null in data/cv.ts.`);
+if (leak) await fail(`The CV shows a placeholder ("${leak[0]}"). Fill it in or set it to null in src/content/cv.ts.`);
 const overflow = await evaluate(`(() => { const s = document.querySelector(".cv-sheet"); return s.scrollHeight - s.clientHeight; })()`);
-if (overflow > 1) await fail(`The CV is ${overflow}px longer than one A4 page. Shorten bullets in data/cv.ts (don't shrink the font).`);
+if (overflow > 1) await fail(`The CV is ${overflow}px longer than one A4 page. Shorten bullets in src/content/cv.ts (don't shrink the font).`);
 
 const { data } = await send("Page.printToPDF", {
   printBackground: true,
