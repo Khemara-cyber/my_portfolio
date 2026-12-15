@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ViewTransition, type ReactNode } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -10,21 +12,22 @@ import { filled, isTodo } from "@/lib/content";
 import { projectJsonLd } from "@/lib/seo";
 import { pad } from "@/lib/utils";
 import { ProjectPreview } from "@/ui/demos/ProjectPreview";
-import { RevealWords } from "@/ui/motion/RevealWords";
+import { RevealText } from "@/ui/motion/RevealText";
+import { ReadingProgress } from "@/ui/sections/work/ReadingProgress";
 import { JsonLd } from "@/ui/primitives/JsonLd";
-import { Light } from "@/ui/primitives/Light";
+import { TechName } from "@/ui/tech/TechName";
 
 /** One chapter: a numbered label on the left, the story on the right. */
 function Chapter({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={`ch-${n}`} className="grid gap-5 lg:grid-cols-12 lg:gap-10">
-      <h2 id={`ch-${n}`} data-reveal className="text-label flex gap-3 self-start text-muted lg:col-span-3 lg:pt-2">
+      <h2 id={`ch-${n}`} className="text-label flex gap-3 self-start text-muted lg:col-span-3 lg:pt-2">
         <span lang="en" className="text-accent-text">
           {pad(n)}
         </span>
         {title}
       </h2>
-      <div data-reveal className="lg:col-span-8 lg:col-start-5">
+      <div className="lg:col-span-8 lg:col-start-5">
         {children}
       </div>
     </section>
@@ -38,9 +41,11 @@ const Copy = ({ text, lang }: { text: string; lang: string }) => (
 );
 
 /**
- * A case study. The name, the one-line story and the facts; the product
- * running in its frame (morphed from the list); then the chapters, each
- * only if it has been written; then the next project, in the light.
+ * A case study. The name, the one-line story and the meta row (role, team,
+ * year, stack with logos); the product running in its frame (morphed from
+ * the list); then the chapters: problem, my role, what I built, key
+ * decisions, challenges, result and lessons, screens. Each only if it has
+ * real content. Then the next project.
  * Reads the slug, so it renders inside Suspense.
  */
 export async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -66,19 +71,25 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
   ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 
   const real = (text: string) => (isTodo(text) ? null : text);
-  const shots = project.gallery.filter((m) => m.src);
+  // Screenshot slots show only once the file is really in public/
+  const shots = project.gallery.filter((m) => m.src && existsSync(join(process.cwd(), "public", m.src)));
+  const decisions = project.decisions.filter((d) => real(d.title) && real(d.why));
+  const challenges = project.challenges.filter((c) => real(c.challenge) && real(c.solution));
+  const built = real(project.overview) || real(project.approach) || real(project.solution) || project.features.length > 0;
+
+  // The story, in order. A chapter with nothing real in it isn't shown.
   const chapters = [
-    { title: t("caseStudy.overview"), body: real(project.overview) && <Copy lang={locale} text={project.overview} /> },
-    { title: t("caseStudy.myRole"), body: real(project.myRole) && <Copy lang={locale} text={project.myRole} /> },
     { title: t("caseStudy.problem"), body: real(project.problem) && <Copy lang={locale} text={project.problem} /> },
-    { title: t("caseStudy.approach"), body: real(project.approach) && <Copy lang={locale} text={project.approach} /> },
+    { title: t("caseStudy.myRole"), body: real(project.myRole) && <Copy lang={locale} text={project.myRole} /> },
     {
       title: t("caseStudy.built"),
-      body: (real(project.solution) || project.features.length > 0) && (
-        <>
-          {real(project.solution) && <Copy lang={locale} text={project.solution} />}
+      body: built && (
+        <div className="flex flex-col gap-6">
+          {[project.overview, project.approach, project.solution].filter(real).map((text) => (
+            <Copy key={text} lang={locale} text={text} />
+          ))}
           {project.features.length > 0 && (
-            <ul className="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+            <ul className="mt-2 grid gap-x-10 gap-y-4 sm:grid-cols-2">
               {project.features.map((f) => (
                 <li key={f} lang={locale} className="flex gap-3 text-body text-muted">
                   <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-accent-text" />
@@ -87,17 +98,61 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
               ))}
             </ul>
           )}
-        </>
+        </div>
       ),
     },
-    { title: t("caseStudy.result"), body: real(project.result) && <Copy lang={locale} text={project.result} /> },
-    { title: t("caseStudy.learned"), body: real(project.learned) && <Copy lang={locale} text={project.learned} /> },
     {
-      title: t("caseStudy.screenshots"),
+      title: t("caseStudy.decisions"),
+      body: decisions.length > 0 && (
+        <ol className="flex flex-col gap-8">
+          {decisions.map((d, i) => (
+            <li key={d.title} className="grid gap-2 border-t border-border pt-6">
+              <h3 lang={locale} className="text-h3 flex gap-3">
+                <span aria-hidden className="text-accent-text tabular-nums">{pad(i + 1)}</span>
+                {d.title}
+              </h3>
+              <p lang={locale} className="text-body max-w-[60ch] text-muted">
+                <span className="text-fg">{t("caseStudy.why")} </span>
+                {d.why}
+              </p>
+            </li>
+          ))}
+        </ol>
+      ),
+    },
+    {
+      title: t("caseStudy.challenges"),
+      body: challenges.length > 0 && (
+        <ul className="flex flex-col gap-8">
+          {challenges.map((c) => (
+            <li key={c.challenge} className="grid gap-2 border-t border-border pt-6">
+              <h3 lang={locale} className="text-h3">
+                {c.challenge}
+              </h3>
+              <p lang={locale} className="text-body max-w-[60ch] text-muted">
+                <span className="text-fg">{t("caseStudy.how")} </span>
+                {c.solution}
+              </p>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      title: t("caseStudy.resultLearned"),
+      body: (real(project.result) || real(project.learned)) && (
+        <div className="flex flex-col gap-6">
+          {real(project.result) && <Copy lang={locale} text={project.result} />}
+          {real(project.learned) && <Copy lang={locale} text={project.learned} />}
+        </div>
+      ),
+    },
+    {
+      title: t("caseStudy.screens"),
       body: shots.length > 0 && (
         <div className="grid gap-6">
           {shots.map((m) => (
-            <div key={m.src} className="relative overflow-hidden rounded-[clamp(12px,1.6vw,24px)] bg-surface" style={{ aspectRatio: m.ratio }}>
+            <div key={m.src} data-reveal="image" className="relative overflow-hidden rounded-[clamp(12px,1.6vw,24px)] border border-border bg-surface" style={{ aspectRatio: m.ratio }}>
               <Image src={m.src!} alt={m.alt} fill sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
             </div>
           ))}
@@ -107,45 +162,48 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
   ].filter((c) => Boolean(c.body));
 
   return (
-    <article aria-labelledby="cs-title">
+    <article id="case-study" aria-labelledby="cs-title">
       <JsonLd data={projectJsonLd(project)} />
+      <ReadingProgress target="#case-study" />
 
       <header className="shell relative isolate pt-[calc(var(--nav-h)+clamp(2.5rem,7vw,5rem))]">
-        <Light className="-top-[40%] right-[-20%] w-[min(900px,150vw)]" />
-        <Link href="/work" className="group/back intro-rise inline-flex min-h-11 items-center gap-2 text-ui text-muted transition-colors duration-200 hover:text-fg">
-          <ArrowLeft aria-hidden strokeWidth={1.75} className="size-4 transition-transform duration-200 group-hover/back:-translate-x-1" />
+        <Link href="/work" className="group/back inline-flex min-h-11 items-center gap-2 text-ui text-muted transition-colors duration-(--dur-small) hover:text-fg">
+          <ArrowLeft aria-hidden strokeWidth={1.75} className="size-4 transition-transform duration-(--dur-small) group-hover/back:-translate-x-1" />
           {t("caseStudy.allWork")}
         </Link>
-        <p className="text-label intro-rise mt-10 text-muted md:mt-14" style={{ animationDelay: "80ms" }}>
+        <p className="text-label mt-10 text-muted md:mt-14">
           <span className="text-accent-text">{t("caseStudy.label")}</span> · {pad(number)} / {pad(all.length)}
         </p>
-        <h1 id="cs-title" lang="en" className="mt-4 font-display text-[clamp(3.5rem,11vw,10rem)] leading-[0.92] font-bold tracking-[-0.05em]">
-          <span className="intro-word" style={{ animationDelay: "120ms" }}>
+        {/* Arrives by morphing from the project row (or the previous case study) */}
+        <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+          <h1 id="cs-title" lang="en" className="mt-4 font-display text-[clamp(3.5rem,11vw,10rem)] leading-[0.92] font-bold tracking-[-0.05em]">
             {project.name}
-          </span>
-        </h1>
+          </h1>
+        </ViewTransition>
 
-        <div className="intro-rise mt-10 grid gap-10 lg:grid-cols-12" style={{ animationDelay: "300ms" }}>
-          <p lang={locale} className="text-lead max-w-[48ch] text-fg/90 lg:col-span-7">
-            {project.summary}
-          </p>
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-6 text-meta lg:col-span-4 lg:col-start-9">
-            {facts.map((f) => (
-              <div key={f.term}>
-                <dt className="text-label text-muted">{f.term}</dt>
-                <dd lang={locale} className="mt-1.5 text-fg">
-                  {f.value}
-                </dd>
-              </div>
-            ))}
-            <div className="col-span-2">
-              <dt className="text-label text-muted">{t("caseStudy.stack")}</dt>
-              <dd lang="en" className="mt-1.5 text-fg">
-                {project.stack.join(" · ")}
+        <p lang={locale} className="text-lead mt-8 max-w-[56ch] text-fg/90">
+          {project.summary}
+        </p>
+
+        {/* Meta row: Role · Team · Year · Stack (what's known) */}
+        <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6 border-t border-border pt-6 text-meta">
+          {facts.map((f) => (
+            <div key={f.term}>
+              <dt className="text-label text-muted">{f.term}</dt>
+              <dd lang={locale} className="mt-2 text-fg">
+                {f.value}
               </dd>
             </div>
-          </dl>
-        </div>
+          ))}
+          <div className="min-w-0 basis-full sm:basis-auto">
+            <dt className="text-label text-muted">{t("caseStudy.stack")}</dt>
+            <dd className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-fg">
+              {project.stack.map((x) => (
+                <TechName key={x} label={x} locale={locale} />
+              ))}
+            </dd>
+          </div>
+        </dl>
 
         {links.length > 0 && (
           <ul className="mt-8 flex flex-wrap gap-x-6">
@@ -162,7 +220,7 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
         )}
 
         <ViewTransition name={`frame-${project.slug}`} share="morph" default="none">
-          <div className="intro-rise relative mt-14 aspect-[16/10] overflow-hidden rounded-[clamp(16px,2.2vw,32px)] bg-surface shadow-(--shadow-card) md:mt-20" style={{ animationDelay: "420ms" }}>
+          <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-[clamp(16px,2.2vw,32px)] bg-surface shadow-(--shadow-card) md:mt-20">
             <ProjectPreview slug={project.slug} media={project.cover} sizes="(min-width: 1280px) 1240px, 100vw" priority />
           </div>
         </ViewTransition>
@@ -179,21 +237,23 @@ export async function CaseStudy({ params }: { params: Promise<{ slug: string }> 
       {next && next.slug !== project.slug && (
         <nav aria-label={t("caseStudy.nextProject")} className="shell relative isolate pb-8">
           <Link href={`/work/${next.slug}`} className="group/next flex flex-col items-center py-[clamp(4rem,10vw,8rem)] text-center">
-            <Light className="top-1/2 left-1/2 w-[min(800px,140vw)] -translate-1/2" />
-            <span data-reveal className="text-label text-accent-text">
+            <span className="text-label text-accent-text">
               {t("caseStudy.nextProject")}
             </span>
-            <RevealWords
-              as="span"
-              lang="en"
-              text={next.name}
-              className="mt-4 font-display text-[clamp(3rem,9vw,8rem)] leading-[0.95] font-bold tracking-[-0.05em] transition-colors duration-300 group-hover/next:text-accent-text"
-            />
-            <span data-reveal lang={locale} className="mt-6 max-w-[48ch] text-muted transition-colors duration-200 group-hover/next:text-fg">
+            <ViewTransition name={`title-${next.slug}`} share="morph" default="none">
+              <RevealText
+                as="span"
+                lang="en"
+                text={next.name}
+                className="mt-4 block font-display text-[clamp(3rem,9vw,8rem)] leading-[0.95] font-bold tracking-[-0.05em] transition-colors duration-(--dur-small) group-hover/next:text-fg/80"
+              />
+            </ViewTransition>
+            <span lang={locale} className="mt-6 max-w-[48ch] text-muted transition-colors duration-(--dur-small) group-hover/next:text-fg">
               {next.summary}
             </span>
-            <span data-reveal aria-hidden className="mt-6 inline-flex size-12 items-center justify-center rounded-full bg-accent text-on-accent transition-[scale] duration-300 group-hover/next:scale-110">
-              <ArrowRight strokeWidth={2} className="size-5" />
+            {/* Hover: the outlined circle fills with red, the arrow nudges 3px */}
+            <span aria-hidden className="mt-6 inline-flex size-12 items-center justify-center rounded-full border border-border-strong text-fg transition-colors duration-(--dur-micro) group-hover/next:border-accent group-hover/next:bg-accent group-hover/next:text-on-accent">
+              <ArrowRight strokeWidth={2} className="size-5 transition-transform duration-(--dur-micro) group-hover/next:translate-x-[3px]" />
             </span>
           </Link>
         </nav>

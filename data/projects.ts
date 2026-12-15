@@ -2,8 +2,10 @@
  * Projects. Shape is designed to map 1:1 onto a future `projects` table
  * (Drizzle + Neon / Supabase) — components only ever see `Project`.
  *
- * Copy marked "[TODO: …]" is waiting for real facts. Overview/approach
- * text below is drafted ONLY from features you listed — confirm it.
+ * Copy marked "[TODO: …]" is waiting for real facts; a case study section
+ * with nothing real in it isn't shown. Overview/approach text below is
+ * drafted ONLY from features you listed — confirm it. Never add numbers,
+ * dates or outcomes that aren't true.
  */
 
 import { localize, same, type L, type Locale, type Localized } from "@/data/l10n";
@@ -13,7 +15,11 @@ export type ProjectCategory = "web";
 export type WireframeKind = "dashboard" | "exam" | "store";
 
 type MediaData = {
-  src: string | null; // null = no screenshot yet (the live demo or a sketch is shown)
+  /**
+   * Where the screenshot goes: public/images/projects/<slug>/<file>.
+   * The case study shows it only once the file exists. null = none planned.
+   */
+  src: string | null;
   /** Which blueprint layout to draw while `src` is null */
   placeholder?: WireframeKind;
   alt: L;
@@ -47,6 +53,10 @@ type ProjectData = {
   result: L;
   features: L[];
   learned: L;
+  /** "Key decisions": what I chose and why. Empty = the section is hidden. */
+  decisions: { title: L; why: L }[];
+  /** "Challenges and how I solved them". Empty = hidden. */
+  challenges: { challenge: L; solution: L }[];
 };
 
 export type Media = Localized<MediaData>;
@@ -78,9 +88,9 @@ const data: ProjectData[] = [
       todo: "NexHire dashboard screenshot (16:10)",
     },
     gallery: [
-      { src: null, alt: { en: "NexHire job seeker dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់អ្នកស្វែងរកការងារក្នុង NexHire" }, ratio: 16 / 10, todo: "Job seeker dashboard (16:10)" },
-      { src: null, alt: { en: "NexHire messaging view", km: "ផ្ទាំងផ្ញើសារក្នុង NexHire" }, ratio: 16 / 10, todo: "Messaging view (16:10)" },
-      { src: null, alt: { en: "NexHire admin panel", km: "ផ្ទាំងអ្នកគ្រប់គ្រងក្នុង NexHire" }, ratio: 16 / 10, todo: "Admin panel with live stats (16:10)" },
+      { src: "/images/projects/nexhire/job-seeker-dashboard.png", alt: { en: "NexHire job seeker dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់អ្នកស្វែងរកការងារក្នុង NexHire" }, ratio: 16 / 10, todo: "Job seeker dashboard (16:10)" },
+      { src: "/images/projects/nexhire/messages.png", alt: { en: "NexHire messaging view", km: "ផ្ទាំងផ្ញើសារក្នុង NexHire" }, ratio: 16 / 10, todo: "Messaging view (16:10)" },
+      { src: "/images/projects/nexhire/admin.png", alt: { en: "NexHire admin panel", km: "ផ្ទាំងអ្នកគ្រប់គ្រងក្នុង NexHire" }, ratio: 16 / 10, todo: "Admin panel with live stats (16:10)" },
     ],
     overview: {
       en: "NexHire is a job platform with separate dashboards for employers and job seekers, real-time messaging between three roles, subscription tiers and an admin panel with live statistics.",
@@ -107,6 +117,8 @@ const data: ProjectData[] = [
       { en: "Admin panel with live stats", km: "ផ្ទាំងអ្នកគ្រប់គ្រងជាមួយស្ថិតិផ្ទាល់" },
     ],
     learned: TODO("what you learned building NexHire"),
+    decisions: [], // [TODO: 2–3 key decisions on NexHire, each with the "why"]
+    challenges: [], // [TODO: challenges on NexHire and how you solved them]
   },
   {
     slug: "esame",
@@ -131,8 +143,8 @@ const data: ProjectData[] = [
       todo: "ESAME exam screen (16:10)",
     },
     gallery: [
-      { src: null, alt: { en: "ESAME student join screen", km: "ផ្ទាំងចូលប្រឡងរបស់សិស្សក្នុង ESAME" }, ratio: 16 / 10, todo: "Student ID + exam code join (16:10)" },
-      { src: null, alt: { en: "ESAME teacher dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់គ្រូក្នុង ESAME" }, ratio: 16 / 10, todo: "Teacher dashboard (16:10)" },
+      { src: "/images/projects/esame/join.png", alt: { en: "ESAME student join screen", km: "ផ្ទាំងចូលប្រឡងរបស់សិស្សក្នុង ESAME" }, ratio: 16 / 10, todo: "Student ID + exam code join (16:10)" },
+      { src: "/images/projects/esame/teacher-dashboard.png", alt: { en: "ESAME teacher dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់គ្រូក្នុង ESAME" }, ratio: 16 / 10, todo: "Teacher dashboard (16:10)" },
     ],
     overview: {
       en: "ESAME is an online exam platform built as a four-person team project at KIT, with admin, organization, teacher and student roles. Students join an exam with their student ID and an exam code.",
@@ -156,6 +168,17 @@ const data: ProjectData[] = [
       { en: "Cloudinary media handling", km: "ការគ្រប់គ្រងមេឌៀតាម Cloudinary" },
     ],
     learned: TODO("what you learned on ESAME — e.g. working in a team Git workflow"),
+    decisions: [], // [TODO: 2–3 key decisions on ESAME, each with the "why"]
+    challenges: [
+      {
+        challenge: { en: "Four developers merging into one codebase.", km: "អ្នកអភិវឌ្ឍបួននាក់ Merge កូដចូលក្នុងគម្រោងតែមួយ។" },
+        solution: {
+          en: "I ran the team’s Git workflow and resolved the merge conflicts, so all four of us could merge without blocking each other.",
+          km: "ខ្ញុំគ្រប់គ្រងលំហូរការងារ Git របស់ក្រុម និងដោះស្រាយការប៉ះទង្គិចពេល Merge ដើម្បីឱ្យយើងទាំងបួននាក់អាច Merge កូដដោយមិនរាំងស្ទះគ្នា។",
+        },
+      },
+      // [TODO: other challenges on ESAME]
+    ],
   },
   {
     slug: "khmercraft",
@@ -180,8 +203,8 @@ const data: ProjectData[] = [
       todo: "KhmerCraft home page (16:10)",
     },
     gallery: [
-      { src: null, alt: { en: "KhmerCraft product page", km: "ទំព័រផលិតផលក្នុង KhmerCraft" }, ratio: 16 / 10, todo: "Product page (16:10)" },
-      { src: null, alt: { en: "KhmerCraft store page", km: "ទំព័រហាងក្នុង KhmerCraft" }, ratio: 16 / 10, todo: "Store page (16:10)" },
+      { src: "/images/projects/khmercraft/product.png", alt: { en: "KhmerCraft product page", km: "ទំព័រផលិតផលក្នុង KhmerCraft" }, ratio: 16 / 10, todo: "Product page (16:10)" },
+      { src: "/images/projects/khmercraft/store.png", alt: { en: "KhmerCraft store page", km: "ទំព័រហាងក្នុង KhmerCraft" }, ratio: 16 / 10, todo: "Store page (16:10)" },
     ],
     overview: {
       en: "KhmerCraft is a marketplace for Cambodian artisans, built in Angular 18 with multi-page client-side routing and a reusable product, store and category system.",
@@ -200,6 +223,8 @@ const data: ProjectData[] = [
       { en: "Reusable product, store and category system", km: "ប្រព័ន្ធផលិតផល ហាង និងប្រភេទ ដែលអាចប្រើឡើងវិញបាន" },
     ],
     learned: TODO("what you learned on KhmerCraft"),
+    decisions: [], // [TODO: 2–3 key decisions on KhmerCraft, each with the "why"]
+    challenges: [], // [TODO: challenges on KhmerCraft and how you solved them]
   },
 ];
 

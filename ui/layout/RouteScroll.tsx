@@ -11,11 +11,21 @@ import { setNavOrigin } from "@/lib/nav-origin";
  * Scroll on route changes:
  * - a link to a new page starts at the top (Lenis jumps too, so it never
  *   glides back to the old position), unless it points at an #anchor;
- * - Back/Forward keep the browser's restored position.
+ * - Back/Forward too: every page arrives at its top, so pinned and scrubbed
+ *   sections (Home's hero) always start from their first frame.
  * - a language switch keeps the position (the pathname here has no /en or
  *   /km, so it doesn't change; the saved value covers a full reload).
  * Also remembers which list (home or /work) a case study was opened from.
+ * After every page change, ScrollTrigger re-measures once fonts and the new
+ * page's images have loaded, so pins and reveals line up with the layout.
  */
+function refreshWhenReady() {
+  const images = [...document.querySelectorAll<HTMLImageElement>("main img")].filter((i) => !i.complete);
+  void Promise.all([document.fonts.ready, ...images.map((i) => i.decode().catch(() => {}))]).then(() =>
+    import("@/lib/gsap").then(({ ScrollTrigger }) => ScrollTrigger.refresh()),
+  );
+}
+
 export function RouteScroll() {
   const pathname = usePathname();
   const lenis = useLenis();
@@ -42,9 +52,21 @@ export function RouteScroll() {
   }, [locale]);
 
   useEffect(() => {
+    // Pages always arrive at their top (see above): the browser never
+    // restores a position on its own
+    history.scrollRestoration = "manual";
     const onPop = () => (fromHistory.current = true);
+    // Restored from the back/forward cache: the page is exactly as it was
+    // left, so measure pins and triggers again
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) void import("@/lib/gsap").then(({ ScrollTrigger }) => ScrollTrigger.refresh());
+    };
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("pageshow", onShow);
+    };
   }, []);
 
   useEffect(() => {
@@ -55,13 +77,10 @@ export function RouteScroll() {
     }
     if (pathname === lastPath.current) return;
     lastPath.current = pathname;
-    if (fromHistory.current) {
-      fromHistory.current = false;
-      // Lenis keeps its own target: sync it to wherever the browser restored.
-      lenis.current?.resize();
-    } else if (!window.location.hash) {
-      resetScroll(lenis.current);
-    }
+    if (fromHistory.current || !window.location.hash) resetScroll(lenis.current);
+    fromHistory.current = false;
+    const id = requestAnimationFrame(refreshWhenReady);
+    return () => cancelAnimationFrame(id);
   }, [pathname, lenis]);
 
   return null;

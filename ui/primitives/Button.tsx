@@ -4,8 +4,9 @@ import { Link } from "@/i18n/navigation";
 import { cn, isExternal } from "@/lib/utils";
 
 /**
- * primary:   the one main action on a screen. Red fill; hover lightens it,
- *            adds a soft red glow and moves the arrow 4px; press 0.97.
+ * primary:   the one main action on a screen. Red fill; hover lightens it
+ *            (150ms), adds a soft red glow and nudges the arrow 3px;
+ *            press 0.97. Nothing ever scales up.
  * secondary: hairline pill; hover fills it with dark red from the bottom
  *            (clip-path, 250ms) and turns the border to the red tint.
  * ghost:     text only; the underline draws in from the left.
@@ -24,11 +25,14 @@ const variants: Record<Variant, string> = {
   secondary: cn(
     "border border-border-strong text-fg",
     // dark-red fill rising from the bottom
-    "before:absolute before:inset-0 before:-z-10 before:bg-surface before:[clip-path:inset(100%_0_0_0)] before:transition-[clip-path] before:duration-250 before:ease-out before:content-['']",
+    "before:absolute before:inset-0 before:-z-10 before:bg-surface before:[clip-path:inset(100%_0_0_0)] before:transition-[clip-path] before:duration-(--dur-small) before:ease-out before:content-['']",
     "hover:border-accent-text hover:before:[clip-path:inset(0_0_0_0)] focus-visible:before:[clip-path:inset(0_0_0_0)]",
   ),
   ghost: "min-h-11 px-1 text-fg [&>span:first-child]:link-draw",
 };
+
+/** The classes of a button variant, for buttons built elsewhere (DownloadButton) */
+export const buttonClass = (variant: Variant = "primary", className?: string) => cn(base, variants[variant], className);
 
 function Icon({ children, state }: { children?: ReactNode; state: State }) {
   if (state === "loading") return <LoaderCircle aria-hidden className="size-4.5 animate-spin" strokeWidth={2} />;
@@ -37,7 +41,7 @@ function Icon({ children, state }: { children?: ReactNode; state: State }) {
   return (
     <span
       aria-hidden
-      className="flex size-4.5 items-center justify-center transition-transform duration-200 ease-out group-hover/btn:translate-x-1 group-focus-visible/btn:translate-x-1 [&_svg]:size-4.5 [&_svg]:stroke-2"
+      className="flex size-4.5 items-center justify-center transition-transform duration-(--dur-small) ease-out group-hover/btn:translate-x-[3px] group-focus-visible/btn:translate-x-[3px] [&_svg]:size-4.5 [&_svg]:stroke-2"
     >
       {children}
     </span>

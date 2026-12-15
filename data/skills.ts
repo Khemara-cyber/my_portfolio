@@ -94,8 +94,4 @@ const layerData: LayerData[] = [
 
 export type StackLayer = ReturnType<typeof getLayers>[number];
 export const getLayers = (locale: Locale) => localize(layerData, locale);
-/** Other tools I've used, shown under the layers */
-export const alsoUsed = ["Flutter", "Dart"];
 
-/** Capabilities in one language (the Stack page's toolbox). */
-export const getCapabilities = (locale: Locale) => localize(capabilityData, locale);

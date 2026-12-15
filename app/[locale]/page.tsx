@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { isLocale } from "@/i18n/routing";
 import { alternates, personJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/ui/primitives/JsonLd";
-import { Approach } from "@/ui/sections/home/Approach";
 import { Hero } from "@/ui/sections/home/Hero";
 import { Intro } from "@/ui/sections/home/Intro";
 import { StackTeaser } from "@/ui/sections/home/StackTeaser";
@@ -14,18 +13,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return { alternates: alternates(locale, ""), openGraph: { url: `/${locale}` } };
 }
 
-/** Home: the spotlight, the work, who I am, how I work, the stack. */
+/** Home: the spotlight, the work, who I am, the stack; the footer is the
+ * invitation to talk. (How I work lives on About only.) */
 export default function Home() {
   return (
     <>
       <JsonLd data={personJsonLd()} />
-      <noscript>
-        <style>{"[data-hero] [data-anim]{opacity:1!important}"}</style>
-      </noscript>
       <Hero />
       <Work />
       <Intro />
-      <Approach />
       <StackTeaser />
     </>
   );

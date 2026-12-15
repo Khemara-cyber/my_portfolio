@@ -2,7 +2,7 @@
  * About page content, in English and Khmer. Drafted ONLY from facts you've
  * given — every line marked [TODO] is waiting for your own words.
  */
-import { localize, same, type L, type Locale } from "@/data/l10n";
+import { localize, type L, type Locale } from "@/data/l10n";
 
 export type Photo = { src: string; alt: string; width: number; height: number };
 
@@ -29,8 +29,8 @@ const data = {
   /** Paragraphs of the bio. The first is your confirmed role; the rest are TODO. */
   bio: [
     {
-      en: "I’m Khemara, a Software Engineering student at Kirirom Institute of Technology in Cambodia. I enjoy problems that cross the whole stack: shaping the data, writing the API and making the final screen feel simple. I’ve built real projects on my own and as the backend developer in a team of four.",
-      km: "ខ្ញុំឈ្មោះ ខេមរា ជានិស្សិតផ្នែកវិស្វកម្មកម្មវិធី នៅវិទ្យាស្ថានបច្ចេកវិទ្យាគិរីរម្យ ប្រទេសកម្ពុជា។ ខ្ញុំចូលចិត្តបញ្ហាដែលពាក់ព័ន្ធគ្រប់ផ្នែកនៃកម្មវិធី៖ ការរៀបចំទិន្នន័យ ការសរសេរ API និងការធ្វើឱ្យអេក្រង់ចុងក្រោយងាយស្រួលប្រើ។ ខ្ញុំបានបង្កើតគម្រោងពិតប្រាកដទាំងដោយខ្លួនឯង និងជាអ្នកអភិវឌ្ឍ Backend ក្នុងក្រុមបួននាក់។",
+      en: "A Software Engineering student at Kirirom Institute of Technology in Cambodia. I enjoy problems that cross the whole stack: shaping the data, writing the API and making the final screen feel simple. I’ve built real projects on my own and as the backend developer in a team of four.",
+      km: "និស្សិតផ្នែកវិស្វកម្មកម្មវិធី នៅវិទ្យាស្ថានបច្ចេកវិទ្យាគិរីរម្យ ប្រទេសកម្ពុជា។ ខ្ញុំចូលចិត្តបញ្ហាដែលពាក់ព័ន្ធគ្រប់ផ្នែកនៃកម្មវិធី៖ ការរៀបចំទិន្នន័យ ការសរសេរ API និងការធ្វើឱ្យអេក្រង់ចុងក្រោយងាយស្រួលប្រើ។ ខ្ញុំបានបង្កើតគម្រោងពិតប្រាកដទាំងដោយខ្លួនឯង និងជាអ្នកអភិវឌ្ឍ Backend ក្នុងក្រុមបួននាក់។",
     },
   ] as L[],
 
@@ -66,10 +66,6 @@ const data = {
     },
   ],
 
-  languages: [{ name: { en: "Khmer", km: "ខ្មែរ" }, level: { en: "Native", km: "ភាសាកំណើត" } }],
-
-  /** Shown after the languages until you've listed them all. Set to null to hide. */
-  languagesNote: same("[TODO: other languages and level]") as L | null,
 };
 
 export function getAbout(locale: Locale) {

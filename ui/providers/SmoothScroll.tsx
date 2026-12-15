@@ -17,9 +17,11 @@ export function resetScroll(lenis: Lenis | null) {
 }
 
 /**
- * Light smooth scrolling (Lenis, lerp 0.12). Desktop pointers only and
- * never with reduced motion; touch keeps native scrolling. Each Lenis
- * frame updates ScrollTrigger, so pins and scrub stay in step.
+ * Smooth scrolling (Lenis, lerp 0.1), driven by GSAP's ticker so scrolling,
+ * pins and scrubs share one animation loop; every Lenis frame updates
+ * ScrollTrigger. Desktop pointers only and never with reduced motion:
+ * touch keeps native scrolling. Menus and dialogs call stop()/start().
+ * Anchor links scroll smoothly, 80px clear of the header.
  * Imported lazily so it never blocks first paint.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
@@ -31,16 +33,22 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     if (!fine || reduced) return;
 
     let cancelled = false;
-    let lenis: Lenis | null = null;
-    Promise.all([import("lenis"), import("@/lib/gsap")]).then(([{ default: LenisCtor }, { ScrollTrigger }]) => {
+    let stopTicker: (() => void) | null = null;
+    Promise.all([import("lenis"), import("@/lib/gsap")]).then(([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
       if (cancelled) return;
-      lenis = new LenisCtor({ lerp: 0.12, autoRaf: true, stopInertiaOnNavigate: true, anchors: { offset: -80 } });
+      const lenis = new LenisCtor({ lerp: 0.1, autoRaf: false, stopInertiaOnNavigate: true, anchors: { offset: -80 } });
       lenis.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick);
+      stopTicker = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
       lenisRef.current = lenis;
     });
     return () => {
       cancelled = true;
-      lenis?.destroy();
+      stopTicker?.();
       lenisRef.current = null;
     };
   }, []);

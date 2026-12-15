@@ -9,6 +9,7 @@
  *   "Present" as an end date.
  * - Bullets: past-tense verb + what + how + true scale. No "I".
  */
+import { getLanguages } from "@/data/languages";
 import { site } from "@/data/site";
 
 export type CvLink = { label: string; href: string };
@@ -112,11 +113,8 @@ export const cv = {
   /** Awards and certificates. Empty hides the section. */
   awards: [] as { title: string; issuer: string; date: string | null }[],
 
-  /** level null prints the language name alone. */
-  languages: [
-    { name: "Khmer", level: "native" as string | null },
-    { name: "English", level: null as string | null }, // e.g. "professional working proficiency"
-  ],
+  /** From data/languages.ts (shared with About). Level null prints the name alone. */
+  languages: getLanguages("en").map((l) => ({ name: l.name, level: l.level?.toLowerCase() ?? null })),
 };
 
 /** "Aug 2024 – Present", "Aug 2024", or null when there's no date at all. */

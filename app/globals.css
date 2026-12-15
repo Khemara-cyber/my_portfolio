@@ -2,54 +2,63 @@
 
 /* ──────────────────────────────────────────────────────────────
    v5 design tokens · strict 60-30-10
-   60  --bg            black: the page
-   30  --surface(-deep) dark red: cards, panels, menus, the footer
-   10  --accent        red: primary buttons, active states, highlights only
-   Text is cream. Small red text and links use --accent-text, a lighter red
-   tint that passes WCAG AA on every background (never dark red on black).
+   60  --bg             near-black: the page
+   30  --surface(-deep)  neutral charcoal: cards, panels, inputs, menus
+   10  --accent         red, only for: primary buttons, active nav and
+                        toggle states, focus rings, small section labels,
+                        link arrows, and the hero / CTA glow
+   Text is cream. Small red text uses --accent-text, a lighter red tint
+   that passes WCAG AA everywhere (never dark red on black).
    Components use the Tailwind names in @theme inline, never raw values.
-   Contrast (dark):  text 16.1:1 · muted 8.3:1 · accent-text 7.0:1 on bg,
-                     5.9:1 on surface-deep · on-accent 6.3:1 on accent
-   Contrast (light): text 17.1:1 · muted 6.8:1 · accent-text 8.2:1 on bg,
-                     7.3:1 on surface-deep · on-accent 7.1:1 on accent
+   Contrast (dark):  text 15.7 · muted 7.9 on bg, 7.0 on surface-deep ·
+                     accent-text 6.8 on bg, 6.0 on surface-deep ·
+                     on-accent 6.3 on accent
+   Contrast (light): text 16.9 · muted 6.4 on bg, 5.8 on surface-deep ·
+                     accent-text 8.3 on bg, 7.6 on surface-deep ·
+                     on-accent 7.1 on accent
    ────────────────────────────────────────────────────────────── */
 
 :root,
 [data-theme="dark"] {
-  --bg: #0a0a0a;
-  --bg-deep: #050505;
-  --surface: #240c0f;
-  --surface-deep: #3a1115;
-  --border: rgb(196 60 64 / 0.2);
-  --border-strong: rgb(214 84 86 / 0.42);
+  --bg: #0e0e0e;
+  --bg-deep: #090909;
+  --surface: #161616;
+  --surface-deep: #1c1c1c;
+  --border: #262626;
+  --border-strong: #3a3a3a;
   --text: #f2e6d6;
-  --muted: #b8a3a0;
+  --muted: #aca59d;
   --accent: #b3161e;
   --accent-hover: #c9222a;
   --accent-text: #f07470;
   --on-accent: #fff4e6;
   --danger: #ff9580;
   --success: #8fd19e;
-  /* light and depth, used only by hero, featured work and contact */
+  /* the red light: hero and contact CTA only */
   --glow: rgb(179 22 30 / 0.34);
   --glow-soft: rgb(179 22 30 / 0.14);
   --scrim: rgb(5 5 5 / 0.72);
-  --nav-solid: rgb(10 10 10 / 0.82);
+  --nav-solid: rgb(14 14 14 / 0.82);
+  /* The navbar's hover pill: a small piece of glass */
+  --glass-fill: linear-gradient(to bottom, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.03));
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 20px -10px rgb(0 0 0 / 0.7);
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.8);
   --shadow-pop: 0 24px 64px -16px rgb(0 0 0 / 0.75), 0 0 0 1px var(--border);
+  /* A sheet sliding over what's behind it (Home: work over the hero, project cards) */
+  --shadow-sheet: 0 -1px 0 rgb(255 255 255 / 0.05), 0 -28px 60px -24px rgb(0 0 0 / 0.85);
   --grain-opacity: 0.05;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f6f2ed;
-  --bg-deep: #ede6df;
-  --surface: #fffdfa;
-  --surface-deep: #f1e3e0;
-  --border: rgb(130 24 30 / 0.13);
-  --border-strong: rgb(130 24 30 / 0.3);
-  --text: #140f0f;
-  --muted: #5c5250;
+  --bg: #f5f3f0;
+  --bg-deep: #ebe8e4;
+  --surface: #fbfaf8;
+  --surface-deep: #ece9e5;
+  --border: #e0dcd6;
+  --border-strong: #c9c4bd;
+  --text: #141211;
+  --muted: #5d5853;
   --accent: #a3191f;
   --accent-hover: #8a1419;
   --accent-text: #8f161c;
@@ -58,10 +67,13 @@
   --success: #1f6b35;
   --glow: rgb(163 25 31 / 0.2);
   --glow-soft: rgb(163 25 31 / 0.08);
-  --scrim: rgb(20 15 15 / 0.4);
-  --nav-solid: rgb(246 242 237 / 0.86);
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 24px 48px -28px rgb(60 14 18 / 0.28);
-  --shadow-pop: 0 24px 64px -20px rgb(60 14 18 / 0.3), 0 0 0 1px var(--border);
+  --scrim: rgb(20 18 17 / 0.4);
+  --nav-solid: rgb(245 243 240 / 0.86);
+  --glass-fill: linear-gradient(to bottom, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.45));
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(30 26 22 / 0.08), 0 8px 20px -12px rgb(30 26 22 / 0.3);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 24px 48px -28px rgb(30 26 22 / 0.22);
+  --shadow-pop: 0 24px 64px -20px rgb(30 26 22 / 0.25), 0 0 0 1px var(--border);
+  --shadow-sheet: 0 -1px 0 rgb(30 26 22 / 0.06), 0 -24px 50px -24px rgb(30 26 22 / 0.2);
   --grain-opacity: 0.035;
   color-scheme: light;
 }
@@ -98,13 +110,14 @@
   --radius-card: 20px;
   --radius-pill: 999px;
 
-  /* Motion: exits run at ~70% of entrances */
+  /* Motion tokens: mirror lib/motion.ts (the source of truth). Exits run
+     ~30% faster than entrances, with --ease-exit. */
   --dur-micro: 150ms;
-  --dur-fast: 200ms;
-  --dur-ui: 300ms;
-  --dur-slow: 500ms;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-small: 250ms;
+  --dur-medium: 450ms;
+  --dur-large: 700ms;
+  --dur-hero: 1100ms;
+  --dur-exit: 175ms;
 
   /* z-index scale: the only values in the codebase */
   --z-base: 0;
@@ -154,10 +167,13 @@
 }
 
 @theme {
+  /* Eases (also `ease-out` etc. in Tailwind classes) */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  /* `transition` without a duration class: micro, ease out */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -260,16 +276,16 @@
   letter-spacing: -0.01em;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+  /* Hover: background, border and colour change in 150ms */
   transition:
-    transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+    transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-small) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
 
   &:active {
     transform: scale(0.97);
-    transition-duration: 100ms;
   }
 }
 
@@ -299,8 +315,7 @@
     }
   }
   &:active {
-    transform: scale(0.92);
-    transition-duration: 100ms;
+    transform: scale(0.94);
   }
 }
 
@@ -327,7 +342,7 @@
   background-position: 100% 100%;
   background-repeat: no-repeat;
   transition:
-    background-size var(--dur-ui) var(--ease-out),
+    background-size var(--dur-small) var(--ease-out),
     color var(--dur-micro) var(--ease-out);
 
   &:hover,
@@ -453,47 +468,59 @@ html.lenis body {
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Page transitions (View Transitions API, app/template.tsx)
-   - every page change: a quick crossfade (~200ms)
-   - project previews and titles (`.morph`): morph into the case study
-   - the nav stays put
-   Browsers without support swap pages instantly.
+   Page transitions (React <ViewTransition>, app/[locale]/template.tsx)
+   - every page change: the old page fades out rising 8px (200ms, exit
+     ease), the new one fades in rising from 12px (400ms, out ease)
+   - project frames and titles (`.morph`): morph into the case study
+   - the header stays put; a language switch has no transition
+   Without the View Transitions API: a 200ms fade-in of the new page.
    ────────────────────────────────────────────────────────────── */
 ::view-transition {
   pointer-events: none;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 200ms;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-duration: var(--dur-small);
+  animation-timing-function: var(--ease-in-out);
 }
 @keyframes vt-out {
   to {
     opacity: 0;
+    transform: translateY(-8px);
   }
 }
 @keyframes vt-in {
   from {
     opacity: 0;
+    transform: translateY(12px);
   }
 }
-/* 200ms crossfade (pages and language switches) */
-::view-transition-old(.page-fade) {
-  animation: vt-out 200ms ease-out both;
+::view-transition-old(.page) {
+  animation: vt-out 200ms var(--ease-exit) both;
 }
-::view-transition-new(.page-fade) {
-  animation: vt-in 200ms ease-out both;
+::view-transition-new(.page) {
+  animation: vt-in 400ms var(--ease-out) 60ms both;
 }
 ::view-transition-group(.morph) {
-  /* Card → case study hero: 400ms, expo out */
-  animation-duration: 400ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Card → case study: a medium move, eased in and out */
+  animation-duration: var(--dur-medium);
+  animation-timing-function: var(--ease-in-out);
   z-index: 2;
 }
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {
   height: 100%;
   object-fit: fill;
+}
+@supports not (view-transition-name: none) {
+  .page-enter {
+    animation: vt-fallback 200ms var(--ease-out) both;
+  }
+}
+@keyframes vt-fallback {
+  from {
+    opacity: 0;
+  }
 }
 /* Theme switch: the new theme grows as a circle from the toggle */
 html[data-vt="theme"]::view-transition-old(root) {
@@ -502,7 +529,7 @@ html[data-vt="theme"]::view-transition-old(root) {
 }
 html[data-vt="theme"]::view-transition-new(root) {
   mix-blend-mode: normal;
-  animation: theme-reveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: theme-reveal var(--dur-large) var(--ease-in-out) both;
 }
 /* The header joins the page snapshot, so it changes inside the circle too */
 html[data-vt="theme"] [style*="site-header"] {
@@ -526,76 +553,46 @@ html[data-vt="theme"] [style*="site-header"] {
 ::view-transition-new(site-header) {
   animation: none;
 }
+/* Reduced motion: no moves or morphs; a page change is a short crossfade */
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(*),
-  ::view-transition-new(*),
   ::view-transition-group(*) {
     animation-duration: 0s !important;
-    animation-delay: 0s !important;
+  }
+  ::view-transition-old(.page) {
+    animation: vt-fade-out var(--dur-micro) linear both;
+  }
+  ::view-transition-new(.page) {
+    animation: vt-fallback var(--dur-micro) linear both;
   }
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Scroll reveals (pure CSS, scroll-driven; no JavaScript)
-   [data-reveal]          the element rises 32px out of a blur as it
-                          enters the screen, scrubbed with the scroll
-   [data-reveal="words"]  the same per word (<RevealWords>), staggered
-   [data-reveal="scale"]  a media frame grows from 88% to full size
-   Browsers without scroll timelines, and reduced motion: shown as is.
+   Reveals: the motion lives in <RevealObserver> (data attributes) and
+   <RevealText> (headings), both GSAP. Nothing is hidden by CSS: without
+   JavaScript, or with reduced motion, everything is simply there.
+   Here only: the line masks of <RevealText>, kept clear of descenders and
+   Khmer subscripts while the lines rise.
    ────────────────────────────────────────────────────────────── */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 32px;
-    filter: blur(10px);
-  }
+.rt-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
-@keyframes reveal-word {
-  from {
-    opacity: 0;
-    translate: 0 0.35em;
-    filter: blur(12px);
-  }
-}
-@keyframes reveal-scale {
-  from {
-    scale: 0.88;
-    opacity: 0.4;
-  }
-}
-@keyframes reveal-light {
-  from {
-    opacity: 0;
-    scale: 0.6;
+
+/* The contact glow breathes, very slowly (opacity only) */
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    [data-reveal] {
-      animation: reveal both cubic-bezier(0.2, 0.7, 0.2, 1);
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-    [data-reveal="words"] {
-      animation: none;
-    }
-    [data-reveal="words"] > .w {
-      animation: reveal-word both cubic-bezier(0.2, 0.7, 0.2, 1);
-      animation-timeline: view();
-      animation-range: entry calc(4% + var(--i, 0) * 4%) entry calc(60% + var(--i, 0) * 4%);
-    }
-    [data-reveal="scale"] {
-      animation-name: reveal-scale;
-      animation-range: entry 0% cover 40%;
-    }
-    [data-reveal="light"] {
-      animation-name: reveal-light;
-      animation-range: entry 0% cover 50%;
-    }
+  .breathe {
+    animation: breathe 6s ease-in-out infinite;
   }
-}
-[data-reveal="words"] > .w {
-  display: inline-block;
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -610,7 +607,8 @@ html[data-vt="theme"] [style*="site-header"] {
   user-select: none;
 }
 .demo-ui {
-  font-size: max(6px, 1.42cqw);
+  /* each demo can set --demo-fs so its content fills a 16:10 frame */
+  font-size: max(6px, var(--demo-fs, 1.5cqw));
   line-height: 1.35;
 }
 
@@ -678,46 +676,75 @@ body:lang(km),
   font-size: 0.8125rem;
   line-height: 1.5;
 }
-
-
-/* Work filter: a project coming back into the list */
-@keyframes filter-in {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-    filter: blur(8px);
-  }
+/* The phone menu's display-size links: body text's 1.8 would make each
+   row ~1.8× the English one and push the controls off short screens.
+   1.4 (as Khmer headings) clears the marks above and the subscripts below. */
+.menu-link:lang(km) {
+  line-height: 1.4;
+  /* Khmer glyphs read larger at the same size: from tablet up the words
+     stop at 44px so the rows match the English ones (phones are smaller) */
+  font-size: min(10vw, 2.75rem);
 }
 
-/* /contact is the conversation: the footer's invitation steps aside */
-body:has([data-page="contact"]) [data-footer-cta] {
+
+/* A cutout portrait melts into the page: the bottom fades out from the
+   chest down (as in the hero) and the cut sides soften, so there's no
+   straight edge anywhere. */
+.photo-fade {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 52%, transparent 94%),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 52%, transparent 94%),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+
+/* Stack header: the title is set in line masks (static) */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask:lang(km) {
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+
+/* /contact is the conversation, and the 404 stays simple: the footer's
+   invitation steps aside on both */
+body:has([data-page="contact"], [data-page="404"]) [data-footer-cta] {
   display: none;
 }
 
-/* Page titles on load: word by word, blur to sharp (CSS, before hydration) */
-@keyframes intro-word {
+/* ImageReveal on arrival (CSS, for an image at the top of a page, e.g.
+   About's photo): the frame opens from the bottom, the image inside
+   settles 1.06 → 1, in 0.5s */
+@keyframes intro-clip {
   from {
-    opacity: 0;
-    translate: 0 0.3em;
-    filter: blur(14px);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
-@keyframes intro-rise {
+@keyframes intro-settle {
   from {
-    opacity: 0;
-    translate: 0 16px;
+    scale: 1.06;
   }
 }
-.intro-word {
-  display: inline-block;
-  animation: intro-word 900ms var(--ease-out) both;
+.intro-image {
+  animation: intro-clip 500ms var(--ease-out) both;
 }
-.intro-rise {
-  animation: intro-rise 800ms var(--ease-out) both;
+.intro-image > * {
+  animation: intro-settle 500ms var(--ease-out) both;
+  animation-delay: inherit;
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-word,
-  .intro-rise {
+  .intro-image,
+  .intro-image > * {
     animation: none;
   }
 }
@@ -726,3 +753,5 @@ body:has([data-page="contact"]) [data-footer-cta] {
 [data-theme="light"] .light-strong {
   opacity: 0.5;
 }
+
+

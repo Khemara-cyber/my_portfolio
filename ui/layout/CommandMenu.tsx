@@ -26,6 +26,7 @@ import {
   site,
 } from "@/data/site";
 import { toggleTheme } from "@/lib/theme-client";
+import { DUR, EASE, T, exit } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import { OPEN_COMMANDS } from "@/lib/commands";
@@ -141,8 +142,9 @@ function buildCommands(t: T, tc: TCommon, locale: Locale): Command[] {
 /**
  * ⌘K / Ctrl+K command menu. A combobox (input + listbox) in a modal dialog:
  * type to filter, ↑/↓ to move, Enter to run, Esc to close. Focus stays in
- * the input and returns to whatever opened the menu. Opens in 150ms with a
- * small scale + fade (opacity only with reduced motion).
+ * the input and returns to whatever opened the menu. Opens with scale
+ * 0.97 → 1 + fade (DUR.micro), closes faster; the highlight slides between
+ * items (layoutId). Opacity only with reduced motion.
  */
 export function CommandMenu({
   defaultOpen = false,
@@ -236,7 +238,8 @@ export function CommandMenu({
     const a = cmd.action;
     switch (a.type) {
       case "go":
-        router.push(a.href);
+        // The site scrolls to the top itself (see i18n/navigation.ts)
+        router.push(a.href, { scroll: false });
         break;
       case "copy-email":
         navigator.clipboard?.writeText(a.email).then(
@@ -307,26 +310,24 @@ export function CommandMenu({
             key="commands"
             className="fixed inset-0 z-(--z-overlay) flex items-start justify-center px-4 pt-[min(18vh,160px)]"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
+            animate={{ opacity: 1, transition: { duration: DUR.micro, ease: EASE.out } }}
+            exit={{ opacity: 0, transition: { duration: exit(DUR.micro), ease: EASE.exit } }}
             onMouseDown={(e) => {
               if (e.target === e.currentTarget) close();
             }}
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-bg/70 backdrop-blur-sm"
+              className="pointer-events-none absolute inset-0 bg-bg/70"
             />
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-label={t("dialog")}
-              className="relative w-full max-w-[560px] overflow-hidden rounded-(--radius-card) border border-border bg-surface shadow-[0_24px_80px_-24px_color-mix(in_oklab,var(--accent)_45%,transparent)]"
+              className="relative w-full max-w-[560px] overflow-hidden rounded-(--radius-card) border border-border bg-surface shadow-(--shadow-pop)"
               initial={{ scale: 0.97, y: -6 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.98, y: -4 }}
-              transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              animate={{ scale: 1, y: 0, transition: { duration: DUR.micro, ease: EASE.out } }}
+              exit={{ scale: 0.98, y: -4, transition: { duration: exit(DUR.micro), ease: EASE.exit } }}
               onKeyDown={onKeyDown}
             >
               <div className="flex items-center gap-3 border-b border-border px-4">
@@ -394,10 +395,13 @@ export function CommandMenu({
                         onMouseMove={() => i !== current && setActive(i)}
                         onClick={() => runAt(i)}
                         className={cn(
-                          "mx-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 transition-colors duration-150",
-                          i === current ? "bg-surface-deep text-fg" : "text-muted",
+                          "relative isolate mx-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 transition-colors duration-(--dur-micro)",
+                          i === current ? "text-fg" : "text-muted",
                         )}
                       >
+                        {i === current && (
+                          <motion.span aria-hidden layoutId="cmd-highlight" transition={T.slide} className="absolute inset-0 -z-10 rounded-xl bg-surface-deep" />
+                        )}
                         {c.icon}
                         <span className="flex-1 truncate">{c.label}</span>
                         {c.hint && (

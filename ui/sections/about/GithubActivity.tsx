@@ -2,13 +2,13 @@ import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { getContributions } from "@/lib/github";
 import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/ui/motion/RevealWords";
+import { Eyebrow } from "@/ui/motion/text";
 
-// Low → high: the page, dark red, red, the red tint
-const LEVEL = ["bg-surface/70", "bg-surface-deep", "bg-accent/60", "bg-accent", "bg-accent-text"] as const;
+// Low → high: neutral greys up to full text colour (red stays for accents)
+const LEVEL = ["bg-surface-deep", "bg-fg/20", "bg-fg/40", "bg-fg/65", "bg-fg"] as const;
 
 /**
- * A year of GitHub contributions in the site's reds. Fetched on the server
+ * A year of GitHub contributions, in neutral greys. Fetched on the server
  * (the token never reaches the browser), cached for a day; if it can't be
  * loaded, the section isn't shown at all.
  */
@@ -22,7 +22,7 @@ export async function GithubActivity({ login, href }: { login: string; href: str
     <section aria-labelledby="github-title" className="shell py-(--section-y)">
       <Eyebrow>{t("github.label")}</Eyebrow>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
-        <h2 id="github-title" data-reveal className="text-h2">
+        <h2 id="github-title" className="text-h2">
           {t("github.contributions", { count })}
         </h2>
         <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-semibold">
@@ -33,10 +33,11 @@ export async function GithubActivity({ login, href }: { login: string; href: str
           <span className="sr-only">{t("common.newTab")}</span>
         </a>
       </div>
-      <div data-reveal className="mt-10 overflow-x-auto pb-2" role="img" aria-label={t("github.imgLabel", { count })}>
+      {/* The cells fill in a diagonal wave, column by column (~600ms) */}
+      <div data-wave className="mt-10 overflow-x-auto pb-2" role="img" aria-label={t("github.imgLabel", { count })}>
         <div className="flex w-max gap-[3px]">
           {data.weeks.map((week, i) => (
-            <div key={i} className="flex flex-col gap-[3px]">
+            <div key={i} data-col className="flex flex-col gap-[3px]">
               {week.map((d) => (
                 <span key={d.date} title={`${d.count} · ${d.date}`} className={cn("size-[11px] rounded-[3px]", LEVEL[d.level])} />
               ))}

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { site } from "@/data/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import { openCommands } from "@/lib/commands";
-import { EASE_IN, EASE_OUT } from "@/lib/motion";
+import { DUR, EASE, exit } from "@/lib/motion";
 import { cn, isActive, pad } from "@/lib/utils";
 import { LanguageSwitcher } from "@/ui/layout/LanguageSwitcher";
 import { ThemeToggle } from "@/ui/layout/ThemeToggle";
@@ -21,17 +21,19 @@ type Props = {
   onNavigate: () => void;
 };
 
+/** Each link rises out of its own mask, 50ms apart; closing is the reverse, faster */
 const word = {
-  hidden: { opacity: 0, y: 28, filter: "blur(12px)" },
-  shown: (i: number) => ({ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: EASE_OUT, delay: 0.08 + i * 0.05 } }),
-  gone: { opacity: 0, transition: { duration: 0.18, ease: EASE_IN } },
+  hidden: { y: "110%" },
+  shown: (i: number) => ({ y: "0%", transition: { duration: DUR.large, ease: EASE.out, delay: 0.06 + i * 0.05 } }),
+  gone: (i: number) => ({ y: "110%", transition: { duration: exit(DUR.small), ease: EASE.exit, delay: i * 0.015 } }),
 };
 
 /**
- * Full-screen phone menu under the header. The screen goes black, a red
- * light rises at the bottom and the pages resolve one by one, blur to
- * sharp. Locks scrolling, traps focus between the X and the menu, closes
- * on Esc. Reduced motion: a plain fade.
+ * Full-screen phone menu under the header (Motion). The background fades
+ * in and the pages rise out of masks one by one (50ms apart); closing is
+ * the reverse, faster (250ms). Stops Lenis and locks scrolling while open,
+ * traps focus between the X and the menu, closes on Esc. Reduced motion:
+ * a plain fade.
  */
 export function MobileMenu({ open, toggleRef, onClose, onNavigate }: Props) {
   const pathname = usePathname();
@@ -73,7 +75,9 @@ export function MobileMenu({ open, toggleRef, onClose, onNavigate }: Props) {
     };
   }, [open, onClose, lenis, toggleRef]);
 
-  const links = [{ key: "home", href: "/" } as const, ...site.nav, { key: "resume", href: "/resume" } as const];
+  // Journey sits right after About here (the header keeps it out to stay minimal)
+  const nav = site.nav.flatMap((n) => (n.key === "about" ? [n, { key: "journey", href: "/journey" } as const] : [n]));
+  const links = [{ key: "home", href: "/" } as const, ...nav, { key: "resume", href: "/resume" } as const];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -86,29 +90,24 @@ export function MobileMenu({ open, toggleRef, onClose, onNavigate }: Props) {
             aria-modal="true"
             aria-label={t("nav.mobile")}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.3, ease: EASE_OUT } }}
-            exit={{ opacity: 0, transition: { duration: 0.22, ease: EASE_IN } }}
-            className="fixed inset-0 z-[calc(var(--z-nav)-1)] flex flex-col overflow-y-auto bg-bg px-(--page-x) pt-[calc(var(--nav-h)+2rem)] pb-8 lg:hidden"
+            animate={{ opacity: 1, transition: { duration: DUR.small, ease: EASE.out } }}
+            exit={{ opacity: 0, transition: { duration: DUR.small, ease: EASE.exit, delay: 0.08 } }}
+            className="fixed inset-0 z-[calc(var(--z-nav)-1)] flex flex-col overflow-y-auto bg-bg px-(--page-x) pt-[calc(var(--nav-h)+2rem)] pb-8 lg:hidden [@media(max-height:700px)]:pt-[calc(var(--nav-h)+1rem)] [@media(max-height:700px)]:pb-6"
           >
-            <motion.div
-              aria-hidden
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1, transition: { duration: 1.2, ease: EASE_OUT } }}
-              className="pointer-events-none absolute -bottom-1/2 left-1/2 -z-10 aspect-square w-[160vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),var(--glow-soft)_55%,transparent)]"
-            />
 
             <nav aria-label={t("nav.mobile")}>
               <ul className="flex flex-col gap-1">
                 {links.map((item, i) => {
                   const current = item.href === "/" ? pathname === "/" : isActive(pathname, item.href);
                   return (
-                    <motion.li key={item.href} custom={i} variants={word} initial="hidden" animate="shown" exit="gone">
+                    <li key={item.href} className="overflow-hidden">
+                      <motion.div custom={i} variants={word} initial="hidden" animate="shown" exit="gone">
                       <Link
                         href={item.href}
                         onNavigate={onNavigate}
                         aria-current={current ? "page" : undefined}
                         className={cn(
-                          "flex min-h-14 items-baseline gap-4 font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em] transition-colors duration-200 [&:lang(km)]:tracking-normal",
+                          "menu-link flex min-h-14 items-baseline gap-4 font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em] transition-colors duration-(--dur-small) [&:lang(km)]:tracking-normal",
                           current ? "text-fg" : "text-muted hover:text-fg",
                         )}
                       >
@@ -117,7 +116,8 @@ export function MobileMenu({ open, toggleRef, onClose, onNavigate }: Props) {
                         </span>
                         {t(`common.${item.key}`)}
                       </Link>
-                    </motion.li>
+                      </motion.div>
+                    </li>
                   );
                 })}
               </ul>
@@ -125,9 +125,9 @@ export function MobileMenu({ open, toggleRef, onClose, onNavigate }: Props) {
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT, delay: 0.45 } }}
-              exit={{ opacity: 0, transition: { duration: 0.15 } }}
-              className="mt-auto flex items-center gap-2 pt-10"
+              animate={{ opacity: 1, y: 0, transition: { duration: DUR.medium, ease: EASE.out, delay: 0.4 } }}
+              exit={{ opacity: 0, transition: { duration: DUR.micro, ease: EASE.exit } }}
+              className="mt-auto flex items-center gap-2 pt-10 [@media(max-height:700px)]:pt-5"
             >
               <LanguageSwitcher place="menu" onSwitch={onNavigate} />
               <ThemeToggle />

@@ -55,8 +55,8 @@ const timelineData: TimelineData[] = [
     title: same("NexHire"),
     org: same("[TODO: solo or team]"),
     description: {
-      en: "A Full-Stack job platform: separate dashboards for employers and job seekers, real-time messaging, Google sign-in and an admin panel.",
-      km: "វេទិកាការងារ Full-Stack៖ ផ្ទាំងគ្រប់គ្រងដាច់ដោយឡែកសម្រាប់និយោជក និងអ្នកស្វែងរកការងារ ការផ្ញើសារភ្លាមៗ ការចូលប្រើដោយគណនី Google និងផ្ទាំងអ្នកគ្រប់គ្រង។",
+      en: "A full-stack job platform: separate dashboards for employers and job seekers, real-time messaging, Google sign-in and an admin panel.",
+      km: "វេទិកាការងារ full-stack៖ ផ្ទាំងគ្រប់គ្រងដាច់ដោយឡែកសម្រាប់និយោជក និងអ្នកស្វែងរកការងារ ការផ្ញើសារភ្លាមៗ ការចូលប្រើដោយគណនី Google និងផ្ទាំងអ្នកគ្រប់គ្រង។",
     },
     href: "/work/nexhire",
   },

@@ -10,11 +10,13 @@ import { RouteScroll } from "@/ui/layout/RouteScroll";
 import { SmoothScroll } from "@/ui/providers/SmoothScroll";
 import { CommandMenuLoader } from "@/ui/layout/CommandMenuLoader";
 import { InlineScript } from "@/ui/primitives/InlineScript";
+import { RevealObserver } from "@/ui/motion/RevealObserver";
 import { Toaster } from "@/ui/primitives/Toaster";
 import { displayName, site } from "@/data/site";
 import { isLocale, routing } from "@/i18n/routing";
 import { alternates } from "@/lib/seo";
 import { THEME_COLORS, themeScript } from "@/lib/theme";
+import { heroIntroScript } from "@/ui/sections/home/hero-intro";
 import "../globals.css";
 
 // Display, headings and labels
@@ -69,11 +71,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <head>
         <meta name="theme-color" content={THEME_COLORS.dark} suppressHydrationWarning />
         <InlineScript html={themeScript} />
+        <InlineScript html={heroIntroScript} />
       </head>
       <body>
         <NextIntlClientProvider>
           <SmoothScroll>
             <RouteScroll />
+            <RevealObserver />
             <SkipLink />
             <Header />
             <main id="content" tabIndex={-1}>

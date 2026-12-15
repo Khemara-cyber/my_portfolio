@@ -3,13 +3,14 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, CircleAlert } from "lucide-react";
-import { DURATION, EASE_IN, EASE_OUT } from "@/lib/motion";
+import { DUR, EASE, exit } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
  * Toasts: `toast("Email copied")` from anywhere on the client.
- * They slide up 16px and fade in (300ms), stack newest at the bottom,
- * and leave after 2.5s, faster than they came (200ms). At most three.
+ * They slide up 16px and fade in (DUR.small), stack newest at the bottom,
+ * and leave after 2.5s (or `lifetime` ms), faster than they came. At most
+ * three.
  * Announced politely to screen readers. Reduced motion: fade only.
  */
 type Toast = { id: number; text: string; tone: "success" | "error" };
@@ -26,14 +27,14 @@ const EMPTY: Toast[] = [];
 
 const LIFETIME = 2500;
 
-export function toast(text: string, tone: Toast["tone"] = "success") {
+export function toast(text: string, tone: Toast["tone"] = "success", lifetime = LIFETIME) {
   const id = nextId++;
   items = [...items.filter((t) => t.text !== text), { id, text, tone }].slice(-3);
   emit();
   window.setTimeout(() => {
     items = items.filter((t) => t.id !== id);
     emit();
-  }, LIFETIME);
+  }, lifetime);
 }
 
 export function Toaster() {
@@ -54,8 +55,8 @@ export function Toaster() {
             key={t.id}
             layout={!reduced}
             initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: DURATION.ui, ease: EASE_OUT } }}
-            exit={{ opacity: 0, y: reduced ? 0 : 8, transition: { duration: DURATION.fast, ease: EASE_IN } }}
+            animate={{ opacity: 1, y: 0, transition: { duration: DUR.small, ease: EASE.out } }}
+            exit={{ opacity: 0, y: reduced ? 0 : 8, transition: { duration: exit(DUR.small), ease: EASE.exit } }}
             className={cn(
               "flex items-center gap-3 rounded-full border border-border bg-surface px-5 py-3 text-ui font-medium text-fg shadow-(--shadow-pop)",
             )}

@@ -4,23 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 
 /**
- * Drives a live demo as a loop of timed steps.
+ * Drives a live demo as a sequence of timed steps, played once.
  *
- * - Plays only while the demo is on screen and the tab is visible; pausing
- *   clears the pending timer, so nothing runs off-screen.
- * - Resumes from the step it paused on.
+ * - Starts when the demo is on screen and runs only while it stays on
+ *   screen and the tab is visible; pausing clears the pending timer, so
+ *   nothing runs off-screen. It resumes from the step it paused on.
+ * - Stops on the last step and stays there (no loop, no replay).
  * - Reduced motion: never plays and reports the final step (the "finished"
  *   frame), so the demo shows a complete, static screen.
  *
- * `durations[i]` is how long step i holds before the next one.
+ * `durations[i]` is how long step i holds before the next one (the last
+ * value is ignored: the last step holds).
  */
 export function useDemo(durations: readonly number[]) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.4 });
+  const inView = useInView(ref, { amount: 0.5 });
   const reduced = useReducedMotion() ?? false;
   const [docVisible, setDocVisible] = useState(true);
   const [step, setStep] = useState(0);
-  const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
     const sync = () => setDocVisible(document.visibilityState === "visible");
@@ -28,23 +29,17 @@ export function useDemo(durations: readonly number[]) {
     return () => document.removeEventListener("visibilitychange", sync);
   }, []);
 
-  const playing = inView && docVisible && !reduced;
   const last = durations.length - 1;
+  const done = step >= last;
+  const playing = inView && docVisible && !reduced;
 
   useEffect(() => {
-    if (!playing) return;
-    const id = window.setTimeout(() => {
-      if (step >= last) {
-        setCycle((c) => c + 1);
-        setStep(0);
-      } else {
-        setStep(step + 1);
-      }
-    }, durations[step]);
+    if (!playing || done) return;
+    const id = window.setTimeout(() => setStep(step + 1), durations[step]);
     return () => window.clearTimeout(id);
-  }, [playing, step, durations, last]);
+  }, [playing, done, step, durations]);
 
-  return { ref, step: reduced ? last : step, cycle, playing, reduced };
+  return { ref, step: reduced ? last : step, playing, reduced };
 }
 
 /** Calls `tick` every `ms` while `active`; stops cleanly when paused. */

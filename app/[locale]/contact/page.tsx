@@ -30,11 +30,11 @@ export default async function ContactPage() {
   const replyTime = filled(s.availability.replyTime);
 
   const rows: { term: string; body: React.ReactNode }[] = [
-    ...(publicEmail ? [{ term: t("contact.email"), body: <CopyEmail email={publicEmail} className="text-h3 font-display" /> }] : []),
+    ...(publicEmail ? [{ term: t("contact.email"), body: <CopyEmail email={publicEmail} className="font-display text-[clamp(1.0625rem,4.6vw,1.75rem)] font-semibold tracking-[-0.01em]" /> }] : []),
     {
       term: t("contact.phone"),
       body: (
-        <a href={site.phone.href} lang="en" className="text-h3 inline-flex min-h-11 items-center font-display">
+        <a href={site.phone.href} lang="en" className="inline-flex min-h-11 items-center font-display text-[clamp(1.0625rem,4.6vw,1.75rem)] font-semibold tracking-[-0.01em] whitespace-nowrap">
           <span className="link-draw">{site.phone.display}</span>
         </a>
       ),
@@ -72,7 +72,7 @@ export default async function ContactPage() {
       <div className="shell grid gap-20 pt-16 pb-(--section-y) md:pt-24 lg:grid-cols-12 lg:gap-10">
         <dl className="flex flex-col gap-10 lg:col-span-5">
           {rows.map((r) => (
-            <div key={r.term} data-reveal>
+            <div key={r.term}>
               <dt className="text-label text-muted">{r.term}</dt>
               <dd className="mt-3">{r.body}</dd>
             </div>

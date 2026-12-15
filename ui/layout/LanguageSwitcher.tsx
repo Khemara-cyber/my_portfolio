@@ -6,14 +6,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { rememberLocale } from "@/lib/locale-client";
+import { DUR, T } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /** One half of the pill (and the thumb's travel), in px */
 const HALF = 40;
-/** Duration-based spring: predictable, and it picks up speed mid-flight if re-targeted */
-const SLIDE = { type: "spring", duration: 0.25, bounce: 0.15 } as const;
 /** The page changes this long after the last click (lets the slide finish first) */
-const SETTLE = 250;
+const SETTLE = DUR.small * 1000;
 /** Passed to the navigation so the page crossfade and morphs sit this one out */
 export const LANG_SWITCH = "lang-switch";
 /** Which toggle was used, so focus can return to it after the page re-renders */
@@ -44,16 +43,17 @@ let requested: Locale | null = null;
 let timer: number | undefined;
 
 /**
- * One pill toggle, "EN | KH", with a purple thumb behind the active language.
+ * One pill toggle, "EN | KH", with a red thumb behind the active language.
  *
- * Every click counts, however fast: the thumb and labels flip at once and
- * the thumb springs to its new side (re-targeting smoothly mid-slide). The
+ * Every click counts, however fast: the labels flip at once and the thumb
+ * slides to its new side (DUR.small, inOut; re-targeting smoothly
+ * mid-slide). The
  * page itself changes 250ms after the LAST click, to whichever language the
  * toggle ends on, so a quick run of clicks never fights the router.
  * Changing language re-mounts the layout; the new toggle draws its thumb in
  * place, with no animation. The other language's page is prefetched on hover
  * or focus. Scroll position is kept and focus returns to the toggle.
- * Reduced motion: no slide or stretch.
+ * Reduced motion: no slide.
  * role="switch": checked = Khmer. The choice is saved in NEXT_LOCALE.
  */
 export function LanguageSwitcher({
@@ -79,8 +79,6 @@ export function LanguageSwitcher({
 
   // The thumb, set only here so it is right whether or not the toggle re-mounts
   const x = useMotionValue((wanted ?? current) === "km" ? HALF : 0);
-  const scaleX = useMotionValue(1);
-  const originX = useMotionValue(0);
 
   // The page is now in `current`: settle the thumb there, and give focus back
   // to the toggle that was used (it was re-mounted).
@@ -88,11 +86,10 @@ export function LanguageSwitcher({
     if (requested === current) requested = null;
     if (wanted === current && timer === undefined) setWanted(null);
     x.jump((wanted ?? current) === "km" ? HALF : 0);
-    scaleX.jump(1);
     if (sessionStorage.getItem(FOCUS_KEY) !== place) return;
     sessionStorage.removeItem(FOCUS_KEY);
     if (button.current?.checkVisibility()) button.current.focus({ preventScroll: true });
-  }, [current, place, x, scaleX]);
+  }, [current, place, x]);
 
   const prefetch = () => router.prefetch(pathname, { locale: current === "km" ? "en" : "km" });
 
@@ -119,14 +116,8 @@ export function LanguageSwitcher({
     const next = !km;
     setWanted(next ? "km" : "en");
 
-    if (reduced) {
-      x.jump(next ? HALF : 0);
-    } else {
-      // Springs from wherever the thumb is now; stretches from the side it leaves
-      originX.jump(next ? 0 : 1);
-      animate(x, next ? HALF : 0, SLIDE);
-      animate(scaleX, [scaleX.get(), 1.2, 1], { duration: 0.25, times: [0, 0.4, 1], ease: "easeInOut" });
-    }
+    if (reduced) x.jump(next ? HALF : 0);
+    else animate(x, next ? HALF : 0, T.slide);
 
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
@@ -135,7 +126,7 @@ export function LanguageSwitcher({
     }, reduced ? 0 : SETTLE);
   };
 
-  const label = "relative z-10 flex w-10 items-center justify-center text-micro font-semibold tracking-[0.08em] transition-colors duration-200";
+  const label = "relative z-10 flex w-10 items-center justify-center text-micro font-semibold tracking-[0.08em] transition-colors duration-(--dur-small)";
 
   return (
     <button
@@ -152,15 +143,15 @@ export function LanguageSwitcher({
         // 36px pill; the ::before stretches the hit area to 44px
         "relative inline-flex h-10 shrink-0 touch-manipulation items-stretch rounded-full border border-border bg-[color-mix(in_oklab,var(--surface)_55%,transparent)] p-[3px] select-none",
         "before:absolute before:-inset-y-1 before:inset-x-0 before:content-['']",
-        "transition-colors duration-200 hover:border-border-strong",
+        "transition-colors duration-(--dur-small) hover:border-border-strong",
         className,
       )}
     >
       <motion.span
         aria-hidden
         initial={false}
-        style={{ x, scaleX, originX }}
-        className="absolute inset-y-[3px] left-[3px] w-10 rounded-full bg-accent will-change-transform"
+        style={{ x }}
+        className="absolute inset-y-[3px] left-[3px] w-10 rounded-full bg-accent"
       />
       <span aria-hidden lang="en" className={cn(label, km ? "text-muted" : "text-on-accent")}>
         EN

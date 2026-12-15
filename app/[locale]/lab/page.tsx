@@ -2,16 +2,15 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ArrowUpRight, Star } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getProjects } from "@/data/projects";
-import { activeSocials } from "@/data/site";
-import { Link } from "@/i18n/navigation";
+import { activeSocials, labRepos } from "@/data/site";
 import { isLocale, type Locale } from "@/i18n/routing";
 import { getRepos } from "@/lib/github";
 import { alternates } from "@/lib/seo";
 import { pad } from "@/lib/utils";
-import { ProjectPreview } from "@/ui/demos/ProjectPreview";
-import { Eyebrow, RevealWords } from "@/ui/motion/RevealWords";
+import { Eyebrow } from "@/ui/motion/text";
+import { RevealText } from "@/ui/motion/RevealText";
 import { PageHead } from "@/ui/sections/PageHead";
+import { GithubActivity } from "@/ui/sections/about/GithubActivity";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/lab">): Promise<Metadata> {
   const { locale } = await params;
@@ -20,9 +19,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/lab">): 
   return { title: t("labTitle"), description: t("labDescription"), alternates: alternates(locale, "/lab") };
 }
 
-/** Latest public repositories; left out if GitHub can't be reached. */
+/** Chosen public repositories (data/site.ts → labRepos); left out if GitHub can't be reached. */
 async function Repos({ login, href }: { login: string; href: string }) {
-  const repos = await getRepos(login);
+  const repos = await getRepos(login, labRepos);
   if (!repos) return null;
   const t = await getTranslations();
   const locale = (await getLocale()) as Locale;
@@ -32,27 +31,27 @@ async function Repos({ login, href }: { login: string; href: string }) {
     <section aria-labelledby="repos-title" className="shell py-(--section-y)">
       <Eyebrow>{t("labPage.reposLabel")}</Eyebrow>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-        <RevealWords id="repos-title" lang={locale} text={t("labPage.reposTitle")} className="text-h1" />
+        <RevealText id="repos-title" lang={locale} text={t("labPage.reposTitle")} className="text-h1" />
         <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-semibold">
           <span className="link-draw">{t("labPage.viewAll")}</span>
           <ArrowUpRight aria-hidden strokeWidth={2} className="size-4 text-accent-text" />
           <span className="sr-only">{t("common.newTab")}</span>
         </a>
       </div>
-      <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal="fade" className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {repos.map((r) => (
-          <li key={r.url} data-reveal>
+          <li key={r.url}>
             <a
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-[var(--radius-card)] bg-surface p-7 transition-[background-color,box-shadow] duration-300 hover:bg-surface-deep hover:shadow-[0_30px_80px_-40px_var(--glow)]"
+              className="group flex h-full flex-col rounded-[var(--radius-card)] border border-border bg-surface p-7 transition-[border-color,translate] duration-(--dur-small) ease-out hover:-translate-y-0.5 hover:border-border-strong"
             >
               <span className="flex items-start justify-between gap-4">
                 <span lang="en" className="font-display text-xl font-semibold tracking-[-0.02em] break-all">
                   {r.name}
                 </span>
-                <ArrowUpRight aria-hidden strokeWidth={2} className="size-5 shrink-0 text-accent-text transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight aria-hidden strokeWidth={2} className="size-5 shrink-0 text-accent-text transition-transform duration-(--dur-small) group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
               {r.description && (
                 <span lang="en" className="mt-3 text-body text-muted">
@@ -78,12 +77,11 @@ async function Repos({ login, href }: { login: string; href: string }) {
   );
 }
 
-/** Lab: how this site itself was built, each project running, my latest code. */
+/** Lab: how this site itself was built, my GitHub activity, chosen repositories. */
 export default async function LabPage() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations();
   const notes = t.raw("labPage.site") as { title: string; text: string }[];
-  const projects = getProjects(locale);
   const github = activeSocials.find((x) => x.label === "GitHub");
 
   return (
@@ -92,10 +90,10 @@ export default async function LabPage() {
 
       <section aria-labelledby="site-title" className="shell py-[clamp(6rem,12vw,10rem)]">
         <Eyebrow>{t("labPage.siteLabel")}</Eyebrow>
-        <RevealWords id="site-title" lang={locale} text={t("labPage.siteTitle")} className="text-h1 mt-5 max-w-[16ch]" />
-        <ol className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <RevealText id="site-title" lang={locale} text={t("labPage.siteTitle")} className="text-h1 mt-5 max-w-[16ch]" />
+        <ol data-reveal="fade" className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {notes.map((n, i) => (
-            <li key={n.title} data-reveal>
+            <li key={n.title}>
               <span aria-hidden className="text-label text-accent-text">
                 {pad(i + 1)}
               </span>
@@ -110,30 +108,11 @@ export default async function LabPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="demos-title" className="shell py-(--section-y)">
-        <Eyebrow>{t("labPage.demosLabel")}</Eyebrow>
-        <RevealWords id="demos-title" lang={locale} text={t("labPage.demosTitle")} className="text-h1 mt-5 max-w-[16ch]" />
-        <p data-reveal className="text-lead mt-6 max-w-[52ch] text-muted">
-          {t("labPage.demosIntro")}
-        </p>
-        <ul className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {projects.map((p) => (
-            <li key={p.slug} data-reveal>
-              <Link href={`/work/${p.slug}`} className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-surface transition-shadow duration-500 group-hover:shadow-[0_30px_80px_-40px_var(--glow)]">
-                  <ProjectPreview slug={p.slug} media={p.cover} sizes="(min-width: 1024px) 400px, 100vw" />
-                </div>
-                <span className="mt-4 flex items-baseline justify-between gap-4">
-                  <span lang="en" className="text-h3 transition-colors duration-200 group-hover:text-accent-text">
-                    {p.name}
-                  </span>
-                  <span className="text-label text-muted">{t("labPage.demosNote")}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {github && (
+        <Suspense fallback={null}>
+          <GithubActivity login={github.href.replace(/\/$/, "").split("/").pop() ?? ""} href={github.href} />
+        </Suspense>
+      )}
 
       {github && (
         <Suspense fallback={null}>

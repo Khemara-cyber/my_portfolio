@@ -1,0 +1,117 @@
+/* Stack page: the isometric plates and the flow diagram. Tokens only. */
+
+/* Isometric (no perspective): the whole stack is tilted back and turned */
+.scene {
+  position: relative;
+  width: min(34vw, 460px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(55deg) rotateZ(-45deg);
+  /* the tilt pushes the stack up; bring it back to the middle */
+  translate: 0 12%;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 6%;
+  border: 1px solid var(--border-strong);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--text) 5%, transparent), transparent 60%),
+    var(--surface-deep);
+  /* GSAP moves it (translateZ) and fades it: nothing else changes. No
+     will-change: the 3D transform gives it its own layer while it moves */
+  backface-visibility: hidden;
+  container-type: inline-size;
+}
+
+/* The active layer's thin red edge: drawn once, only its opacity changes */
+.edge {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in oklab, var(--accent) 80%, transparent);
+  box-shadow: 0 0 26px -6px color-mix(in oklab, var(--accent) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The layer's name, set large and outlined across the plate */
+.engraving {
+  position: absolute;
+  left: 7%;
+  bottom: 5%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15cqw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--text) 30%, transparent);
+  white-space: nowrap;
+}
+.engraving:lang(km) {
+  letter-spacing: 0;
+  font-size: 12cqw;
+}
+
+/* The tools, laid flat on the plate */
+.logos {
+  position: absolute;
+  top: 9%;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6cqw;
+}
+.logo {
+  width: 11cqw;
+  aspect-ratio: 1;
+  color: color-mix(in oklab, var(--text) 85%, transparent);
+  transition: color 0.4s var(--ease-out);
+}
+
+/* ── Flow diagram ─────────────────────────────────────────── */
+.node rect {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  transition:
+    fill 0.25s ease-out,
+    stroke 0.25s ease-out;
+}
+.node.lit rect {
+  fill: var(--surface-deep);
+  stroke: var(--text);
+}
+.node text {
+  fill: var(--text);
+  font-family: var(--font-display);
+}
+.node .caption {
+  fill: var(--muted);
+  font-family: var(--font-sans);
+}
+.wire {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+.frame {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 5 6;
+  opacity: 0.7;
+}
+.frameLabel {
+  fill: var(--muted);
+  font-family: var(--font-sans);
+}
+.dot {
+  fill: var(--accent-text);
+}
+.dotHalo {
+  fill: var(--accent);
+  opacity: 0.35;
+}

@@ -118,10 +118,7 @@
     "intro": "{count} projects, each built around a real problem: hiring, running exams and finding Cambodian crafts online.",
     "all": "All projects",
     "title": "Things I’ve built",
-    "filterLabel": "Filter by technology",
-    "label": "Work",
-    "empty": "No projects use that yet.",
-    "showing": "{count} of {total} projects"
+    "label": "Work"
   },
   "caseStudy": {
     "backHome": "Back to home",
@@ -136,16 +133,16 @@
     "problem": "The problem",
     "built": "What I built",
     "myRole": "My role",
-    "result": "Result",
-    "learned": "What I learned",
-    "screenshots": "Screenshots",
     "liveSite": "Visit live site",
     "source": "View source code",
     "nextProject": "Next project",
-    "overview": "Overview",
-    "approach": "Approach",
-    "features": "Features",
-    "label": "Case study"
+    "label": "Case study",
+    "decisions": "Key decisions",
+    "why": "Why:",
+    "challenges": "Challenges and how I solved them",
+    "how": "How:",
+    "resultLearned": "Result and what I learned",
+    "screens": "Screens"
   },
   "lightbox": {
     "viewer": "Image viewer",
@@ -281,8 +278,32 @@
     "label": "Stack",
     "title": "The tools behind the work.",
     "intro": "What I reach for at each layer of a product, and why it’s there.",
-    "toolboxLabel": "Toolbox",
-    "toolboxTitle": "Grouped by what they’re for."
+    "titleLines": [
+      "The tools behind",
+      "the work."
+    ],
+    "layersTitle": "Four layers, one product",
+    "usedIn": "Used in",
+    "toolsTitle": "Every tool, and where I used it.",
+    "flowTitle": "How the pieces connect.",
+    "flowIntro": "One request, from the browser to the database and back.",
+    "flow": {
+      "browser": "Browser",
+      "nextjs": "Next.js",
+      "appRouter": "App Router",
+      "actions": "Server Actions",
+      "handlers": "Route Handlers",
+      "drizzle": "Drizzle ORM",
+      "postgres": "PostgreSQL",
+      "neon": "on Neon",
+      "cloudinary": "Cloudinary",
+      "media": "Images and files",
+      "vercel": "Deployed on Vercel",
+      "request": "Request",
+      "response": "Response"
+    },
+    "flowAlt": "Diagram: a request goes from the browser to Next.js (App Router), then to Server Actions and Route Handlers, through Drizzle ORM to PostgreSQL on Neon, and the response comes back the same way. Images and files go to Cloudinary. Next.js, the server code and Drizzle are deployed on Vercel.",
+    "alsoTitle": "Also built with"
   },
   "journeyPage": {
     "label": "Journey",
@@ -300,9 +321,6 @@
     "label": "Lab",
     "title": "Experiments, in the open.",
     "intro": "The small things I build to learn, and the code behind them.",
-    "demosLabel": "Live",
-    "demosTitle": "Each project, running.",
-    "demosIntro": "Every project’s main screen, rebuilt in code to play right here in the browser.",
     "reposLabel": "GitHub",
     "reposTitle": "Latest public code.",
     "updated": "Updated {date}",
@@ -335,8 +353,7 @@
         "title": "One source for the résumé",
         "text": "The résumé page and the PDF are generated from the same data file."
       }
-    ],
-    "demosNote": "Recreated in code"
+    ]
   },
   "resumePage": {
     "label": "Résumé",
@@ -350,6 +367,7 @@
     "languages": "Languages",
     "experience": "Experience",
     "awards": "Awards",
-    "englishOnly": "The résumé is written in English."
+    "englishOnly": "The résumé is written in English.",
+    "downloading": "Downloading…"
   }
 }

@@ -137,3 +137,9 @@ export const displayName = (locale: Locale) => (locale === "km" ? site.nameKm : 
 export const activeSocials = site.socials.filter(
   (s): s is Social & { href: string } => s.href !== null,
 );
+
+/**
+ * The repositories shown on /lab, in this order. Edit freely: names of
+ * public repos on my GitHub account. Any that can't be loaded are skipped.
+ */
+export const labRepos = ["nexhire", "khmer-craft", "game-arena-mobile-app", "cert-chain", "face-anti-spoofing", "sketch-to-photo"];

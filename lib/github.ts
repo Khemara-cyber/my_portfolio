@@ -51,31 +51,34 @@ export async function getContributions(login: string): Promise<Contributions | n
 
 export type Repo = { name: string; description: string | null; url: string; language: string | null; stars: number; pushedAt: string };
 
+type RepoJson = { name: string; description: string | null; html_url: string; language: string | null; stargazers_count: number; pushed_at: string; private: boolean };
+
 /**
- * My most recently pushed public repositories (not forks), for /lab.
- * Public data, so no token is needed (one is used if set, for a higher
- * rate limit). 5-second timeout, cached for a day; null on any failure,
- * and the section is left out.
+ * The public repositories named in `names` (data/site.ts → labRepos), in
+ * that order, for /lab. Public data, so no token is needed (one is used if
+ * set, for a higher rate limit). 5-second timeout per request, cached for
+ * a day. A repo that can't be loaded is skipped; null if none load, and
+ * the section is left out.
  */
-export async function getRepos(login: string, limit = 6): Promise<Repo[] | null> {
+export async function getRepos(login: string, names: string[]): Promise<Repo[] | null> {
   "use cache";
   cacheLife("days");
 
   const token = process.env.GITHUB_TOKEN;
-  try {
-    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(login)}/repos?sort=pushed&per_page=30&type=owner`, {
-      headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return null;
-    const json: { name: string; description: string | null; html_url: string; language: string | null; stargazers_count: number; pushed_at: string; fork: boolean; private: boolean }[] =
-      await res.json();
-    const repos = json
-      .filter((r) => !r.fork && !r.private && r.name.toLowerCase() !== login.toLowerCase())
-      .slice(0, limit)
-      .map((r) => ({ name: r.name, description: r.description, url: r.html_url, language: r.language, stars: r.stargazers_count, pushedAt: r.pushed_at }));
-    return repos.length ? repos : null;
-  } catch {
-    return null;
-  }
+  const one = async (name: string): Promise<Repo | null> => {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(login)}/${encodeURIComponent(name)}`, {
+        headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!res.ok) return null;
+      const r: RepoJson = await res.json();
+      if (r.private) return null;
+      return { name: r.name, description: r.description, url: r.html_url, language: r.language, stars: r.stargazers_count, pushedAt: r.pushed_at };
+    } catch {
+      return null;
+    }
+  };
+  const repos = (await Promise.all(names.map(one))).filter((r): r is Repo => r !== null);
+  return repos.length ? repos : null;
 }
