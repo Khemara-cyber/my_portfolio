@@ -8,9 +8,9 @@ import { filled } from "../lib/content";
 import { localize, same, type L, type Locale } from "./l10n";
 
 /** `key` is the label in messages/*.json (common.work, …) */
-export type NavItem = { key: "work" | "about" | "stack" | "lab" | "contact"; href: string };
+type NavItem = { key: "work" | "about" | "stack" | "lab" | "contact"; href: string };
 
-export type SocialNetwork = "Facebook" | "Instagram" | "Telegram" | "LinkedIn" | "GitHub";
+type SocialNetwork = "Facebook" | "Instagram" | "Telegram" | "LinkedIn" | "GitHub";
 
 export type Social = {
   label: SocialNetwork;
@@ -43,7 +43,6 @@ export type SiteConfig = {
   cv: { href: string; fileName: string; isPlaceholder: boolean };
   socials: Social[];
   nav: NavItem[];
-  copyrightYear: number;
 };
 
 export const site: SiteConfig = {
@@ -96,7 +95,6 @@ export const site: SiteConfig = {
     { key: "lab", href: "/lab" },
     { key: "contact", href: "/contact" },
   ],
-  copyrightYear: 2026,
 };
 
 /** Socials that actually have a link. */
@@ -107,7 +105,7 @@ export const publicEmail = filled(site.email);
  * Attributes for every résumé link: saves as Srun-Chankhemara-CV.pdf, and
  * where a browser ignores `download` (most phones) it opens in a new tab.
  */
-export const cvLinkProps = {
+const cvLinkProps = {
   href: site.cv.href,
   download: site.cv.fileName,
   target: "_blank",

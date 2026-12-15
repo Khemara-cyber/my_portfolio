@@ -14,7 +14,7 @@ export const REASON_KEYS = { "Job opportunity": "job", "Freelance project": "fre
  * or from the server's re-check.
  */
 
-export const MESSAGE_MIN = 20;
+const MESSAGE_MIN = 20;
 export const MESSAGE_MAX = 2000;
 
 export const contactSchema = z.object({

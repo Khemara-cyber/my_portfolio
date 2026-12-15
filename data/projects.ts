@@ -10,18 +10,12 @@
 
 import { localize, same, type L, type Locale, type Localized } from "@/data/l10n";
 
-export type ProjectCategory = "web";
-
-export type WireframeKind = "dashboard" | "exam" | "store";
-
 type MediaData = {
   /**
    * Where the screenshot goes: public/images/projects/<slug>/<file>.
    * The case study shows it only once the file exists. null = none planned.
    */
   src: string | null;
-  /** Which blueprint layout to draw while `src` is null */
-  placeholder?: WireframeKind;
   alt: L;
   /** width / height, e.g. 16/10 for web, 9/19.5 for mobile */
   ratio: number;
@@ -33,7 +27,6 @@ type ProjectData = {
   name: string;
   /** One line for lists and cards */
   summary: L;
-  categories: ProjectCategory[];
   role: L;
   /** 1 = solo. null = not provided yet */
   teamSize: number | null;
@@ -41,7 +34,6 @@ type ProjectData = {
   year: string;
   stack: string[];
   links: { live: string | null; github: string | null };
-  featured: boolean;
   cover: MediaData;
   gallery: MediaData[];
   overview: L;
@@ -72,19 +64,16 @@ const data: ProjectData[] = [
       en: "Hiring shouldn’t feel like guesswork. NexHire gives employers and job seekers one place to post jobs, apply and talk in real time.",
       km: "ការជ្រើសរើសបុគ្គលិកមិនគួរពិបាកទាយទេ។ NexHire ផ្តល់កន្លែងតែមួយសម្រាប់និយោជក និងអ្នកស្វែងរកការងារ ដើម្បីប្រកាសការងារ ដាក់ពាក្យ និងសន្ទនាគ្នាភ្លាមៗ។",
     },
-    categories: ["web"],
     role: TODO("role"),
     teamSize: null, // [TODO: team size]
     duration: TODO("duration"),
     year: "[TODO: year]",
     stack: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL", "NextAuth v5", "Cloudinary", "Vercel"],
     links: { live: null, github: null }, // [TODO: live + GitHub links]
-    featured: true,
     cover: {
       src: null,
       alt: { en: "NexHire employer dashboard", km: "ផ្ទាំងគ្រប់គ្រងរបស់និយោជកក្នុង NexHire" },
       ratio: 16 / 10,
-      placeholder: "dashboard",
       todo: "NexHire dashboard screenshot (16:10)",
     },
     gallery: [
@@ -127,19 +116,16 @@ const data: ProjectData[] = [
       en: "Running exams on paper takes time and paperwork. ESAME moves the whole process online, from creating an exam to students joining with a single code.",
       km: "ការរៀបចំប្រឡងលើក្រដាសចំណាយពេល និងឯកសារច្រើន។ ESAME នាំដំណើរការទាំងមូលមកដាក់អនឡាញ ចាប់ពីការបង្កើតវិញ្ញាសា រហូតដល់សិស្សចូលប្រឡងដោយប្រើលេខកូដតែមួយ។",
     },
-    categories: ["web"],
     role: { en: "Backend developer", km: "អ្នកអភិវឌ្ឍ Backend" },
     teamSize: 4,
     duration: TODO("duration"),
     year: "2026",
     stack: ["Next.js", "TypeScript", "Neon PostgreSQL", "Drizzle ORM", "Cloudinary", "Vercel"],
     links: { live: null, github: null }, // [TODO: live + GitHub links]
-    featured: false,
     cover: {
       src: null,
       alt: { en: "ESAME exam interface", km: "ផ្ទាំងប្រឡងក្នុង ESAME" },
       ratio: 16 / 10,
-      placeholder: "exam",
       todo: "ESAME exam screen (16:10)",
     },
     gallery: [
@@ -187,19 +173,16 @@ const data: ProjectData[] = [
       en: "Cambodian artisans make beautiful work, but few people can find it online. KhmerCraft gives their crafts a home on the web.",
       km: "សិប្បករខ្មែរបង្កើតស្នាដៃដ៏ស្រស់ស្អាត ប៉ុន្តែមានមនុស្សតិចណាស់ដែលអាចរកឃើញតាមអនឡាញ។ KhmerCraft ផ្តល់ផ្ទះមួយសម្រាប់ស្នាដៃរបស់ពួកគេនៅលើអ៊ីនធឺណិត។",
     },
-    categories: ["web"],
     role: TODO("role"),
     teamSize: null, // [TODO: team size]
     duration: TODO("duration"),
     year: "[TODO: year]",
     stack: ["Angular 18", "TypeScript"],
     links: { live: null, github: null }, // [TODO: live + GitHub links]
-    featured: false,
     cover: {
       src: null,
       alt: { en: "KhmerCraft marketplace home page", km: "ទំព័រដើមនៃទីផ្សារ KhmerCraft" },
       ratio: 16 / 10,
-      placeholder: "store",
       todo: "KhmerCraft home page (16:10)",
     },
     gallery: [
@@ -245,5 +228,3 @@ export function getNextProject(slug: string, locale: Locale) {
 
 /** Slugs, for static params and the sitemap */
 export const projectSlugs = data.map((p) => p.slug);
-/** Names, for the command menu (same in both languages) */
-export const projectNames = data.map((p) => ({ slug: p.slug, name: p.name }));

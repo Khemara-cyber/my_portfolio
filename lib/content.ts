@@ -1,7 +1,7 @@
 /**
  * Placeholders are written "[TODO: …]". Prominent spots (hero, footer,
  * featured project) hide a field until it's real instead of printing the
- * placeholder; TODO.md lists everything that's still missing.
+ * placeholder.
  */
 export function isTodo(value: string | null | undefined): boolean {
   return !value || value.includes("[TODO");

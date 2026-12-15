@@ -1,10 +1,9 @@
-import { useTranslations } from "next-intl";
 import { LiveDemo } from "@/ui/demos/LiveDemo";
 import { ProjectMedia } from "@/ui/primitives/ProjectMedia";
 import type { Media } from "@/data/projects";
 
 /** Projects that have a live demo. */
-export const DEMO_SLUGS = ["nexhire", "esame", "khmercraft"];
+const DEMO_SLUGS = ["nexhire", "esame", "khmercraft"];
 
 /**
  * Case studies and /work: the real screenshot once there is one, the live
@@ -15,13 +14,3 @@ export function ProjectPreview({ slug, media, sizes, priority }: { slug: string;
   return <LiveDemo slug={slug} />;
 }
 
-/** Small mono tag for the browser frame's address bar. */
-export function LiveTag() {
-  const t = useTranslations("common");
-  return (
-    <span className="text-label flex shrink-0 items-center gap-1.5 text-[0.625rem] text-accent-text">
-      <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-accent-text motion-reduce:animate-none" />
-      {t("livePreview")}
-    </span>
-  );
-}

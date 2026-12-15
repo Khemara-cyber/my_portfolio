@@ -5,7 +5,6 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { LANG_SCROLL_KEY } from "@/lib/locale-client";
 import { resetScroll, useLenis } from "@/ui/providers/SmoothScroll";
-import { setNavOrigin } from "@/lib/nav-origin";
 
 /**
  * Scroll on route changes:
@@ -70,7 +69,6 @@ export function RouteScroll() {
   }, []);
 
   useEffect(() => {
-    setNavOrigin(pathname);
     if (first.current) {
       first.current = false;
       return;

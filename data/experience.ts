@@ -73,6 +73,5 @@ const timelineData: TimelineData[] = [
   },
 ];
 
-export type TimelineEntry = ReturnType<typeof getTimeline>[number];
 export const getTimeline = (locale: Locale) => localize(timelineData, locale);
 export const getEducation = (locale: Locale) => localize(educationL, locale);

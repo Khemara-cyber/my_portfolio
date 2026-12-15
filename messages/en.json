@@ -5,7 +5,6 @@
     "newTab": "(opens in a new tab)",
     "readCaseStudy": "Read case study",
     "tech": "Tech",
-    "livePreview": "Live preview",
     "skipToContent": "Skip to content",
     "home": "Home",
     "work": "Work",
@@ -28,8 +27,7 @@
   "lang": {
     "label": "Change language / ប្តូរភាសា",
     "en": "English",
-    "km": "ខ្មែរ",
-    "enShort": "EN"
+    "km": "ខ្មែរ"
   },
   "theme": {
     "toLight": "Switch to light theme",
@@ -38,22 +36,15 @@
   "nav": {
     "primary": "Primary",
     "search": "Search",
-    "openCommands": "Open command menu",
     "menu": "Menu",
     "close": "Close",
-    "mobile": "Mobile",
-    "commands": "Commands",
-    "sections": "Sections on this page"
+    "mobile": "Mobile"
   },
   "footer": {
     "pages": "Pages",
-    "contact": "Contact",
     "footerNav": "Footer",
     "rights": "© <year></year> Srun Chankhemara. All rights reserved.",
-    "lead": "Have a role, a project or just a question? Write to me.",
     "connect": "Connect",
-    "prefs": "Preferences",
-    "backToTop": "Back to top",
     "closing": "Have a role or an idea? Let’s talk.",
     "write": "Write to me",
     "or": "or"
@@ -77,23 +68,12 @@
     "languageHint": "Language",
     "newTab": "New tab",
     "empty": "No results for “{query}”",
-    "help": "↑↓ to move · Enter to run",
-    "close": "Esc to close"
+    "help": "↑↓ to move · Enter to run"
   },
   "hero": {
     "role": "Software Engineer",
     "sentence": "I build the parts people see and the systems that keep them running.",
-    "scrollHint": "Scroll to dive in",
     "seeWork": "See my work",
-    "status": "Building full-stack products with Next.js",
-    "factProjectsLabel": "Full projects built",
-    "factTeamLabel": "Devs on my last team",
-    "card": {
-      "toBack": "Flip the card to see the back",
-      "toFront": "Flip the card to see the front"
-    },
-    "basedIn": "Based in {city}, {country}",
-    "scroll": "Scroll",
     "getInTouch": "Get in touch",
     "portrait": "Portrait of Srun Chankhemara"
   },
@@ -104,15 +84,10 @@
     "intro": "Hiring, running exams and selling Cambodian crafts online. Each one is live below: scroll through, then open the full case study."
   },
   "education": {
-    "label": "Path",
-    "title": "The path so far",
-    "intro": "Where I study and what I’ve built along the way."
+    "label": "Path"
   },
   "contactCta": {
-    "label": "Contact",
-    "headline": "Let’s build something real.",
-    "text": "Have a role, a project or a question about my work? Email is the quickest way to reach me.",
-    "write": "Send a message"
+    "label": "Contact"
   },
   "workPage": {
     "intro": "{count} projects, each built around a real problem: hiring, running exams and finding Cambodian crafts online.",
@@ -121,9 +96,7 @@
     "label": "Work"
   },
   "caseStudy": {
-    "backHome": "Back to home",
     "allWork": "All projects",
-    "counter": "Project {n} of {total}",
     "role": "Role",
     "team": "Team",
     "year": "Year",
@@ -144,13 +117,6 @@
     "resultLearned": "Result and what I learned",
     "screens": "Screens"
   },
-  "lightbox": {
-    "viewer": "Image viewer",
-    "prev": "Previous image",
-    "next": "Next image",
-    "close": "Close",
-    "open": "Open image: {label}"
-  },
   "about": {
     "label": "About",
     "titleStart": "Hello, I’m",
@@ -161,8 +127,6 @@
     "openTo": "Open to",
     "downloadResume": "Download résumé",
     "getInTouch": "Get in touch",
-    "howLabel": "In practice",
-    "howTitle": "How I work",
     "journeyCta": "See the whole journey",
     "portraitAlt": "Srun Chankhemara"
   },
@@ -234,7 +198,6 @@
     "aboutTitle": "About",
     "contactTitle": "Contact",
     "contactDescription": "Contact Khemara about a role, a project or a collaboration.",
-    "notFoundTitle": "Page not found",
     "aboutDescription": "Khemara is a Software Engineering student in Cambodia who builds full-stack web products, from the database to the screen.",
     "stackTitle": "Stack",
     "stackDescription": "The tools Khemara uses at each layer of a product: interface, server, data and shipping.",
@@ -246,23 +209,13 @@
     "resumeDescription": "The one-page résumé of Srun Chankhemara, Software Engineer, with a PDF to download."
   },
   "glance": {
-    "label": "At a glance",
-    "title": "A quick look at who’s behind the code.",
-    "whoTitle": "Hi, I’m Khemara.",
-    "whoMeta": "Software Engineer · KIT",
     "whoText": "I’m a Software Engineering student who likes owning a product from the first table in the database to the last pixel on the screen.",
-    "whoText2": "I’ve built three full projects, one of them as the backend developer in a team of four.",
-    "whoLink": "More about me",
-    "whereLabel": "Based in",
-    "numberLabel": "On ESAME",
-    "studyLabel": "Studying",
-    "toolsLabel": "Every day"
+    "whoText2": "I’ve built three full projects, one of them as the backend developer in a team of four."
   },
   "stack": {
     "label": "Stack",
     "title": "Every layer of a product.",
-    "intro": "Most bugs live where two layers meet. I work across all four, so the pieces are designed to fit from the start.",
-    "also": "Also built with"
+    "intro": "Most bugs live where two layers meet. I work across all four, so the pieces are designed to fit from the start."
   },
   "approach": {
     "label": "Approach",
@@ -271,12 +224,10 @@
   },
   "home": {
     "stackCta": "See the whole stack",
-    "aboutCta": "More about me",
-    "index": "{n} / {total}"
+    "aboutCta": "More about me"
   },
   "stackPage": {
     "label": "Stack",
-    "title": "The tools behind the work.",
     "intro": "What I reach for at each layer of a product, and why it’s there.",
     "titleLines": [
       "The tools behind",

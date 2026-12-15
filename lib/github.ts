@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 
-export type ContributionDay = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
+type ContributionDay = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 export type Contributions = { total: number; weeks: ContributionDay[][] };
 
 const LEVEL: Record<string, ContributionDay["level"]> = {

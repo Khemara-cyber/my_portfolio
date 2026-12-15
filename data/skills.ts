@@ -34,22 +34,6 @@ const capabilityData: CapabilityData[] = [
 /** English, for JSON-LD */
 export const capabilities = localize(capabilityData, "en");
 
-type StatData = {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  label: L;
-};
-
-/** Real, confirmed numbers only. [TODO: add more once you can verify them] */
-const statData: StatData[] = [
-  { value: 3, label: { en: "Full projects built", km: "គម្រោងពេញលេញ" } },
-  { value: 90, prefix: "~", label: { en: "API files on ESAME", km: "ឯកសារ API ក្នុង ESAME" } },
-  { value: 4, label: { en: "Team members on ESAME", km: "សមាជិកក្រុម ESAME" } },
-];
-
-export const getStats = (locale: Locale) => localize(statData, locale);
-
 /** The four layers of a product, as drawn in the home "stack" section. */
 type LayerData = { key: "interface" | "server" | "data" | "ship"; title: L; text: L; items: string[] };
 
@@ -92,6 +76,5 @@ const layerData: LayerData[] = [
   },
 ];
 
-export type StackLayer = ReturnType<typeof getLayers>[number];
 export const getLayers = (locale: Locale) => localize(layerData, locale);
 

@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Check, LoaderCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn, isExternal } from "@/lib/utils";
 
@@ -10,10 +9,8 @@ import { cn, isExternal } from "@/lib/utils";
  * secondary: hairline pill; hover fills it with dark red from the bottom
  *            (clip-path, 250ms) and turns the border to the red tint.
  * ghost:     text only; the underline draws in from the left.
- * `state`:   loading shows a spinner at the same width; success a check.
  */
 export type Variant = "primary" | "secondary" | "ghost";
-type State = "idle" | "loading" | "success";
 
 const base = "btn group/btn select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none";
 
@@ -34,9 +31,7 @@ const variants: Record<Variant, string> = {
 /** The classes of a button variant, for buttons built elsewhere (DownloadButton) */
 export const buttonClass = (variant: Variant = "primary", className?: string) => cn(base, variants[variant], className);
 
-function Icon({ children, state }: { children?: ReactNode; state: State }) {
-  if (state === "loading") return <LoaderCircle aria-hidden className="size-4.5 animate-spin" strokeWidth={2} />;
-  if (state === "success") return <Check aria-hidden className="size-4.5" strokeWidth={2.25} />;
+function Icon({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (
     <span
@@ -69,7 +64,7 @@ export function ButtonLink({ href, children, variant = "primary", icon, classNam
   const content = (
     <>
       <span>{children}</span>
-      <Icon state="idle">{icon}</Icon>
+      <Icon>{icon}</Icon>
       {srHint && <span className="sr-only"> {srHint}</span>}
     </>
   );
@@ -93,33 +88,5 @@ export function ButtonLink({ href, children, variant = "primary", icon, classNam
     <Link href={href} className={cls}>
       {content}
     </Link>
-  );
-}
-
-type ButtonProps = Shared &
-  Omit<ComponentProps<"button">, "children" | "className"> & {
-    state?: State;
-    /** Read out while loading / after success (the visible label stays, so the width never jumps) */
-    stateLabel?: string;
-  };
-
-export function Button({ children, variant = "primary", icon, className, type = "button", state = "idle", stateLabel, ...rest }: ButtonProps) {
-  const busy = state === "loading";
-  return (
-    <button
-      type={type}
-      aria-busy={busy || undefined}
-      aria-disabled={busy || undefined}
-      className={cn(base, variants[variant], state === "success" && "bg-success text-bg hover:bg-success", className)}
-      {...rest}
-    >
-      <span>{children}</span>
-      <Icon state={state}>{icon}</Icon>
-      {stateLabel && state !== "idle" && (
-        <span role="status" className="sr-only">
-          {stateLabel}
-        </span>
-      )}
-    </button>
   );
 }

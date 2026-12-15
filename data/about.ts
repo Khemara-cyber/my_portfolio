@@ -6,17 +6,6 @@ import { localize, type L, type Locale } from "@/data/l10n";
 
 export type Photo = { src: string; alt: string; width: number; height: number };
 
-/**
- * Used on the home hero and /about. Replace the file with a larger one
- * when you have it (at least 1200 px wide) — the layout crops to 4:5.
- */
-export const portrait: Photo = {
-  src: "/images/khemara.png",
-  alt: "Srun Chankhemara",
-  width: 576,
-  height: 576,
-};
-
 /** The same photo with the background removed (on-device, Apple Vision): the home hero. */
 export const portraitCutout: Photo = {
   src: "/images/khemara-cutout-v2.png",

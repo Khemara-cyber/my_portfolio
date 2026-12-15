@@ -14,7 +14,7 @@ const HALF = 40;
 /** The page changes this long after the last click (lets the slide finish first) */
 const SETTLE = DUR.small * 1000;
 /** Passed to the navigation so the page crossfade and morphs sit this one out */
-export const LANG_SWITCH = "lang-switch";
+const LANG_SWITCH = "lang-switch";
 /** Which toggle was used, so focus can return to it after the page re-renders */
 export const FOCUS_KEY = "lang-focus";
 

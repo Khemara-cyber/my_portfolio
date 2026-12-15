@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 const nav = createNavigation(routing);
 
 /** Locale-aware router and pathname (pathname is without /en or /km). */
-export const { redirect, usePathname, useRouter, getPathname } = nav;
+export const { usePathname, useRouter } = nav;
 
 /**
  * Locale-aware Link. Next.js's own scroll-on-navigate is off by default:

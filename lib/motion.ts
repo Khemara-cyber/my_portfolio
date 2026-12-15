@@ -26,27 +26,6 @@ export const EASE = {
   exit: [0.4, 0, 1, 1],
 } as const;
 
-/** GSAP ease names (CustomEase, registered in lib/gsap.ts) */
-export const GSAP_EASE = { out: "out", inOut: "inOut", exit: "exit" } as const;
-
-/** Seconds between items */
-export const STAGGER = {
-  /** Lists and cards */
-  list: 0.04,
-  /** Heading lines and words */
-  text: 0.07,
-} as const;
-
-/** A list item's stagger delay in ms (for the --d of [data-reveal]) */
-export const staggerMs = (i: number, each: number = STAGGER.list) => Math.round(i * each * 1000);
-
-/** px of rise for reveals */
-export const DIST = {
-  small: 12,
-  section: 24,
-  mobile: 8,
-} as const;
-
 /** Exits: 70% of the matching entrance */
 export const exit = (d: number) => Math.round(d * 0.7 * 1000) / 1000;
 
