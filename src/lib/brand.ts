@@ -18,8 +18,8 @@ const contrast = (a: string, b: string) => {
 };
 
 /** Surfaces the logos sit on (--surface in globals.css). Keep in sync. */
-const DARK = "#161616";
-const LIGHT = "#fbfaf8";
+const DARK = "#141414";
+const LIGHT = "#ede6dd";
 
 /** The CSS colour for a logo, per theme (the theme sets color-scheme). */
 export function logoColor(hex: string) {

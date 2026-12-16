@@ -59,7 +59,7 @@ void main() {
 function accent(): [number, number, number] {
   const hex = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim().replace("#", "");
   const n = parseInt(hex.length === 3 ? hex.replace(/./g, "$&$&") : hex, 16);
-  return Number.isFinite(n) ? [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] : [0.7, 0.09, 0.12];
+  return Number.isFinite(n) ? [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] : [0.43, 0.12, 0.18];
 }
 
 /** Low-power devices keep the CSS gradient (same look, no movement) */
@@ -142,7 +142,7 @@ export function HeroLight({ host }: { host: RefObject<HTMLElement | null> }) {
     const start = window.setTimeout(() => {
       Promise.all([import("@/features/home/hero-gl"), import("@/lib/gsap")]).then(([ogl, { gsap }]) => {
         if (cancelled) return;
-        const look = (): Look => (getTheme() === "light" ? { alpha: 0.32, grain: 0.04 } : { alpha: 0.58, grain: 0.09 });
+        const look = (): Look => (getTheme() === "light" ? { alpha: 0.32, grain: 0.04 } : { alpha: 0.9, grain: 0.09 });
         const ctx = create(ogl, look());
         if (!ctx) return;
         const { canvas, renderer, program, mesh } = ctx;

@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
 
-/** Shared look for generated social images (1200×630): navy, a sand pill and a red dot. Uses the built-in font. */
+/** Shared look for generated social images (1200×630): Ivory Burgundy, black background, a sand pill and a burgundy dot. Uses the built-in font. */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const C = { bg: "#0A0A0A", line: "#3A1115", text: "#F2E4D4", muted: "#B8A3A0", accent: "#B3161E", sand: "#EFE3CF", navy: "#1D0F0F" };
+const C = { bg: "#0A0A0A", line: "#3B2229", text: "#F8F5F0", muted: "#9A8F89", accent: "#6E1F2F", sand: "#EDE6DD", navy: "#1B1416", rose: "#D08A98" };
 
 export function ogImage({ kicker, title, subtitle, footer }: { kicker: string; title: string; subtitle: string; footer: string }) {
   return new ImageResponse(
@@ -16,7 +16,7 @@ export function ogImage({ kicker, title, subtitle, footer }: { kicker: string; t
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: `radial-gradient(circle at 85% 20%, rgba(140,20,24,0.4), transparent 45%), ${C.bg}`,
+          background: `radial-gradient(circle at 85% 20%, rgba(110,31,47,0.6), transparent 45%), ${C.bg}`,
           color: C.text,
           padding: "64px 72px",
           fontFamily: "Geist",
@@ -56,7 +56,7 @@ export function ogImage({ kicker, title, subtitle, footer }: { kicker: string; t
           }}
         >
           <span>{footer.toUpperCase()}</span>
-          <span style={{ color: C.accent }}>{site.url.replace(/^https?:\/\//, "")}</span>
+          <span style={{ color: C.rose }}>{site.url.replace(/^https?:\/\//, "")}</span>
         </div>
       </div>
     ),

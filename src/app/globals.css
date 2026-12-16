@@ -20,65 +20,74 @@
 
 :root,
 [data-theme="dark"] {
-  --bg: #0e0e0e;
-  --surface: #161616;
-  --surface-deep: #1c1c1c;
+  /* Ivory Burgundy, night side: a black page (no tint), ivory #f8f5f0
+     type, #9a8f89 quiet text, #6e1f2f the accent fill. Surfaces and
+     borders are neutral greys. */
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-deep: #1a1a1a;
   --border: #262626;
   --border-strong: #3a3a3a;
-  --text: #f2e6d6;
-  --muted: #aca59d;
-  --accent: #b3161e;
-  --accent-hover: #c9222a;
-  --accent-text: #f07470;
-  --on-accent: #fff4e6;
+  --text: #f8f5f0;
+  --muted: #9a8f89;
+  --accent: #6e1f2f;
+  --accent-hover: #842538;
+  /* #6e1f2f is too dark to read on black; red text uses this tint (7.3:1) */
+  --accent-text: #d08a98;
+  --on-accent: #f8f5f0;
   --danger: #ff9580;
   --success: #8fd19e;
-  /* the red light: hero and contact CTA only */
-  --glow: rgb(179 22 30 / 0.34);
-  --glow-soft: rgb(179 22 30 / 0.14);
-  --nav-solid: rgb(14 14 14 / 0.82);
+  /* the burgundy light: hero and contact CTA only */
+  --glow: rgb(110 31 47 / 0.5);
+  --glow-soft: rgb(110 31 47 / 0.2);
+  --nav-solid: rgb(10 10 10 / 0.82);
   /* The navbar's hover pill: a small piece of glass */
-  --glass-fill: linear-gradient(to bottom, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.03));
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 20px -10px rgb(0 0 0 / 0.7);
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.8);
-  --shadow-pop: 0 24px 64px -16px rgb(0 0 0 / 0.75), 0 0 0 1px var(--border);
+  --glass-fill: linear-gradient(to bottom, rgb(248 245 240 / 0.11), rgb(248 245 240 / 0.03));
+  --glass-edge: inset 0 1px 0 rgb(248 245 240 / 0.16), inset 0 0 0 1px rgb(248 245 240 / 0.08), 0 8px 20px -10px rgb(10 6 7 / 0.7);
+  --shadow-card: 0 1px 0 rgb(248 245 240 / 0.04) inset, 0 24px 48px -24px rgb(10 6 7 / 0.8);
+  --shadow-pop: 0 24px 64px -16px rgb(10 6 7 / 0.75), 0 0 0 1px var(--border);
   /* A sheet sliding over what's behind it (Home: work over the hero, project cards) */
-  --shadow-sheet: 0 -1px 0 rgb(255 255 255 / 0.05), 0 -28px 60px -24px rgb(0 0 0 / 0.85);
+  --shadow-sheet: 0 -1px 0 rgb(248 245 240 / 0.05), 0 -28px 60px -24px rgb(10 6 7 / 0.85);
   --grain-opacity: 0.05;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f5f3f0;
-  --surface: #fbfaf8;
-  --surface-deep: #ece9e5;
-  --border: #e0dcd6;
-  --border-strong: #c9c4bd;
-  --text: #141211;
-  --muted: #5d5853;
-  --accent: #a3191f;
-  --accent-hover: #8a1419;
-  --accent-text: #8f161c;
-  --on-accent: #fff4e6;
+  /* Ivory Burgundy, as given: ivory page, sand surfaces, ink type,
+     burgundy accent, #9a8f89 for strong lines. #9a8f89 is only 2.9:1 on
+     ivory, too faint for text, so quiet text is it mixed 45% with the ink. */
+  --bg: #f8f5f0;
+  --surface: #ede6dd;
+  --surface-deep: #e0d9d1;
+  --border: #dcd5cc;
+  --border-strong: #9a8f89;
+  --text: #1b1416;
+  --muted: #615856;
+  --accent: #6e1f2f;
+  --accent-hover: #5d1d2a;
+  --accent-text: #6e1f2f;
+  --on-accent: #f8f5f0;
   --danger: #b3261e;
   --success: #1f6b35;
-  --glow: rgb(163 25 31 / 0.2);
-  --glow-soft: rgb(163 25 31 / 0.08);
-  --nav-solid: rgb(245 243 240 / 0.86);
-  --glass-fill: linear-gradient(to bottom, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.45));
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(30 26 22 / 0.08), 0 8px 20px -12px rgb(30 26 22 / 0.3);
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 24px 48px -28px rgb(30 26 22 / 0.22);
-  --shadow-pop: 0 24px 64px -20px rgb(30 26 22 / 0.25), 0 0 0 1px var(--border);
-  --shadow-sheet: 0 -1px 0 rgb(30 26 22 / 0.06), 0 -24px 50px -24px rgb(30 26 22 / 0.2);
+  --glow: rgb(110 31 47 / 0.2);
+  --glow-soft: rgb(110 31 47 / 0.08);
+  --nav-solid: rgb(248 245 240 / 0.86);
+  /* On ivory, white glass vanishes: this one is sand-tinted, with a white
+     top highlight, a hairline of ink and a soft drop shadow */
+  --glass-fill: linear-gradient(to bottom, rgb(255 255 255 / 0.75), rgb(228 219 208 / 0.95));
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 1), inset 0 0 0 1px rgb(27 20 22 / 0.14), 0 6px 16px -8px rgb(27 20 22 / 0.32);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 24px 48px -28px rgb(27 20 22 / 0.22);
+  --shadow-pop: 0 24px 64px -20px rgb(27 20 22 / 0.25), 0 0 0 1px var(--border);
+  --shadow-sheet: 0 -1px 0 rgb(27 20 22 / 0.06), 0 -24px 50px -24px rgb(27 20 22 / 0.2);
   --grain-opacity: 0.035;
   color-scheme: light;
 }
 
 :root {
-  /* The "K" mark is the same black tile in both themes */
-  --mark-bg: #0a0a0a;
-  --mark-ink: #f2e6d6;
-  --mark-dot: #e0302f;
+  /* The "K" mark is the same burgundy tile in both themes */
+  --mark-bg: #6e1f2f;
+  --mark-ink: #f8f5f0;
+  --mark-dot: #f8f5f0;
 
   /* Layout: 12 columns, 1240px content */
   --container: 1240px;
